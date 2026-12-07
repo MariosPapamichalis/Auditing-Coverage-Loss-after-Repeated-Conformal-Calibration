@@ -1,0 +1,19 @@
+{
+  "repository": "cleanlab/label-errors",
+  "commit": "5392f6c71473055060be3044becdde1cbc18284d",
+  "files": {
+    "cross_validated_predicted_probabilities/imagenet_val_set_pyx.part1_of_4.npy": "87761ff281db8fffeef1907290226aa9551a12c3",
+    "cross_validated_predicted_probabilities/imagenet_val_set_pyx.part2_of_4.npy": "c227d8137afdaed749eb641f3f607f69277c264e",
+    "cross_validated_predicted_probabilities/imagenet_val_set_pyx.part3_of_4.npy": "9b1a08872af995628269d9c33f5358a66b3b3227",
+    "cross_validated_predicted_probabilities/imagenet_val_set_pyx.part4_of_4.npy": "8490c9b11842e04b8f197d04377e63781496ea39",
+    "original_test_labels/imagenet_val_set_original_labels.npy": "fa7b41d543f68d2ac2b09eb37476f8ca68cf6f92"
+  },
+  "rows": 50000,
+  "classes": 1000,
+  "examples_per_class": 50,
+  "top1": 0.72732,
+  "top5": 0.90342,
+  "logits_min": -11.143885612487793,
+  "logits_max": 28.19152069091797,
+  "score_type": "pre-softmax logits; stored output uses float32"
+}

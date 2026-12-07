@@ -1,0 +1,69 @@
+{
+  "nominal_coverage": 0.9,
+  "size": 5.4783713141025645,
+  "cov": 0.8979839743589744,
+  "identical_cutoff_vector": 0.0,
+  "identical_on_all_outcome_rows": 0.0,
+  "equal_set_on_random_outcome_row": 0.733050641025641,
+  "at_levels": {
+    "88": {
+      "nominal_coverage": 0.88,
+      "size": 5.043479006410257,
+      "cov": 0.8796940705128206,
+      "identical_cutoff_vector": 0.0,
+      "identical_on_all_outcome_rows": 0.004166666666666667,
+      "equal_set_on_random_outcome_row": 0.7641259615384616
+    },
+    "89": {
+      "nominal_coverage": 0.89,
+      "size": 5.248330448717948,
+      "cov": 0.8887801282051282,
+      "identical_cutoff_vector": 0.0,
+      "identical_on_all_outcome_rows": 0.0,
+      "equal_set_on_random_outcome_row": 0.7590948717948718
+    },
+    "90": {
+      "nominal_coverage": 0.9,
+      "size": 5.4783713141025645,
+      "cov": 0.8979839743589744,
+      "identical_cutoff_vector": 0.0,
+      "identical_on_all_outcome_rows": 0.0,
+      "equal_set_on_random_outcome_row": 0.733050641025641
+    },
+    "91": {
+      "nominal_coverage": 0.91,
+      "size": 5.739766185897436,
+      "cov": 0.9071817307692308,
+      "identical_cutoff_vector": 0.0,
+      "identical_on_all_outcome_rows": 0.0,
+      "equal_set_on_random_outcome_row": 0.7068679487179487
+    },
+    "92": {
+      "nominal_coverage": 0.92,
+      "size": 6.057416025641025,
+      "cov": 0.9164498397435897,
+      "identical_cutoff_vector": 0.0,
+      "identical_on_all_outcome_rows": 0.004166666666666667,
+      "equal_set_on_random_outcome_row": 0.675499358974359
+    }
+  },
+  "dataset": "imagenet",
+  "menu": "near",
+  "trials": 480,
+  "groups": 30,
+  "outcomes": 13000,
+  "unique_local_examples_per_fit": 700,
+  "feature_sample": 4000,
+  "score_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "tie_priority": "ascending numerical score ID",
+  "objective": "external feature-sample mean cardinality",
+  "method": "pooled ModSel-CP with fixed external size objective",
+  "reference": "https://arxiv.org/html/2408.07066v3",
+  "agreement_note": "Exact equality of cutoff vectors suffices for map identity. Equality on all outcome rows measures empirical identity only."
+}

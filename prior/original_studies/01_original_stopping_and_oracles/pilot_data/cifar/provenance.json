@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "file": "cifar100_test_set_pyx.npy",
+      "url": "https://raw.githubusercontent.com/cleanlab/label-errors/main/cross_validated_predicted_probabilities/cifar100_test_set_pyx.npy",
+      "git_blob": "7e6f388df93ffe0e17bffdb8b855d06e40454d08",
+      "sha256": "258241554ba419dcaddf58331bc3205fadc0939bab1f785342d8a2cd776bbc90"
+    },
+    {
+      "file": "cifar100_test_set_original_labels.npy",
+      "url": "https://raw.githubusercontent.com/cleanlab/label-errors/main/original_test_labels/cifar100_test_set_original_labels.npy",
+      "git_blob": "8b074953033f29c0cedd6e6e5a549dbcf31baf5f",
+      "sha256": "522c58d76195541a49f610204c56868e718d46023272d7d0c811682fdebd6e9f"
+    }
+  ],
+  "probabilities_shape": [
+    10000,
+    100
+  ],
+  "dtype": "float64",
+  "labels_dtype": "uint16",
+  "row_sum_max_error": 3.113452278213913e-07,
+  "min": 1.307757168056822e-19,
+  "max": 0.9999996423721313,
+  "accuracy": 0.6929,
+  "top5": 0.898
+}

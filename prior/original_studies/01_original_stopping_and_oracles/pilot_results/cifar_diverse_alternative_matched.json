@@ -1,0 +1,55 @@
+{
+  "table": {
+    "floor": {
+      "size": 3.5789932223466057,
+      "agreement": 0.5562660393496457,
+      "rank_levels": [
+        0.9125,
+        0.915
+      ],
+      "fraction_upper": 0.5585970915344142
+    },
+    "score_only": {
+      "size": 3.5655310040250647,
+      "agreement": 0.0,
+      "rank_levels": [
+        0.925,
+        0.9275
+      ],
+      "fraction_upper": 0.8883720930234894
+    },
+    "modsel": {
+      "size": 3.5502485051454418,
+      "agreement": null,
+      "rank_levels": [
+        0.9,
+        0.91
+      ],
+      "fraction_upper": 0.8503760601696362
+    }
+  },
+  "paired_vs_modsel": {
+    "floor": {
+      "delta": 0.028744717201163894,
+      "ci": [
+        -0.023386739176073968,
+        0.07813340721116023
+      ],
+      "usable_bootstraps": 822,
+      "total": 1200,
+      "method_crossings": 850,
+      "modsel_crossings": 1172
+    },
+    "score_only": {
+      "delta": 0.015282498879622963,
+      "ci": [
+        -0.010972951646935524,
+        0.03432068830837261
+      ],
+      "usable_bootstraps": 1172,
+      "total": 1200,
+      "method_crossings": 1200,
+      "modsel_crossings": 1172
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "near": {
+    "probability_above_pilot_90": 0.04165733631902786,
+    "mean_size_above": 269.3918865905941,
+    "mean_size_at_or_below": 5.442811383494569
+  },
+  "diverse": {
+    "probability_above_pilot_90": 0.02177542812663538,
+    "mean_size_above": 146.31989780413878,
+    "mean_size_at_or_below": 3.94179437704211
+  }
+}

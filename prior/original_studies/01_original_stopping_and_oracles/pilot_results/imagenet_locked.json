@@ -1,0 +1,84 @@
+{
+  "near": {
+    "replicable": {
+      "i": 46,
+      "k": 47,
+      "fraction": 0.620644312951878,
+      "width": 5.2804966790853936,
+      "identity": 0.9258601797063283,
+      "coverage": 0.9,
+      "level": 0.8665516107823797,
+      "key": "rep_0.1",
+      "spacing": 0.1
+    },
+    "raised": {
+      "i": 66,
+      "k": 67,
+      "fraction": 0.7525713176791359,
+      "width": 5.26631650807513,
+      "identity": 0.0,
+      "coverage": 0.9,
+      "level": 0.9168814282941978,
+      "key": "raised"
+    },
+    "split": {
+      "key": "split",
+      "i": 6,
+      "k": 6,
+      "fraction": 0.0
+    },
+    "public": {
+      "key": "public",
+      "i": 6,
+      "k": 6,
+      "fraction": 0.0
+    },
+    "certified_search": {
+      "key": "certified_search"
+    },
+    "certified_pool": {
+      "key": "certified_pool"
+    }
+  },
+  "diverse": {
+    "replicable": {
+      "i": 61,
+      "k": 62,
+      "fraction": 0.2417260159202219,
+      "width": 6.961777540381819,
+      "identity": 0.6565947493366573,
+      "coverage": 0.9,
+      "level": 0.9031043150398005,
+      "key": "rep_0.1",
+      "spacing": 0.1
+    },
+    "raised": {
+      "i": 67,
+      "k": 68,
+      "fraction": 0.9569949096015783,
+      "width": 3.037300883798493,
+      "identity": 0.0,
+      "coverage": 0.9,
+      "level": 0.919892487274004,
+      "key": "raised"
+    },
+    "split": {
+      "key": "split",
+      "i": 6,
+      "k": 6,
+      "fraction": 0.0
+    },
+    "public": {
+      "key": "public",
+      "i": 6,
+      "k": 6,
+      "fraction": 0.0
+    },
+    "certified_search": {
+      "key": "certified_search"
+    },
+    "certified_pool": {
+      "key": "certified_pool"
+    }
+  }
+}

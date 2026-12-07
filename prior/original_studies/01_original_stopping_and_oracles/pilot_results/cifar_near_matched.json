@@ -1,0 +1,51 @@
+{
+  "table": {
+    "replicable": {
+      "size": 7.23791252315047,
+      "agreement": 0.8755502169869347,
+      "rank_levels": [
+        0.8925,
+        0.895
+      ],
+      "fraction_upper": 0.5619962802239779
+    },
+    "raised": {
+      "size": 4.328822745306621,
+      "agreement": 0.0,
+      "rank_levels": [
+        0.92,
+        0.9225
+      ],
+      "fraction_upper": 0.3857428381082216
+    },
+    "modsel": {
+      "size": 4.261870306200613,
+      "agreement": null,
+      "rank_levels": [
+        0.9,
+        0.91
+      ],
+      "fraction_upper": 0.2945911949685542
+    }
+  },
+  "paired": {
+    "raised": {
+      "delta": 2.9090897778438496,
+      "ci": [
+        0.027822876430333765,
+        7.862079481979066
+      ],
+      "usable_bootstraps": 1200,
+      "total": 1200
+    },
+    "modsel": {
+      "delta": 2.976042216949857,
+      "ci": [
+        0.08581040686359775,
+        7.83706716167051
+      ],
+      "usable_bootstraps": 1196,
+      "total": 1200
+    }
+  }
+}
