@@ -1,0 +1,22 @@
+{
+  "cifar100": {
+    "eligible_thresholds": 1196,
+    "development_target_coverage_atoms": 534,
+    "final_honest_flags": 0.0499999999999,
+    "baseline_honest_flags": 0.05,
+    "transferred_worst_loss": 1.3716964815119717,
+    "detector_worst_loss": 1.528778555391864,
+    "extra_loss_prevented": 0.15708207387989237,
+    "absolute_error_per_reported_value": 1.630060033630549e-10
+  },
+  "imagenet": {
+    "eligible_thresholds": 7462,
+    "development_target_coverage_atoms": 3160,
+    "final_honest_flags": 0.0499999999999,
+    "baseline_honest_flags": 0.04999999999999999,
+    "transferred_worst_loss": 1.2297697663456915,
+    "detector_worst_loss": 1.5044600559838348,
+    "extra_loss_prevented": 0.27469028963814335,
+    "absolute_error_per_reported_value": 1.1693289752110845e-09
+  }
+}

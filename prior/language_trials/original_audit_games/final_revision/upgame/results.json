@@ -1,0 +1,74 @@
+{
+  "zero": {
+    "threshold": {
+      "cutoff": 0.8809016003143809,
+      "always_minimum_passing_harm": 1.536636510354974,
+      "all_fail_probability": 9.536743164062511e-27,
+      "optimal_with_abstention": 1.5835342111157453,
+      "optimal_compulsory": 1.5835342111157453,
+      "cost": 0.0
+    },
+    "minimax": {
+      "bins": 96,
+      "attempts": 20,
+      "cost": 0.0,
+      "outside_option": false,
+      "iterations": 213,
+      "discrete_upper": 1.280358159392099,
+      "discrete_lower": 1.2773586926114449,
+      "continuous_error": 0.13188570009273584,
+      "lower": 1.265785746010907,
+      "upper": 1.2990523067458184,
+      "price": 8.44732397039933,
+      "expected_honest_flags": 0.0499999999999
+    }
+  },
+  "cost20_compulsory": {
+    "threshold": {
+      "cutoff": 0.8809016003143809,
+      "always_minimum_passing_harm": 1.536636510354974,
+      "all_fail_probability": 9.536743164062511e-27,
+      "optimal_with_abstention": 1.5835342111157453,
+      "optimal_compulsory": 1.536636510354984,
+      "cost": 20.0
+    },
+    "minimax": {
+      "bins": 80,
+      "attempts": 20,
+      "cost": 20.0,
+      "outside_option": false,
+      "iterations": 310,
+      "discrete_upper": -0.8791502743859221,
+      "discrete_lower": -0.8834606912508666,
+      "continuous_error": 0.15826282423175742,
+      "lower": -0.8876995299796077,
+      "upper": -0.8152524257813851,
+      "price": 25.989586019047078,
+      "expected_honest_flags": 0.049999999999899986
+    }
+  },
+  "cost20_optional": {
+    "threshold": {
+      "cutoff": 0.8809016003143809,
+      "always_minimum_passing_harm": 1.536636510354974,
+      "all_fail_probability": 9.536743164062511e-27,
+      "optimal_with_abstention": 1.5835342111157453,
+      "optimal_compulsory": 1.536636510354984,
+      "cost": 20.0
+    },
+    "minimax": {
+      "bins": 80,
+      "attempts": 20,
+      "cost": 20.0,
+      "outside_option": true,
+      "iterations": 310,
+      "discrete_upper": 0.11343083310616056,
+      "discrete_lower": 0.10384230680060336,
+      "continuous_error": 0.15826282423175742,
+      "lower": 0.10284433403897136,
+      "upper": 0.1360104513446176,
+      "price": 5.854636693860446,
+      "expected_honest_flags": 0.0499999999999
+    }
+  }
+}

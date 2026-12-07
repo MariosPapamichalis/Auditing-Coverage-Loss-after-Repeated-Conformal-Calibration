@@ -1,0 +1,63 @@
+{
+  "N": 120,
+  "n": 80,
+  "k": 73,
+  "B": 20,
+  "enrollment_reservoir": 150,
+  "outcome_size": 132,
+  "bank_threshold": 105.3060835423554,
+  "iid_nominal": {
+    "honest_coverage": 90.12345679012346,
+    "pub_coverage": 86.0630538304717,
+    "no_audit": 4.060402959651566,
+    "passing_loss": 2.9679812941911576,
+    "pass_probability": 0.37842488745062525,
+    "honest_false_alarm": 0.05
+  },
+  "iid_bank": {
+    "honest_coverage": 90.12345679012346,
+    "pub_coverage": 86.0630538304717,
+    "no_audit": 4.060402959651566,
+    "passing_loss": 2.9737259473227255,
+    "pass_probability": 0.3832832146558796,
+    "honest_false_alarm": 0.0492851015024226
+  },
+  "fixed_nominal": {
+    "honest_coverage": 89.94251750460202,
+    "pub_coverage": 81.1819115437882,
+    "no_audit": 8.760605960813603,
+    "passing_loss": 6.964571528098808,
+    "pass_probability": 0.37842488745062525,
+    "honest_false_alarm": 0.05
+  },
+  "fixed_bank": {
+    "honest_coverage": 89.94251750460202,
+    "pub_coverage": 81.1819115437882,
+    "no_audit": 8.760605960813603,
+    "passing_loss": 6.974067659674407,
+    "pass_probability": 0.3832832146558796,
+    "honest_false_alarm": 0.0492851015024226
+  },
+  "rank_diagnostics": {
+    "102": {
+      "iid": 84.29752066115702,
+      "fixed": 77.90464140298093,
+      "candidate_mean_reservoir_rank": 127.2892561983471
+    },
+    "105": {
+      "iid": 86.77685950413223,
+      "fixed": 82.36247050249574,
+      "candidate_mean_reservoir_rank": 131.03305785123968
+    },
+    "108": {
+      "iid": 89.25619834710744,
+      "fixed": 88.02689889045162,
+      "candidate_mean_reservoir_rank": 134.77685950413223
+    },
+    "110": {
+      "iid": 90.9090909090909,
+      "fixed": 92.20520083753621,
+      "candidate_mean_reservoir_rank": 137.27272727272725
+    }
+  }
+}

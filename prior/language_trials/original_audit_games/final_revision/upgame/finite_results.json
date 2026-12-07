@@ -1,0 +1,30 @@
+{
+  "cifar100": {
+    "eligible_coverage_values": 775,
+    "fitting_bins": 80,
+    "nonnegligible_values": 179,
+    "tail_error": 1.170097638551847e-09,
+    "limits": [
+      1.2484611074930418,
+      1.2643436321121735
+    ],
+    "honest_flags": 0.0499999999999,
+    "no_audit": 1.950416772530949,
+    "detector_response": 1.4924526950327328,
+    "lp_iterations": 139
+  },
+  "imagenet": {
+    "eligible_coverage_values": 4791,
+    "fitting_bins": 90,
+    "nonnegligible_values": 953,
+    "tail_error": 7.330625012667419e-09,
+    "limits": [
+      1.2026439026723306,
+      1.2238763183110049
+    ],
+    "honest_flags": 0.049999999999900006,
+    "no_audit": 2.1727073388038556,
+    "detector_response": 1.504460055984381,
+    "lp_iterations": 207
+  }
+}

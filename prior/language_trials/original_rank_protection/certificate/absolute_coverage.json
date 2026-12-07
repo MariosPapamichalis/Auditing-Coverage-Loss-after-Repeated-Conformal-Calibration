@@ -1,0 +1,22 @@
+{
+  "cifar": {
+    "fresh": {
+      "pass_rate": 0.8296856300406743,
+      "approved_classifier_coverage": 0.8875393933683561
+    },
+    "rank": {
+      "pass_rate": 0.8006343741548323,
+      "approved_classifier_coverage": 0.8872886572708139
+    }
+  },
+  "imagenet": {
+    "fresh": {
+      "pass_rate": 0.8401930925518013,
+      "approved_classifier_coverage": 0.8989774461761199
+    },
+    "rank": {
+      "pass_rate": 0.8006345590528862,
+      "approved_classifier_coverage": 0.8993909094918262
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Conditional first-attempt loss when all attempts share one enrolled pool
+
+Let `P` denote one honest attempt and `Q` the first-qualifying search over B attempts, reverting to the first draw if none qualifies. Fix the private reservoir and the separate outcome reservoir. Across attempts the enrolled pool stays fixed. For a uniformly sampled score j, write g for its submitted global threshold rank, r for its rank in the enrolled pool, and C(j,g) for its outcome coverage. With the original tie-breaking rule, (j,g) identifies the published classifier. The signed loss is D=C(first)−C(submitted).
+
+Every enrolled pool has the same honest distribution p_r of the within-pool k-th order statistic, and every score has that same distribution. For a(r) the probability of qualifying at rank r and τ=∑_r p_r a(r), define s=1−(1−τ)^B, l₁=s/τ and l₀=(1−τ)^(B−1). The density of the searched release with respect to P at state (j,g,r) is L(r)=l₀+(l₁−l₀)a(r).
+
+Only when a later candidate qualifies can D be nonzero. The density contribution from selection at attempt t≥2 is (1−τ)^(t−1) a(r) times the honest candidate density. The first candidate then has a failed gate, with coverage mean μ₀(H) conditional on the common enrolled pool H. The exact signed-loss mass at a reported state is
+```
+b(j,g,r) = P(j,g,r) a(r) (s−τ)/τ [ E[μ₀(H)|j,g,r] − C(j,g) ].
+```
+The posterior of H here is the honest conditional law since the gate applied to the reported candidate depends only on r and an independent coin. For H fixed, μ₀(H) is the weighted average of C at H's l-th ordered example across all five score families, with weights p_l [1−a(l)] / [(1−τ)·5]. The exact unconditional signed loss remains the difference of the marginal coverage means.
+
+## Finite expectation using two hypergeometric variables
+
+Conditional on (j,g,r), H contains the pivot example of j-rank g, a uniform set of r−1 among the g−1 lower examples, and an independent uniform set of N−r among the M−g higher examples. For each outcome y and each first score family h, count the rows preceding y under the h-order in each stratum and let I indicate whether the pivot precedes y. The enrolled number below y is X+Y+I with X and Y independent hypergeometric draws from the two strata. The l-th enrolled threshold covers y precisely if l > X+Y+I. Averaging this indicator over first-failure ranks, h and outcomes gives the exact E[μ₀(H)|j,g,r]. Before optimizing the fresh-only interface, sum b, P and Q over all r at the same (j,g). Averaging ratios would generally give a different value.
+
+## A second, strictly qualitative check on the rank advantage
+
+The fresh optimum has strictly positive mean loss. For any pass probability at least p=1−0.05l₁, the mean first coverage on passes is at least the mean of its lowest p fraction, and the mean submitted coverage is at most its highest p fraction. Under B=20 and τ=1/4, the difference of these exactly computable unconditional trimmed means exceeds 0.3612 and 0.2833 coverage percentage points on CIFAR-100 and ImageNet respectively. Here the marginal laws are available and this inequality allows arbitrary coupling.
+
+On every r with a(r)=0 the searched release necessarily is its own first candidate, so its paired loss is identically zero. The fresh auditor cannot generally recognize this outcome. For these two datasets the last rank with positive qualification probability is 627. Split global g into low g≤627, high g≥M−700+628, and the remaining middle ranks. On high ranks the gate can never qualify, so the Q-mass there equals l₀ times the P-mass and never merits rejection by a loss-minimizing auditor of strictly positive risk. Direct beta-binomial sums give log P(low) of approximately −468.88 and −1068.37, and log Q(high) of −36.28 and −96.56. Therefore Q(high) times the positive lower bound on optimal risk (in coverage fraction) exceeds Q(low) ≤ l₁P(low) on each dataset.
+
+A fresh optimizer must reject some middle rank. Otherwise it spends at most P(low) of its budget. The Q-integral of D minus its optimal risk z among passes is zero by definition. The high ranks have excess −zQ(high), and low ranks can contribute at most Q(low), since D≤1 and z>0. The middle must therefore contain a state of strictly positive conditional excess. Rejecting an additional small portion of that state strictly improves the putative optimizer and is within budget. This is a contradiction.
+
+Any rejected middle state has positive Q-probability of an r for which a(r)=0: the maximum feasible r conditional on g is min(g,N−n+k). Lift the fresh-optimizing rule to rank data and cancel its rejections on a(r)=0. This increases the mass of passes, leaves their signed loss numerator unchanged and respects the honest budget. Its passing risk strictly falls. Thus the sign of the optimum comparison on both finite benchmarks follows analytically, independently of how the size of that improvement is estimated. This argument uses the shared-pool protocol, its fallback to the first candidate, and the signed paired loss; other objectives can require a different comparison.

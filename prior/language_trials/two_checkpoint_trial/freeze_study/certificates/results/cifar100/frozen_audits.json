@@ -1,0 +1,42 @@
+{
+  "base_seed": 481112600,
+  "fit": {
+    "fresh": {
+      "steps": 120,
+      "training_pooled_honest_size": 0.04749999999999943,
+      "training_soft_harm": 1.0984303942540528
+    },
+    "rank": {
+      "steps": 120,
+      "training_pooled_honest_size": 0.0474999999999999,
+      "training_soft_harm": 0.9794255538646173
+    }
+  },
+  "fresh": {
+    "interval": [
+      0.19263001062927126,
+      0.19549756068712393
+    ],
+    "mean": 0.1940637856581976,
+    "size_scale": 0.25575766686941154
+  },
+  "rank": {
+    "interval": [
+      0.05893140848929166,
+      0.05980795494564436
+    ],
+    "mean": 0.05936968171746801,
+    "size_scale": 0.8360091905072129
+  },
+  "settings": {
+    "B": 20,
+    "k": 369,
+    "minimum_worthwhile_gain": 0.1,
+    "policy": "pointwise width",
+    "primary_lower_error": 0.003,
+    "size_error_per_audit": 0.001
+  },
+  "size_pools": 200000,
+  "tag": "cifar100",
+  "training_pools": 85000
+}
