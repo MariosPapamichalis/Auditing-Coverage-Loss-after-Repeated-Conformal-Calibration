@@ -1,0 +1,3 @@
+mobilenet_v3_small sealed
+mobilenet_v3_small witness sealed full-0.13 0.135 0.023537205862668747
+mobilenet_v3_small {"fresh_dual": 0.023687964343064687, "fresh_oracle_lower": 0.023396456351657446, "fresh_dual_radius": 0.00029150799140723955, "rank_loss_upper": 0.02100355477380442, "rank_loss_mean": 0.020962391111709135, "fresh_loss_upper": 0.02501836129026284, "fresh_loss_mean": 0.02496917844531942, "rank_size_upper": 0.049161573386461765, "rank_size_mean": 0.04899175155187212, "fresh_size_upper": 0.048538358586411506, "fresh_size_mean": 0.048221880054238386, "oracle_gain_lower": 0.002392901577853025, "number_of_independent_evaluation_pools": 1000000, "pointwise_error_per_bound": 0.001, "seeds": [58041611, 58041612, 58041613]}

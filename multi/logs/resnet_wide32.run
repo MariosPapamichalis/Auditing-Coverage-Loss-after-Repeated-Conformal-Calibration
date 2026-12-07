@@ -1,0 +1,3 @@
+resnet_wide32 sealed
+resnet_wide32 witness sealed full-0.115 0.11699999999999999 0.02424676866943723
+resnet_wide32 {"fresh_dual": 0.02446612960764493, "fresh_oracle_lower": 0.02420769793643377, "fresh_dual_radius": 0.0002584316712111593, "rank_loss_upper": 0.022299884458068964, "rank_loss_mean": 0.022257298192938986, "fresh_loss_upper": 0.027460922593846488, "fresh_loss_mean": 0.027404552200290793, "rank_size_upper": 0.043849815279219814, "rank_size_mean": 0.04369036782873495, "fresh_size_upper": 0.03306238135086934, "fresh_size_mean": 0.03277547779002341, "oracle_gain_lower": 0.0019078134783648074, "number_of_independent_evaluation_pools": 1000000, "pointwise_error_per_bound": 0.001, "seeds": [58041511, 58041512, 58041513]}

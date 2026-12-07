@@ -1,0 +1,3 @@
+resnet110_SD sealed
+resnet110_SD witness sealed full-0.13 0.131 0.02431722408835378
+resnet110_SD {"fresh_dual": 0.02442349258498237, "fresh_oracle_lower": 0.024137491761589837, "fresh_dual_radius": 0.00028600082339253326, "rank_loss_upper": 0.022387625575099507, "rank_loss_mean": 0.022344933010716914, "fresh_loss_upper": 0.02759277057272562, "fresh_loss_mean": 0.027536613204942828, "rank_size_upper": 0.0431362962790781, "rank_size_mean": 0.042981680041482416, "fresh_size_upper": 0.03302967716456256, "fresh_size_mean": 0.03274701829960348, "oracle_gain_lower": 0.0017498661864903294, "number_of_independent_evaluation_pools": 1000000, "pointwise_error_per_bound": 0.001, "seeds": [58041411, 58041412, 58041413]}

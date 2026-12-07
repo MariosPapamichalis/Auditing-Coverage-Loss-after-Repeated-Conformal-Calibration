@@ -1,0 +1,44 @@
+\subsection{Five new image classifiers}
+\label{app:fiveimages}
+
+We fixed the five checkpoints, score menu, sampling law and decision rule before scoring any checkpoint. The criterion was a certified gain above 0.10 coverage points over the best fresh audit on every checkpoint. We used the CIFAR-100 test predictions of \citet{kull2019dirichlet} and the ImageNet validation predictions from the \href{https://huggingface.co/datasets/ViGeng/prediction-datasets/tree/e08bd7a1b37e8fbf9916a141626f5a27027feb62/imagenet1k/val}{ViGeng prediction archive}. All five checkpoints were new to the study. Checkpoints from the same benchmark used the same images.
+
+A common random partition assigned 10\% of images to public width, 25\% to development and 65\% to the target. The target law was uniform on the remaining 6,500 CIFAR-100 or 32,500 ImageNet images. The five scores were LAC, temperature-two LAC, APS, RAPS and SAPS. We rounded calibration thresholds up to one of 255 equally spaced development quantiles or infinity. We sampled 160 target positions with replacement per pool. On each of twenty attempts, we drew 96 distinct pool positions, took the 91st score order statistic and chose the rule with smallest public width. A retry qualified if its public width was at most the first rule's width. For a single honest draw the five-score marginal coverage bound was 90.108\%. The grid and pool size differ from the original two-checkpoint image trial.
+
+Both fitted auditors used error estimates from the development labels. We fitted both flag tables on 18,000 development lists, then calibrated their size on 60,000 independent honest target lists. Calibration used the submitted artifact and the information allowed to each auditor. We froze both tables before evaluating protection. The analyst and the lower-bound witness could use the exact target risk of every grid rule. We fitted the witness on 40,000 lists and selected it on 32,000 disjoint lists. We estimated its certificate on one million new lists per checkpoint, averaging over all twenty choices of the first attempt within each list. The five size calibrations for each audit use error probability 0.0005 apiece. The five final endpoints per checkpoint use 0.001 apiece. A union bound gives at least 97\% simultaneous coverage conditional on the five score tables.
+
+\begin{table*}[t]
+\centering\small
+\caption{Five-checkpoint trial. The first two columns bound worst loss per submission in coverage points. The third bounds the gain over every auditor with the fresh record. Endpoint rounding is outward. The size column bounds the larger honest false-alarm rate of the fitted fresh and rank auditors.}
+\label{tab:fiveimagecert}
+\begin{tabular}{lrrrr}
+\toprule
+Checkpoint & Fresh lower & Rank upper & Gain lower & Size upper (\%) \\
+\midrule
+CIFAR-100 ResNet-110 & 2.443 & 2.232 & 0.212 & 4.64 \\
+CIFAR-100 ResNet-110 SD & 2.413 & 2.239 & 0.174 & 4.32 \\
+CIFAR-100 Wide ResNet-32 & 2.420 & 2.230 & 0.190 & 4.39 \\
+ImageNet MobileNetV3-Small & 2.339 & 2.101 & 0.239 & 4.92 \\
+ImageNet ResNet-152 & 2.390 & 2.131 & 0.260 & 4.95 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Outcomes under an analyst who knows each fitted audit and maximizes loss per submission. Entries separated by a slash give the fitted fresh and rank results, respectively, on 160,000 independent lists per checkpoint. Width is the mean number of labels in a delivered prediction set. The final column gives the rank's share of the fitted rank audit's total reduction in loss relative to no audit.}
+\label{tab:fiveimageoperating}
+\begin{tabular}{lrrrrrr}
+\toprule
+Checkpoint & Unaudited loss & Fitted loss & Withheld (\%) & Delivered coverage (\%) & Width & Share (\%)\\
+\midrule
+ResNet-110 & 3.69 & 2.76/2.22 & 14.29/22.70 & 90.35/90.69 & 3.81/4.04 & 37\\
+ResNet-110 SD & 3.66 & 2.76/2.24 & 14.62/22.94 & 90.43/90.71 & 2.69/2.78 & 36\\
+Wide ResNet-32 & 3.63 & 2.74/2.22 & 14.27/22.16 & 90.46/90.78 & 2.87/3.02 & 37\\
+MobileNetV3-Small & 3.64 & 2.50/2.09 & 22.34/26.01 & 90.53/90.89 & 10.08/10.66 & 26\\
+ResNet-152 & 3.63 & 2.49/2.13 & 20.25/24.96 & 90.61/90.79 & 3.15/3.28 & 24\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+All five lower bounds exceeded the specified margin. Against the fitted fresh auditor, the rank withheld an additional 3.67 to 8.41 submissions per hundred. Coverage among delivered sets rose by 0.17 to 0.36 points and mean width increased by 0.09 to 0.58 labels. The fresh-only fit used less of its permitted size on CIFAR-100. The oracle lower bounds in Table~\ref{tab:fiveimagecert} allow the fresh auditor to use the entire budget.
