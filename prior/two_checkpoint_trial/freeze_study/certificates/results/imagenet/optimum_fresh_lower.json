@@ -1,0 +1,149 @@
+{
+  "bank": 40,
+  "fresh_lower_witness_facing_the_fitted_fresh_audit": {
+    "absolute_coverage_delivered_pct": {
+      "denominator": {
+        "interval": [
+          0.8195650522926023,
+          0.8212371635216529
+        ],
+        "mean": 0.8204011079071276
+      },
+      "interval": [
+        90.69717223853098,
+        91.07337032879418
+      ],
+      "mean": 90.88507959540027,
+      "numerator": {
+        "interval": [
+          74.48388846860598,
+          74.64055151598174
+        ],
+        "mean": 74.56221999229386
+      }
+    },
+    "loss_per_submission": {
+      "interval": [
+        1.1897400059698415,
+        1.2033870355728835
+      ],
+      "mean": 1.1965635207713625
+    },
+    "mean_set_size_delivered": {
+      "denominator": {
+        "interval": [
+          0.8195650522926023,
+          0.8212371635216529
+        ],
+        "mean": 0.8204011079071276
+      },
+      "interval": [
+        2.3192249116710757,
+        2.3525625552665024
+      ],
+      "mean": 2.335876746580403,
+      "numerator": {
+        "interval": [
+          1.90463368802951,
+          1.928078053628609
+        ],
+        "mean": 1.9163558708290596
+      }
+    },
+    "withheld": {
+      "interval": [
+        0.17876283647834718,
+        0.18043494770739765
+      ],
+      "mean": 0.17959889209287241
+    }
+  },
+  "improvement_lower": 0.07686314198702893,
+  "lower_worst_harm_every_fresh_audit": 1.1149848379448974,
+  "material_certificate": false,
+  "noise": 0.055,
+  "pools": 700000,
+  "positive_certificate": true,
+  "tag": "imagenet",
+  "terms": [
+    {
+      "empirical_dual": 0.0,
+      "lambda": 0,
+      "lower": -0.010521513418430122,
+      "radius": 0.010521513418430122
+    },
+    {
+      "empirical_dual": 0.4510997588513402,
+      "lambda": 1,
+      "lower": 0.4389212713253873,
+      "radius": 0.012178487525952922
+    },
+    {
+      "empirical_dual": 0.6760048713920347,
+      "lambda": 2,
+      "lower": 0.6619262838409383,
+      "radius": 0.014078587551096314
+    },
+    {
+      "empirical_dual": 0.8352262621557697,
+      "lambda": 3,
+      "lower": 0.8191431555021813,
+      "radius": 0.016083106653588416
+    },
+    {
+      "empirical_dual": 0.9716266800103168,
+      "lambda": 4,
+      "lower": 0.9534644997453444,
+      "radius": 0.018162180264972398
+    },
+    {
+      "empirical_dual": 1.0809204992235393,
+      "lambda": 5,
+      "lower": 1.0606257338559648,
+      "radius": 0.020294765367574425
+    },
+    {
+      "empirical_dual": 1.1374564189669985,
+      "lambda": 6,
+      "lower": 1.1149848379448974,
+      "radius": 0.02247158102210091
+    },
+    {
+      "empirical_dual": 1.101218981947587,
+      "lambda": 7,
+      "lower": 1.0765307459367877,
+      "radius": 0.024688236010799447
+    },
+    {
+      "empirical_dual": 1.0516256750287232,
+      "lambda": 8,
+      "lower": 1.0246863475420036,
+      "radius": 0.026939327486719594
+    },
+    {
+      "empirical_dual": 1.0017571335745739,
+      "lambda": 9,
+      "lower": 0.9725378528071557,
+      "radius": 0.029219280767418192
+    },
+    {
+      "empirical_dual": 0.9518450343578568,
+      "lambda": 10,
+      "lower": 0.9203212135960978,
+      "radius": 0.03152382076175908
+    },
+    {
+      "empirical_dual": 0.8519511762161047,
+      "lambda": 12,
+      "lower": 0.8157538054430118,
+      "radius": 0.03619737077309294
+    },
+    {
+      "empirical_dual": 0.7020542139492405,
+      "lambda": 15,
+      "lower": 0.6587053179903867,
+      "radius": 0.04334889595885387
+    }
+  ],
+  "upper_trained_rank_worst_harm": 1.0381216959578685
+}

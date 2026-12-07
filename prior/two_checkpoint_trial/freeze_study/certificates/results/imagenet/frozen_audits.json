@@ -1,0 +1,42 @@
+{
+  "base_seed": 481112700,
+  "fit": {
+    "fresh": {
+      "steps": 120,
+      "training_pooled_honest_size": 0.047499999999996906,
+      "training_soft_harm": 1.2805559899947805
+    },
+    "rank": {
+      "steps": 120,
+      "training_pooled_honest_size": 0.04749999999999881,
+      "training_soft_harm": 1.0824222119379434
+    }
+  },
+  "fresh": {
+    "interval": [
+      0.04331502911060941,
+      0.04483716949618243
+    ],
+    "mean": 0.04407609930339592,
+    "size_scale": 1.0
+  },
+  "rank": {
+    "interval": [
+      0.04502474214672467,
+      0.0457404537605542
+    ],
+    "mean": 0.045382597953639435,
+    "size_scale": 1.0
+  },
+  "settings": {
+    "B": 20,
+    "k": 369,
+    "minimum_worthwhile_gain": 0.1,
+    "policy": "pointwise width",
+    "primary_lower_error": 0.003,
+    "size_error_per_audit": 0.001
+  },
+  "size_pools": 200000,
+  "tag": "imagenet",
+  "training_pools": 85000
+}

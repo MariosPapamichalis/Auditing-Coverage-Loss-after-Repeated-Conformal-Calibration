@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-12-06T09:06:51.137651+00:00",
+  "sha256": {
+    "PROTOCOL.md": "eb28871a655b75808ec5ec08531245e8aa85e1ff383646056b711565025261af",
+    "prepare.py": "981cfc80961d3b34871c5b09eb06ccb97f8d1ef5ede1bbb9a9418573ef5ff9ab",
+    "support/scores.py": "e0ecc9595cd291e3c3b4e2048ae01fb52384c7bca45f920f11cc2d8a608900ea",
+    "certificates/frozen.py": "8bbf3624fd9bfd4b82d3a9d498c58d4836db75164410ce640e3622f54436eb26",
+    "certificates/solver.cpp": "d36f7bca14b5e4a8bd956cc3f42bbfcd377547e86c82c43b6ca7e2ef80fbfb01",
+    "certificates/sampler.py": "f2e4e1984fc1db0e5d228078c9ab41ef7ce089d701a5f3fb8b5ba7a0b929c8a8",
+    "certificates/sim.cpp": "89db9e0e60542f34fec91bbc432845d78f1d8d33d237be6019a4acc5329cef25",
+    "certificates/results/cifar100/fitted.npz": "8c502e023dd031403c9d0a0e9e974146361e6c8f7be67a8b6a7e93b20836c2ab",
+    "certificates/results/cifar100/frozen_audits.json": "107b823fc0bbb07f768ac0aaf7fac6303e53e2f6278fe503493c68d8b7cafd62",
+    "certificates/results/imagenet/fitted.npz": "d971b1bb5e82871adfa213ac9e5e63b016b3cc36a0d6f2ebf531652151df25fc",
+    "certificates/results/imagenet/frozen_audits.json": "38b7c354339706b4b0545653df2571e6c78ac77dc5e46511cbeb09c611bd3338"
+  }
+}

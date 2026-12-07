@@ -1,0 +1,15 @@
+{
+  "dataset": "ImageNet-1K official validation",
+  "checkpoint": "torchvision vit_l_16 IMAGENET1K_V1",
+  "source_release": "ViGeng/prediction-datasets mirror",
+  "source_commit": "e08bd7a1b37e8fbf9916a141626f5a27027feb62",
+  "source_url": "https://huggingface.co/datasets/ViGeng/prediction-datasets/resolve/e08bd7a1b37e8fbf9916a141626f5a27027feb62/imagenet1k/val/vit_l_16-IMAGENET1K_V1-imagenet1k-val.csv.gz",
+  "upstream_bytes": 190599325,
+  "upstream_sha256": "40dc53beadf610c886ab235828ad0b3c126d5cee6dbee44f18e0c42d2db286c7",
+  "rows": 50000,
+  "classes": 1000,
+  "labels": "Original source labels. Each of 1,000 classes occurs exactly 50 times.",
+  "ordering": "Ascending ILSVRC2012_val_00000001 to ILSVRC2012_val_00050000",
+  "logits_npy_sha256": "8868cd8e35036609cfe9344d040ab8d5f56113dd9b2919c5a1b1be8de31e8140",
+  "labels_npy_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8"
+}

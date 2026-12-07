@@ -1,0 +1,2 @@
+670f650ea3d86b45b437ea6ec40b2d2a49de28997dc04f0be604332ab13bbeb9  ../certificate/cifar_policy.npz
+e79e6f8c35a258a72cb33f88b41035b4a020b97e1ac7fe3cc2d629c6626565e4  ../certificate/imagenet_policy.npz

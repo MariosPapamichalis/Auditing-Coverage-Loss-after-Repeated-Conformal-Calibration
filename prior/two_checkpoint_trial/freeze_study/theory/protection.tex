@@ -1,0 +1,103 @@
+\section{Protection with dependent scores}
+
+Consider $J$ scores fixed before enrollment. Transform each true-label score by its continuous population distribution function. The resulting coordinates have uniform marginals and may be dependent. Each of $B$ attempts independently draws $n$ of the same $N$ enrolled rows and calibrates each score at order $k$. Write $U_{ij}$ for cutoff coverage with score $j$ on attempt $i$. We consider the aligned menu, in which public mean width is the same increasing function of coverage for all scores. The honest winner on draw $i$ is therefore the family $J_i$ with smallest $U_{ij}$, with coverage $X_i=\min_j U_{ij}$. The analyst can publish any of the $B$ winners, subject to a common expected submitted-width cap. The first winner is the reference. For a selected candidate $i$, the audit's pass probability multiplies the signed paired loss $X_1-X_i$. Losses here are fractions. The fresh oracle knows the score laws and observes $(J_i,X_i)$. Independent fresh cases cannot improve its minimax value because they are independent of the realized calibration history given the public winner. The rank auditor also observes the enrolled inclusive rank of the submitted cutoff. Let $V_{\rm fr}$ and $V_{\rm rk}$ denote their minimax losses per submission.
+
+\begin{theorem}[Strict protection for an aligned menu]
+Suppose the $J$ transformed scores have a joint density positive almost everywhere on $(0,1)^J$. If $B\ge2$, $N>n$, $1\le k\le n$ and $0<\alpha<1$, then for every feasible expected width cap,
+\begin{align*}
+  0\le V_{\rm rk}&\le (1-w) V_{\rm fr}<V_{\rm fr},\
+  w&=\int_0^\alpha F_X^{-1}(u)^{N-n}\,du,
+\end{align*}
+where $F_X$ is the honest winner's coverage distribution. This statement allows arbitrary dependence with the stated support and includes arbitrary randomized fresh audits of size at most $\alpha$. If either $B=1$ or $n=N$, the values are both zero.
+\end{theorem}
+
+\begin{proof}
+Put $m=N-n$ and call a candidate safe if the verified rank of its winning score is $k+m$. On such a candidate the authorized first draw's $k$th cutoff for the submitted score cannot exceed the submitted cutoff: the $k$th smallest member of any $n$-subset is no higher than the $(k+m)$th enrolled score. Since the first draw uses the least-coverage score by the aligned width assumption, $X_1\le X_i$. Thus a safe candidate cannot deliver positive paired loss. Given the public winner $(j,x)$, all omitted rows are independent of the chosen subset, and each has probability $x$ of lying below the submitted cutoff for family $j$. Exactly $k$ drawn scores lie below or at the cutoff, so the conditional probability of a safe candidate is $x^m$.
+
+Write $f$ for an admissible fresh audit's flag function. It can be extended to exhaust its size budget because the analyst may restrict its choices to candidates with $X_1-X_i\ge0$: replacing any negative-loss choice by the first draw weakly reduces width and raises payoff. The fresh audit accordingly spends honest probability $b=\mathbb E[f(J,X)X^m]\ge w$ flagging safe candidates. This inequality is the fractional budget allocation to the lowest values of $X^m$. A rank auditor passes all safe candidates. It scales the original pass probability off the safe set by $1-\delta$, with
+\[
+  \delta=\min\left\{1,\frac{b}{\mathbb E[(1-f(J,X))\mathbf1_{\{\mathrm{not\ safe}\}}]}\right\}.
+\]
+If the denominator is zero, set $\delta=1$. This audit uses at most the original false-alarm budget and uniformly scales every positive candidate payoff by $1-\delta$. Since $\delta\ge b\ge w$, it gives the upper bound, taking a sequence of fresh audits approaching their infimum if necessary.
+
+For strictness, the narrowest of all $B$ candidates is always feasible whenever any policy satisfies the cap. Its conditional positive loss mass at every public winner $(j,x)$ has positive density relative to the honest law. To see this, condition on attempt 2 and its winner. For almost all $x\in(0,1)$, there is positive conditional probability that all drawn rows have scores above $x$ in the other coordinates, and that one omitted row has all coordinates above $x$. If the first draw swaps the row attaining the submitted $j$-cutoff for that omitted row, all of its cutoffs exceed $x$. Choosing all remaining draws equal to the first has positive probability. On this event attempt 2 is the unique minimum and its loss is positive. Positivity comes from the joint density assumption and from sampling every subset with positive probability. Let $h(j,x)$ denote the positive loss density of this attack with respect to the honest public law. Any size-$\alpha$ fresh audit passes honest mass at least $1-\alpha$, and the integral of the lowest $1-\alpha$ fraction of $h$ is positive. Thus $V_{\rm fr}>0$ and $w>0$. The degenerate cases give the authorized rule on every choice.
+\end{proof}
+
+The uniform bound can be small. For example, the safe fraction conditional on coverage $.9$ is $.9^m$, which is tiny when the omitted pool is large. If $m$ is fixed, $n$ grows, and $k/n\to p\in(0,1)$, then $w\to\alpha p^m$ by concentration of the finite score menu. The absolute loss gap still tends to zero: on every list the selected coverage range is at most
+\[
+  \max_{j\le J}\{U_{(k+m),j}^{\rm pool}-U_{(k),j}^{\rm pool}\},
+\]
+whose expectation is at most $Jm/(N+1)$. So this is a relative protection bound, with an absolute bound on the scale of the effect.
+
+\paragraph{An exact formula at two attempts.}
+When $B=2$ and keeping the lower-coverage candidate meets the width cap, that policy is optimal against every audit. For either record $E$, let $h_E(e)=\mathbb E[(X_1-X_2)_+\mid E_2=e]$. If $F_{h_E}^{-1}$ is the quantile function of that conditional loss under the honest law of $E_2$, the exact protection value is
+\[
+  V_E=\int_0^{1-\alpha}F_{h_E}^{-1}(u)\,du.
+\]
+Indeed flagging the largest conditional loss removes the most expected harm per unit honest probability and randomization handles a boundary atom. The fresh score is the conditional expectation of the rank score given the fresh record. The above rank comparison explains why this improvement is strict here even though both records know exact absolute coverage.
+
+\subsection{A matching local population calculation}
+
+Let $G,Z_1,\ldots,Z_B$ be independent centered normal $J$-vectors with correlation matrix $\Sigma$. Within a vector the scores can be dependent. For $0<\rho<1$ write $s=\sqrt{\rho}$, $t=\sqrt{1-\rho}$, and define
+\[
+ Y_{ij}=sG_j+tZ_{ij},\qquad J_i=\mathop{\mathrm{argmin}}_jY_{ij},\qquad Y_i=Y_{i,J_i}.
+\]
+Here $G$ models the common pool, and $Z_i$ the remaining calibration variation. The public record is $(J_i,Y_i)$, while the verified record also contains $Z_{i,J_i}$. Equivalently, it reveals $G_{J_i}$. At honest size $\alpha$ define $\mathcal V_E(\rho,\Sigma)$ as the minimum worst loss per submission for this population experiment. The candidate loss on draw $i$ is $Y_1-Y_i$, and there is no binding width cap. Since the analyst can keep the first candidate, its exact objective against pass function $a$ is $\mathbb E\max_i a(E_i)(Y_1-Y_i)$.
+
+For $B$ independent standard normal scalars $Z_i^*$ write
+\[
+ \mu_B=\mathbb E[-\min_{i\le B} Z_i^*],\qquad
+ v_B(\alpha)=\inf_{0\le a\le1,\ \mathbb E a(Z_1^*)\ge1-\alpha}
+    \mathbb E\max_{i\le B}a(Z_i^*)(Z_1^*-Z_i^*).
+\]
+The second value is a one-dimensional game with matching numerical lower and upper bounds, computed below.
+
+\begin{theorem}[When the rank changes protection]
+Fix $B\ge2$, $J$, $0<\alpha<1$ and a positive definite $\Sigma$. The following limits hold for unrestricted measurable randomized audits.
+\begin{enumerate}
+\item As $\rho\to0$, both disclosures have the same limiting minimax loss, namely the game with independent $J$-vectors of law $N(0,\Sigma)$ and observations $(J_i,Y_i)$. Their absolute difference tends to zero.
+\item As $\rho\to1$,
+\[
+    \frac{\mathcal V_{\rm fr}(\rho,\Sigma)}{\sqrt{1-\rho}}
+       \longrightarrow (1-\alpha)\mu_B,\qquad
+    \frac{\mathcal V_{\rm rk}(\rho,\Sigma)}{\sqrt{1-\rho}}
+       \longrightarrow v_B(\alpha)<(1-\alpha)\mu_B .
+\]
+The absolute gain tends to zero, but the rank removes a strictly positive fraction of the remaining calibration-search loss.
+\item For fixed $B,J,\Sigma$ the errors in the two normalized high-fraction limits are $O(\sqrt{(1-\rho)/\rho})$. Their constants depend on the inverse standard deviations of $G_j-G_k$ and, for the fresh result, on the inverse conditional standard deviations of $G_j$ given $G_{-j}$. Thus the common-family approximation is uniform when both sets of variances stay away from zero. Perfect duplicate scores can first be collapsed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For low sampling fractions, represent the verified record by $(J_i,Y_i,G_{J_i})$, which is equivalent for each $0<\rho<1$. The joint array $(G,(Y_{ij})_{i,j})$ converges in total variation to independent $G$ and iid attempt vectors, by the convergence of nonsingular Gaussian densities. All listwise loss maxima are dominated by twice the largest absolute coordinate of the attempt vectors. Their tails are uniformly integrable, so convergence of expectations is uniform over all measurable pass functions. The honest sizes likewise converge uniformly. To enforce exact size when moving between two laws, multiply the flag function by $\min(1,\alpha/(\alpha+\varepsilon))$ where $\varepsilon$ bounds the change in size. This changes the payoff by at most $\varepsilon/\alpha$ times its integrable envelope. Under the independent limiting law, averaging the verified audit over $G$ conditionally on the attempt vectors gives a fresh audit at the same size. Conditional Jensen for the maximum makes the averaging weakly better for the auditor. The two limiting games coincide.
+
+For high sampling fractions put $J_0=\arg\min_jG_j$ and $K=\max_{i,j}|Z_{ij}|$. Except on the event $A=\{\min_{j<k}|G_j-G_k|\le 2tK/s\}$, the winner is $J_0$ on every draw. For one score take $A=\varnothing$. Replace all scores on each list by the shared-family candidates $(J_0,sG_{J_0}+tZ_{i,J_0})$. Both models' paired losses divided by $t$ have absolute value at most $2K$ since $|Y_i-sG_{J_0}|\le tK$. Their information and normalized loss coincide on $A^c$. The absolute change in every audit's normalized risk is therefore at most $4\mathbb E[K\mathbf1_A]$, and the change in honest size is at most $\Pr(A)$. Conditioning on the independent $K$ and bounding the density of $G_j-G_k$ gives
+\[
+ \Pr(A)\le \frac{4t}{s\sqrt{2\pi}}\,
+       \mathbb E[K]\sum_{j<k}\frac{1}{\sqrt{\operatorname{Var}(G_j-G_k)}} ,
+\]
+and the same expression with $\mathbb E[K^2]$ bounds $\mathbb E[K\mathbf1_A]$. Size rescaling as above makes the games equivalent up to these errors.
+
+In the shared-family verified game, condition on $G,J_0$. The residuals $Z_{i,J_0}$ are iid standard normal and independent of $G,J_0$. Conditional averaging over $G,J_0$ and Jensen show that an optimal rule can depend only on the submitted residual. Conversely this rule is available, so the normalized value is exactly $v_B(\alpha)$.
+
+For the shared-family fresh game, passing with constant probability $1-\alpha$ gives the upper bound $(1-\alpha)\mu_B$. For the lower bound consider the analyst taking the smallest $Z_{i,J_0}$. Its normalized damage is $D=Z_{1,J_0}-M$ with $M=\min_i Z_{i,J_0}$. The joint law of $(D,M)$ is independent of $(G,J_0)$. Write $g_j$ for the subdensity of $sG_j$ with event $J_0=j$. For any fresh audit, its honest-size integral and retained-loss integral involve $g_j(\cdot-tZ_{1,J_0})$ and $Dg_j(\cdot-tM)$, respectively. Replacing by $g_j$ and $Dg_j$ incurs errors bounded by the corresponding expected weighted $L^1$ translation distances, uniformly over every pass function. The limiting retained loss is therefore at least $(1-\alpha)\mu_B$. To bound the errors, condition on $G_{-j}$. The subdensity is a conditional normal density of $sG_j$ truncated to $sG_j\le s\min_{k\ne j}G_k$, averaged over the other coordinates. Its total variation as a function on the line is bounded by $3/(s\sqrt{2\pi\operatorname{Var}(G_j\mid G_{-j})})$: integrate the absolute derivative of the normal density and include at most one boundary jump. Translation by $u$ changes it in $L^1$ by at most this constant times $|u|$. Both $\mathbb E|Z_{1,J_0}|$ and $\mathbb E[D|M|]$ are finite.
+
+Finally consider the scalar rank game at constant pass $a_0=1-\alpha$. The unique maximizing candidate is the minimum rank almost surely; if it is first its loss is zero and every other loss is negative. Define $q=\Phi^{-1}(\alpha)$ and a zero-honest-mean direction $h(z)=\alpha-\mathbf1_{\{z\le q\}}$. For sufficiently small $\epsilon>0$, $a_0+\epsilon h$ is admissible. Differentiation at zero under the expectation is valid by the almost sure uniqueness and the integrable loss envelope. Its derivative is $\mathbb E[D h(M)]$. The density of the weighted law of $M$ with respect to the honest standard normal law is
+\[
+  d(z)=(B-1)\overline\Phi(z)^{B-2}
+             \{\varphi(z)-z\overline\Phi(z)\}.
+\]
+It is strictly decreasing. Therefore $\mathbb E[D h(M)]<0$. The constant audit is strictly improvable, proving the gap.
+\end{proof}
+
+For two attempts, one integral gives $v_2(\alpha)$. For all $B$, $v_B(\alpha)\le\mathbb E[(Z-z_\alpha)_+]$ by flagging the bottom honest $\alpha$ fraction of ranks, where $z_\alpha=\Phi^{-1}(\alpha)$ and $Z$ is standard normal. This upper bound is independent of $B$. Thus in the high-fraction limit the rank advantage grows with the leading $\sqrt{2\log B}$ scale of the fresh value as $B$ tends to infinity. The assertion takes the high-fraction limit first. More quantitatively, the switching error includes $\mathbb E K^2=O(\log(BJ))$, and the fresh translation term includes $\mathbb E[D|M|]=O(\log B)$.
+
+\paragraph{Computable matching bounds.}
+Round a standard normal to the midpoint of equal cells of width $h$ on $[-L,L]$, assigning each tail to its nearest endpoint cell. The exact finite game with those rounded candidate values is a linear program. For fixed first cell and pass vector, order the payoffs of the other cells. Adjacent differences of their cumulative masses raised to the power $B-1$ give the distribution of their maximum. This computes a best response and an affine support of the objective. A feasible pass vector gives an upper bound. A mixture of the generated analyst policies gives a lower bound by computing the auditor's best response with its honest budget. For rounded payoffs the auditor need only see the cell, by averaging its full-record rule within each cell and applying conditional Jensen to the maximum. Rounding changes any expected listwise payoff by at most
+\[
+ h+(B+1)\,\mathbb E[(|Z|-L)_+],
+\]
+uniformly over all pass functions, since the first candidate and the chosen candidate each contribute at most half a cell in the interior. These two feasible bounds plus the rounding allowance enclose the scalar normal value. Letting $L\to\infty$ and $h\to0$ makes the allowance vanish. At 5\% honest false alarms, the limiting fresh and rank values are $0.535980$ and $0.460566$ for $B=2$ by quadrature. With $L=5$ and 240 cells, the two values are $1.104816$ and $[0.8258,0.9218]$ for $B=5$, and $1.774101$ and $[1.0505,1.1762]$ for $B=20$, with endpoints rounded outwards. The latter improvement removes between 33.7\% and 40.8\% of the limiting fresh-audit loss.
+
+\paragraph{Connection to calibration.}
+For an iid enrollment population, fixed $J,B$, atomless fixed scores, and $k/(n+1)=p+o(n^{-1/2})$, the joint first-order law of the centered cutoff coverages and the pool count residuals gives this Gaussian experiment at a fixed interior $n/N\to\rho$. Its covariance $\Sigma$ is that of the indicators of being below the population $p$-quantile in each family, divided by $p(1-p)$. The shared-pool term arises because independent $n$-subsets overlap in $n^2/N+o_P(n)$ cases. For a proof, condition on the subset masks, apply the multivariate triangular array central limit theorem to the bounded indicator sums (their overlap covariance concentrates), and use the quantile expansion at $p$ for each score. Stochastic equicontinuity of the empirical distribution functions makes the normalized count at the realized cutoff equal to the normalized cutoff minus its pool component up to $o_P(1)$. The coverage scale before taking the high-fraction limit is $\sqrt{p(1-p)/n}$. Aligned widths then select the minimum, whose index converges because normal score differences have no atoms. This first-order relation alone does not transfer minimax values over unrestricted finite-sample audits: weak convergence does not control tests that vary at the discrete rank scale. The sharp limiting values and rates just proved apply to the stated Gaussian population experiment. The preceding strict finite conformal theorem has no such approximation.

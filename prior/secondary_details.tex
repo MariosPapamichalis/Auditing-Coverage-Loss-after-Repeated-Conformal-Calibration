@@ -1,0 +1,163 @@
+\subsection{Changing the training objective}
+\label{app:fitted-objectives}
+We compared detection and protection objectives in a separate three-replay experiment. CIFAR-100 used DenseNet-40 test predictions from \citet{kull2019dirichlet}. ImageNet and ImageNetV2 used ConvNeXt-Base predictions from \citet{hekler2025outputs,recht2019v2}. The protocol assigned 10\% of rows to public width, 20\% each to development and test enrollment, and 15\% and 35\% to development and test coverage. Each candidate qualified by having the smallest width against three new replays. The first qualifying candidate among twenty was released, with the first candidate retained if none qualified.
+
+Each auditor received the same score identity, cutoff, public width, and verified rank. On 16,000 training and 5,000 validation bundles, the detection procedure chose between a low-count threshold and three classifier scores. The protection procedure chose among the fitted detector, predicted coverage, direct regression on paired loss, and two likelihood-weighted regressions. Its validation criterion was mean signed loss among passes. An independent bank of 9,999 honest reports fixed each cutoff before evaluation on 10,000 new paired bundles. The top 500 of 10,000 randomized ranks flag a test report, giving 5\% honest false alarms marginally over test and reference draws. The paired bootstrap resampled the two banks separately and preserved the pairing of policies within a bank.
+
+On the primary CIFAR-100 checkpoint the estimated benefit of choosing for protection was $-0.017$ coverage points (95\% interval $[-0.031,-0.004]$). On ImageNet the estimated benefit was $0.006$ ($[-0.005,0.017]$). On ImageNetV2 the pointwise intervals were $[-0.025,-0.002]$ with local training and $[-0.016,-0.002]$ when only the honest reference bank changed. The prespecified material benefit was 0.05 points. A secondary check excluding 17 ImageNet outcome rows with repeated logits across reservoirs gave a benefit of $0.0062$ points ($[-0.0051,0.0171]$).
+
+\paragraph{How much could the best auditor gain?}
+For the three-replay DenseNet-40 experiment, the benchmark law has finitely many evidence atoms $e=(\text{score},\text{cutoff},R)$. Public width is determined by the first two coordinates. Let $p_e=P(E=e)$, $q_e=Q(E=e)$, and $h_e=\mathbb E_Q[D\mathbf 1_{\{E=e\}}]$. For each candidate passing mean $r$, the smallest attainable centered numerator equals
+\[
+  \min_{0\leq\phi\leq1,\ \sum_e p_e\phi_e\leq.05}
+            \sum_e(h_e-rq_e)(1-\phi_e).
+\]
+Every admissible auditor passes at least $1-\beta_E(.05)$ of searches. The minimum therefore changes sign at the least attainable passing mean. For $p_e>0$, the minimizing audit spends its flag budget in decreasing order of positive $(h_e-rq_e)/p_e$. This follows by exchanging honest flag mass between two out-of-order atoms.
+
+Let $d_e$ be the flag probability of the low-rank detector, averaged over its honest reference bank. At any fixed $r$ and $\lambda\geq0$, the increase over $d$ in centered loss removed by any level-$.05$ audit is bounded above by
+\[
+ .05\lambda+\sum_e(h_e-rq_e-\lambda p_e)_+
+       -\sum_e d_e(h_e-rq_e).
+\]
+The bound follows by relaxing the honest size constraint with multiplier $\lambda$ and maximizing each atom separately. We fixed $r=.938$ and $\lambda=2.30$ before generating 14 million paired releases. The sum of empirical positive parts dominates the empirical sum on the fixed set of atoms where the population summand is positive. A one-sided empirical Bernstein bound on this latter sum accounts for rare atoms. Four million independent honest counts bounded the detector's reference law. A separate, feasible audit ranked evidence atoms by estimates of their signed excess loss. Three million honest reports calibrated its frozen ranking, and a final independent stream of 12 million pairs supplied a lower bound on its gain. The combined upper and lower bounds put the largest gain over $d$ between $0.0017$ and $0.0137$ points (simultaneous Monte Carlo confidence at least 95\%). The comparator averages over reference banks. Its passing mean was estimated at $0.9371$ points, compared with $0.926$ in the prospective test with a single bank.
+
+\subsection{Conditional loss}
+\label{app:game-details}
+
+\paragraph{Information and units.}
+Fix the checkpoint, the score tables, and their partition. Each independent experiment draws an ordered pool of 700 eligible examples without replacement. Within the pool, each of twenty attempts uses an independent uniform subset of 400. For each score, the 361st smallest true-label score is the cutoff. Each attempt returns one rule, the score and cutoff with the smallest mean set size on the public features. Equal widths favor the first score in the registered menu. The inclusive count on the pool counts all ties at the submitted cutoff. Duplicate values of a cutoff within a score therefore specify the same release. The honest procedure publishes the first attempt.
+
+For attempt $i$, write $e_i$ for the score, cutoff, public width $W_i$, and verified pool count. Write $C_i$ for coverage on the fixed outcome population, in percentage points, and $D_i=C_1-C_i$. A complete table of outcome coverages makes $C_i$ a function of the score and cutoff. The oracle auditor may use this table. The implemented analyst estimates each $C_i$ from separate development labels and observes the announced pass probabilities. Its choice precedes the audit coin.
+
+Let $P$ be the one-attempt evidence law. The auditor chooses $a(e)\in[0,1]$, the probability of passing a release, subject to $\mathbb E_P[1-a]\leq\alpha$. Here $\alpha=0.05$. A publication policy $s$ maps each candidate list to a lottery over its twenty indices. Its unconditional expected width must satisfy $\mathbb E_s W_I\leq w_0$. The reference $w_0$ is the expected width of the first candidate winning a comparison against three independent replay candidates from its pool, with a uniform ordering at ties, up to twenty attempts. If no candidate qualifies, the procedure returns the first. For this secondary criterion, the game asks for the smallest worst-case signed mean loss among passes,
+\[
+ V=\min_a\max_s
+ \frac{\mathbb E_s[a(e_I)D_I]}{\mathbb E_s[a(e_I)]}.
+\]
+All expectations include the random pool. A reduction in coverage of two percentage points corresponds to $D_i=2$.
+
+\paragraph{Characterization for the finite benchmark law.}
+Put $a_i=a(e_i)$. For every admissible audit and every publication policy,
+\begin{align*}
+ \mathbb E_s[a_I]
+ &\geq \mathbb E\!\left[\prod_{i=1}^{20}a_i\right]\\
+ &=\mathbb E\!\left[\mathbb E(a_1\mid\text{pool})^{20}\right]
+ \geq (1-\alpha)^{20}.
+\end{align*}
+The product is at most the smallest pass probability. Independence conditional on the pool gives the equality. Jensen's inequality gives the last step.
+
+For a pivot $r$, define
+\begin{equation}
+\label{eq:app-centered-game}
+ G(r)=\inf_{a,\,\mu\geq0}
+ \mathbb E\max_{1\leq i\leq20}
+ \{a_i(D_i-r)-\mu(W_i-w_0)\},
+\end{equation}
+where $a$ ranges over admissible audits and $\mu$ is scalar. To see why $G(V)=0$, fix $a$ and maximize $\mathbb E_s[a_I(D_I-r)]$ over $s$. This is a finite linear program with one expected-width constraint and one simplex per candidate list. Dualizing the width constraint gives its price $\mu\geq0$. Given $\mu$, the optimizing policy picks a largest penalized payoff on each list. Linear programming duality gives the expectation in (\ref{eq:app-centered-game}) minimized over $\mu$. The width-feasible policy exhibited below makes the primal feasible on the certified event. The centered payoff is bilinear on compact policy polytopes, so its two orders of optimization agree. For any policy pair, increasing $r$ by $h>0$ decreases that payoff by an amount between $h(1-\alpha)^{20}$ and $h$. These inequalities persist under optimization and give a unique zero. The sign of the optimized payoff compares $r$ with $V$ because every denominator is positive. This exact characterization allows policies to know the finite law. The implemented lower witness requires only a development estimate of coverage. The numerical upper certificate even permits the analyst to observe every $D_i$.
+
+\paragraph{One feasible policy against every auditor.}
+Fit a shadow audit to the calibration counts and empirical coverage curves on development data. Its pass surface interpolates on coverage and count separately within each score family. Let $b_i$ be its pass probability for candidate $i$, let $\widehat C_i$ be development coverage, and let $g(\widehat C_1)$ round the first coverage to the nearest quarter-point in $[81,97]$, clipping at the endpoints. With independent standard Gumbel variables $Z_i$, select the largest of
+\[
+ b_i\{g(\widehat C_1)-\widehat C_i-r_s\}+0.035Z_i,
+ \qquad r_s=1.7264109616.
+\]
+The same fitted $r_s$ enters the response to the announced audit in the main experiment. That response uses $a_i$, the unrounded $\widehat C_1$, and deterministic maximization. The two policies establish different claims. Only the shadow policy must work against every admissible audit.
+
+Fix the shadow policy. For every evidence value $e$, put $p_e=P(e)$, $q_e=\Pr(e_I=e)$, and $h_e=\mathbb E[D_I\mathbf 1\{e_I=e\}]$. For any $\lambda\geq0$ and admissible $a$,
+\begin{align}
+\label{eq:app-cell-dual}
+ \mathbb E[a_I(D_I-r)]
+ &\geq \sum_e\min\{h_e-rq_e,\lambda p_e\}
+        -\alpha\lambda.
+\end{align}
+Indeed, add $\lambda\{\mathbb E_P[1-a]-\alpha\}\leq0$ to the left-hand side and minimize over each $a(e)\in[0,1]$. A positive lower bound $d$ on the resulting sum proves $V\geq r+d$, since the pass probability is at most one.
+
+We estimated the masses by drawing 64 independent within-pool candidates, each with its own Gumbel mark, and integrating over ordered samples of twenty of them. At a fixed value of $g(\widehat C_1)$ all priorities are known. With $t$ competitors of lower priority, an item beats all others in a uniform twenty-item subset with probability $\binom{t}{19}/\binom{64}{20}$. Conditional on the subset, each of its twenty items is equally likely to be first. Summing contributions only for first items in the specified bin, then summing over bins, accounts for the dependence of the priorities and $D_I$ on the first item. Exchangeability gives the original twenty-candidate law. Each pool yields one vector of masses.
+
+Minimizing the empirical dual over evidence cells can give a value below the one attained by the population minimizer on the same simulated data. This direction permits a one-sided lower bound without assigning zero population mass to unseen cells. Apply an empirical Bernstein bound to the per-pool payoff of that fixed population minimizer. Its empirical variance is at most
+\[
+ \inf_c\frac{1}{N-1}\sum_{j=1}^N
+ \max\{(L_j-c)^2,(U_j-c)^2\},
+\]
+where $L_j,U_j$ sum the smaller and larger endpoint payoffs per candidate in pool $j$ before the common constant $-\alpha\lambda$. For a fixed center, this bound follows from $L_j\leq Y_j\leq U_j$ and the fact that the sample mean minimizes the sum of squared deviations of $Y_j$. We used the one-sided allowance $\sqrt{2v\log(2/\delta)/N}+7b\log(2/\delta)/(3(N-1))$, where $v$ is the sample variance or its upper bound and $b$ bounds the outcome span.
+
+On CIFAR-100, two million independent pools gave an empirical dual of $0.00511249$ at $r=1.84$ and $\lambda=1.26$. After subtracting $0.00430312$ for simulation error, (\ref{eq:app-cell-dual}) yields $V\geq1.840809$. The upper confidence bound on the policy's mean width was $2.32122$, below the reference's lower bound of $2.4592$.
+
+\paragraph{One feasible auditor against every policy.}
+For a fixed audit, every choice of $I$ obeys
+\[
+ \mathbb E[a_I(D_I-r)]
+ \leq \mathbb E\max_i a_i(D_i-r).
+\]
+Thus the upper certificate can ignore the width constraint. Let $M$ upper-bound the expectation on the right, and let $L>0$ lower-bound $\mathbb E\min_i a_i$. If $M\geq0$, the risk is at most $r+M/L$. If $M<0$, the bound is $r+M$ because the denominator is at most one. On CIFAR-100 we fitted the oracle pass surface on a development simulation, then evaluated four million new candidate lists at $r=1.982$. The estimated maximum was $-0.0018950$ with allowance $0.0020854$, $L$ exceeded $0.51699$, and the honest false-alarm upper limit was $0.049641$. The resulting upper bound is $1.98237$. The response to this particular audit used three million other pools. With the width and size checks included, the joint error probability for the reported CIFAR-100 bounds was below $0.01$.
+
+If the menu permits publication of any score from any attempt, the analyst has 100 eligible rules. The same lower witness is feasible. On CIFAR-100 a separate upper certificate used a width price of $0.25$ and an audit with at least $0.02$ pass probability everywhere. It bounded this larger game's value by $2.6449$. The lower denominator bound proved above uses the twenty within-attempt winners and does not extend directly to the larger menu.
+
+\subsection{No-audit comparison}
+\label{app:noauditrust}
+
+Set $a(e)=1$ for every submitted rule and retain the same pool, candidate list, score menu, and mean-width constraint as in the rank game. Write $V_0$ for the largest passing loss in this game. On each list,
+\[
+ C_1-C_I \leq C_1-\min_{1\leq i\leq 20} C_i.
+\]
+Selecting the first minimizer attains this upper bound on every list. If this policy satisfies the original mean-width cap, then $V_0=\mathbb E[C_1-\min_i C_i]$. We also evaluated the analyst that substitutes development coverage for true coverage when choosing a candidate.
+
+For each benchmark we generated one million new independent pools and twenty candidates per pool. Conditional on the unordered candidate list, all positions are exchangeable. The mean first coverage therefore equals the average of the twenty coverages, and the first minimizer is uniform over ties. We integrated over these permutations before calculating the sampling variance. A separate 250,000 pools estimated $w_0$ by running the original three-replay search. The oracle policy's mean width was 2.2985 labels on CIFAR-100 and 1.0570 on ImageNet. Its upper width limits, 2.2996 and 1.0575, lie below the reference lower limits of 2.4606 and 1.0875, respectively. The development policy satisfied both caps as well.
+
+For each of the five means on each benchmark we allocated probability $0.00005$ to each tail. With $m$ independent pools, sample variance $v$, range length $b$, and $z=\log(2/0.00005)$, we used the empirical Bernstein radius $\sqrt{2zv/m}+7bz/[3(m-1)]$ \citep{maurer2009empirical}. The signed loss has span at most 100 points for the oracle and 200 for the development policy. The width upper bound for every winner is the smallest, across the five families, of its width at the 40th-largest eligible score. This gives 8.64 and 10.9344 labels. These bounds hold simultaneously with 99.9\% Monte Carlo confidence conditional on the fixed tables.
+
+On CIFAR-100, $V_0$ was 2.169 points ($[2.1632,2.1746]$). On ImageNet it was 1.987 ($[1.9809,1.9923]$). The development strategy gave means of 2.151 and 1.986 points. Subtracting the upper rank-audit certificate from the lower limit for $V_0$, and vice versa, bounds the reduction in the minimax objective. The reductions are $[0.1808,0.3338]$ points on CIFAR-100 and $[0.1545,0.4366]$ on ImageNet. The corresponding fractions of no-audit loss removed are $[8.36,15.35]\%$ and $[7.80,21.92]\%$. Combining the new bounds with the earlier rank-game error allocations gives at least 98\% joint Monte Carlo confidence for the two reductions. Each game permits its own optimizing selection policy. A comparison on the same submitted rules answers a different question.
+
+
+\paragraph{An exactly solvable audit game.}
+Let each of two independent attempts produce rule $A$ or $B$ with equal probability. Their coverages are $90\%$ and $80\%$, and their widths are one and two labels. Two scores can produce these nonnested sets. For instance, let the outcome label always be 1 and $X$ be uniform on $[0,1]$. Rule $A$ returns $\{1\}$ through $X=0.9$ and $\{2\}$ elsewhere. Rule $B$ returns $\{1,2\}$ through $X=0.8$ and $\{2,3\}$ elsewhere. This example uses the finite candidate law of the game characterization.
+
+The honest procedure returns its first rule. Let $x$ be the unconditional probability of publishing $B$ after seeing the ordered list $(A,B)$, and $y$ the probability of publishing $A$ on $(B,A)$. Both variables lie in $[0,1/4]$. The mean submitted width is $1.5+x-y$, and we set its cap at $1.6$. For pass probabilities $a$ on $A$ and $b$ on $B$, honest size at most $0.05$ requires $a+b\ge1.9$. The passing loss in points equals
+\[
+  \frac{10(bx-ay)}{b(0.5+x-y)+a(0.5-x+y)}.
+\]
+With no audit the maximum is exactly one point. The size-constrained game has value $45/47$ points. To see the lower bound, choose $x=0.1$, $y=0$, which switches in two fifths of the $(A,B)$ lists. The resulting ratio increases with $b/a$, whose least feasible value is $0.9$. To attain the upper bound, take $a=1$, $b=0.9$. Writing $d=x-y$, the ratio becomes $10(0.9d-0.1y)/(0.95-0.1d)$. Its maximum occurs at $d=0.1$, $y=0$. Both the width cap and the honest false-alarm constraint are attained. The accompanying script checks the four ordered lists and all vertices of both feasible policy polygons in rational arithmetic.
+
+\subsection{Conditional harm under rank selection}
+\label{app:rankgate}
+
+A separate search law lets us compute how much the verified rank can reduce paired loss among passing releases. Each of 20 attempts draws one of five score families uniformly and calibrates it on 400 of the same 700 enrolled cases. Write $R$ for the enrolled rank of the 361st calibration score. A function $u(r)$ accepts the lowest quarter of the honest rank distribution, randomizing at its boundary. The analyst submits the first qualifying attempt and uses the first attempt if all 20 miss. Thus each attempt uses one score, and the search uses the enrolled rank to screen attempts.
+
+\paragraph{Optimal audit.}
+The public classifier is a pair $(j,g)$, where $j$ is its score family and $g$ its cutoff rank in the private reservoir. A public row key resolves score ties. An oracle that knows the reservoir can recover $g$ from the released cutoff and key. The rank-equipped oracle also observes $r$. For either observation $e$, let $p_e$ and $q_e$ denote its honest and searched masses. Write $D$ for first coverage minus submitted coverage and $b_e=\mathbb{E}_Q[D\mathbf{1}\{e\}]$ for the signed loss mass in that cell. For alarm probabilities $h_e$, the mean loss among passes is
+\[
+ \frac{\mathbb{E}_Q D-\sum_e h_e b_e}{1-\sum_e h_e q_e},
+ \qquad \sum_e h_e p_e\le 0.05 .
+\]
+At a trial value $z$, order cells by decreasing $(b_e-zq_e)/p_e$. Reject positive entries in that order up to the honest budget, randomizing at the last entry if necessary. This maximizes the linear quantity $\sum_e h_e(b_e-zq_e)$ at fixed $z$. At the minimizing ratio, the remaining loss mass equals $z$ times the remaining searched mass. For a public audit, sum $p_e,q_e,b_e$ over $r$ before sorting. Independent fresh outcomes have the same conditional law under both release mechanisms given the classifier.
+
+\paragraph{Dependence through the enrolled pool.}
+Let $H$ denote the enrolled pool, $C(j,g)$ denote outcome coverage, and $m_0(H)$ denote the mean first coverage conditional on $H$ and a failed first gate. For $e=(j,g,r)$, set $\tau=1/4$ and $s=1-(1-\tau)^{20}$. The signed loss mass is
+\begin{equation}
+ b_e=p_e u(r)\frac{s-\tau}{\tau}
+       \big\{\mathbb{E}[m_0(H)\mid e]-C(j,g)\big\}.
+ \label{eq:rankgate-mass}
+\end{equation}
+Only a later qualifying attempt can change coverage. Conditional on $H$, the probability of reaching attempt $t$ is $(1-\tau)^{t-1}$ for every pool. Summing over $t=2,\ldots,20$ gives $(s-\tau)/\tau$ and leaves the first attempt conditional on failure. If $u(r)=0$, the submitted classifier must be the first classifier and $b_e=0$.
+
+Given $(j,g,r)$, a uniform pool contains the cutoff example, $r-1$ examples below it in the score-$j$ ordering, and $700-r$ examples above it. The lower and upper subsets are independent simple random samples within their strata. For a candidate outcome and another score family, count the cases in each stratum that precede that outcome under the other score. The two sampled counts are hypergeometric. Their sum, plus the indicator for the cutoff example, gives the number of enrolled cases preceding the outcome. Averaging the first-failure rank survival probability at this count over score families and outcomes gives the conditional expectation in \eqref{eq:rankgate-mass}.
+
+\paragraph{Numerical evaluation.}
+The private reservoirs comprise 2,400 CIFAR-100 cases and 12,000 ImageNet cases. We bound the conditional first coverage in each cell and solve the audit optimization under both endpoints while holding the total mean loss fixed. The computation bounds omitted rank tails and gives each endpoint a floating-point allowance of $10^{-6}$ percentage points. An exhaustive small example checked the shared-pool calculation against enumeration and the optimum against a linear program.
+
+On CIFAR-100 the numerical enclosures for public and rank-equipped audits are $[1.03384,1.03386]$ and $[0.98198,0.98199]$ percentage points of paired loss among passes. On ImageNet they are $[1.05612,1.05613]$ and $[1.00724,1.00726]$. Subtracting the unrounded endpoints bounds the gain at $[0.05186,0.05187]$ and $[0.04887,0.04888]$ points, respectively. The unfiltered losses are 1.15313 and 1.24314 points.
+
+An independent replay of 1.5 million pools per benchmark gives paired gains of 0.0506 and 0.0484 points for the fitted policies, each with Monte Carlo standard error 0.0007. Public and rank-equipped policies pass 82.97\% and 80.06\% of searched CIFAR-100 releases, and 84.02\% and 80.06\% on ImageNet. The mean absolute coverage of the passing classifier moves from 88.7539\% to 88.7289\% on CIFAR-100 and from 89.8977\% to 89.9391\% on ImageNet. Changing the accepted pools changes their counterfactual first coverage as well as their submitted coverage.
+
+\subsection{Frozen transfer}
+\label{app:game-transfer}
+
+The existing clean ImageNet ConvNeXt-Base score table had already served in other experiments. Before evaluating the twenty-winner game we fixed both CIFAR-trained score-specific surfaces, the analyst offset, the point-loss prediction, its decision rule, the width reference, the random seeds, and the simulation budgets. The analyst computed its proxy from 17,500 ImageNet development labels. The primary audit used the coverage lookup from a different 17,500 outcome rows. A second audit used the development proxy in that slot. The same five-score menu, tie rules, and 400-of-700 draws applied on both checkpoints.
+
+The sole threshold recalibration used 199,999 independent one-attempt honest releases. With $f$ the transferred flag probability and $U$ an independent uniform random variable, we took the 190,000th smallest $f-U$ as threshold $t$. A future draw flags when $f-U>t$. Including that draw gives 200,000 exchangeable continuous scores, so the marginal honest flag rate is exactly $10{,}000/200{,}000$. For a realized threshold the pass probability is $1-\min(1,\max(0,f-t))$. We checked its realized size on 500,000 additional honest releases. The primary quantities used one million fresh twenty-attempt pools. The width comparator used 300,000 separate pools. We integrated the final audit coin conditional on each release and bounded its centered numerator and denominator by independent-pool empirical Bernstein inequalities. The simultaneous intervals condition on the threshold, the fixed predictions, and the evaluation rows.
+
+The frozen rule declared quantitative replication only if the primary interval lay wholly inside $[1.8408,1.9824]$, and declared a miss if wholly outside it. The observed interval was $[1.8089,1.8305]$. The prespecified lower target of one coverage point was exceeded. The registered width comparison used the support $[0,1000]$ and gave overlapping intervals. A subsequent support calculation exploited the fact that the 361st of 400 scores is the 40th largest. Its value can be no larger than the 40th largest eligible score in its family. Public width is nondecreasing in the cutoff, so the smallest of the five resulting maximal widths bounds every within-attempt winner. On this table that bound is $10.9344$. It yielded intervals of $[1.06075,1.06154]$ for the announced-audit response and $[1.08774,1.08992]$ for the width reference. The shadow witness also meets this width constraint.
+
+The shadow lower certificate used 400,000 independent pools of 64 candidates. A separate 12,000-pool pilot determined the multiplier and pivots. The strongest simultaneous lower bound was $1.55566$. For the upper certificate an honest-only stream gave an upper confidence bound $U_f$ on the realized size of the audit. Multiplying flag probabilities by $\min(1,0.05/U_f)$ produces an audit of size at most 5\% on the stated confidence event. The initially specified grid of 41 pivots on 400,000 candidate lists gave a direct upper bound of $1.8471$. After observing this result we specified a second experiment with two million new honest draws and two million new lists. The new size multiplier was $0.984156$. At the two fixed pivots $1.82$ and $1.85$, take the simultaneous upper bounds on the centered payoff. For each fixed selection policy its centered payoff is affine in $r$, so the line joining the upper bounds dominates that policy between the two pivots. Its zero gives $V\leq1.82638$. This precision calculation changes neither the primary audit nor its observed loss.
+
+Two further checks used the same data. Excluding 17 outcome rows whose logits occurred in another partition, while retaining the submitted rules and pass probabilities, gave $1.81374$ points of passing loss. Applying ImageNet's honest-only recalibration procedure to CIFAR-100 gave $1.94956$ points there. These analyses quantify sensitivity to the fixed images and calibration procedure. Generalization across checkpoints requires sampling checkpoints.

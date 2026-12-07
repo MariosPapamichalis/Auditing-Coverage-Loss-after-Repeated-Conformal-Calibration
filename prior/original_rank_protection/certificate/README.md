@@ -1,0 +1,29 @@
+# Original-pool rank and optimal passing coverage loss
+
+This independent computation uses the fixed benchmark populations of the finite, rank-gated, five-score experiment. Budgets are 20 attempts and 5% honest false alarms. An attempt selects its score uniformly, calibrates on 400 out of 700 enrolled rows at the 361st position, and qualifies on the low quarter of local ranks, with randomized ties. A search submits the first qualifying attempt, or its first attempt if no candidate qualifies. All attempts share the same enrolled pool. The public artifact identifies the score j and the global cutoff rank g (append the fixed case tie key). The trusted evidence adds the local enrolled rank r. Fresh observations are ancillary for an oracle knowing this fixed benchmark law.
+
+## Exact optimization and empirical certificates
+
+Use Q for searched releases, P for honest releases, D for the signed paired coverage difference C(first) minus C(submitted). For each allowed observation e define masses p=P(e), q=Q(e), b=E_Q[D 1(e)]. If randomized rule h(e) flags a release, optimal risk among passes is the smallest fraction (E_Q D−sum b h)/(1−sum q h) such that sum p h ≤ .05. For a proposed optimal ratio z, maximizing sum (b−zq)h gives a rule rejecting the highest positive values of (b−zq)/p, randomizing at its boundary. The exact fractional program also gives a lower certificate on its value: for each nonnegative lambda the residual Dbar−z−.05 lambda−sum(b−zq−lambda p)_+ is a lower bound on E_Q[(D−z)(1−h)] for every feasible h. Convert it to a lower bound on the ratio using the lower pass probability 1−.05[1−.75^20]/.25 for negative residuals and 1 for positive residuals.
+
+The honest and selected atom probabilities p and q are computed deterministically. Conditional on the local order r from a 400-subset of 700 rows, each selected score's global order g is that of the rth member of a random 700-subset of M. Its law is C(g−1,r−1)C(M−g,700−r)/C(M,700). Multiplying this by the local rank beta-binomial order statistic probability and 1/5 gives p. Writing tau=.25, s=1−(1−tau)^20, a(r) for the randomized gate, multiply p by (1−tau)^19+[s/tau−(1−tau)^19]a(r) to get q. E_Q D is determined from honest and selected marginal coverage. The signed numerator measure b cannot be recovered from these marginals.
+
+For a uniformly enrolled pool H, calculate c0(H), the mean coverage of a failing first draw conditional on that pool, including uncertainty over all five scores, all 400-subset order ranks, and qualification ties. It is a weighted average of the 5×301 cell coverages. Before searching, the chance of displacing the honest first release is s−tau. Conditional on H and displacement, its value has the failing first-draw law, independent of the later qualifying release. Therefore, for any cell function h, sum b h equals (s−tau)/tau times the mean over honest attempts in a common H of a(r)[c0(H)−C(j,g)] h(e). Ignoring the conditional c0(H) would model a different intervention.
+
+Let c* be the exact unconditioned mean coverage of a failing first draw. The part of the previous formula with c*−C(j,g) is exact. The remaining term contains u(H)=c0(H)−c*. Draw independent uniform pools, enumerate all scores and local ranks within each pool, and estimate only the small centered residual. In the C++ sum the lowest r<560 are dropped only from that residual. The fail-law weights at those ranks are zero, and the corresponding honest cumulative probability is below 1e−13. Numerical certificates reserve 1e−10 probability-scale margin per functional for the dropped mass. The dual calculation considers every atom, including cells of tiny mass that were omitted only when training the feasible witness.
+
+Disjoint training and certification pools are used. On training data use the fractional program to select a witness, z, and lambda. Shrink witness if necessary by a scalar to ensure size ≤.05. On validation pools the witness is fixed. To lower-bound the optimum, evaluate the empirical positive-part sum in the dual. The unknown population maximizer of that positive part is fixed independently of validation and its empirical value is bounded above by the empirical maximum over cells. Control that fixed maximizer and the learned witness with one-sided empirical Bernstein bounds. For either fixed rule, the centered random pool contribution X equals (s−tau)u(H) times a conditional weighted mean of h in [0,1]. Hence the range span is ≤s−tau, and its sample variance is ≤(s−tau)^2 n mean(u^2)/(n−1). The correction is (s−tau)[sqrt(2 mean(u^2) log(2/delta)/(n−1)) + 7 log(2/delta)/(3(n−1))]+1e−10. This bounds the random part even when D may have either sign. Union-bounding the two rules, two evidence settings and two benchmarks, with delta=.003 for each, gives joint coverage at least 97.6% under the fixed benchmark laws. These are confidence enclosures of sharp optima rather than exact decimal evaluations. They do not quantify model or population variation.
+
+## Replication
+
+The original experiment root must supply hidden/data/{cifar,imagenet}_lookup.npz, hidden/exact/certificate.py, audit_impl/releases.py and pilot_impl/scores.py. The original archive supplies these files. Set RANK_INPUT_ROOT to its extracted root. Set OPENBLAS_NUM_THREADS=1. Use Python + numpy, scipy and pandas and a C++17 compiler with OpenMP. Same thread count and seeds reproduce the cached simulation. Direct calculation uses no GPU.
+
+    g++ -O3 -march=native -shared -fPIC -fopenmp pools.cpp -o pools.so
+    python go.py cifar sim 350000 40051 3
+    python go.py cifar solve cifar_350000_40051.npz
+    python go.py cifar sim 2000000 40052 3
+    python go.py cifar valid cifar_2000000_40052.npz
+    python go.py imagenet sim 400000 40053 4
+    python go.py imagenet solve imagenet_400000_40053.npz
+    python go.py imagenet sim 1750000 40054 4
+    python go.py imagenet valid imagenet_1750000_40054.npz
