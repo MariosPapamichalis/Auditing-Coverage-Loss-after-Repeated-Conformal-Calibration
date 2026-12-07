@@ -1,0 +1,25 @@
+\paragraph{Joint choice of cases and scores.}
+Use the admissible full-record pairs $e\in A(h)$ defined above. Let $E$ contain the pairs with positive damage $D_{he}=C_h-C_e$. The budget is common to all records, including records from different rosters. The following result applies at zero flag cost.
+\begin{theorem}[Enrollment flow]
+\label{thm:enroll-flow}
+The minimax loss per submission is
+\[
+  \max_{s,\lambda\geq0}
+  \left\{\sum_{(h,e)\in E}D_{he}s_{he}-\alpha\lambda:
+   \ \sum_e s_{he}\le p_h,\quad
+   \sum_hD_{he}s_{he}\le\lambda p_e\right\}.
+\]
+If each damaging move has size $d$, let $F(b)$ be the maximum flow from first to submitted records along $E$, with source capacities $p_h$ and destination capacities $bp_e$. Then the exact value is $d\max_{b\ge0}\{F(b)-\alpha b\}$. Let $H$ and $L$ be the sets of origins and destinations of damaging moves, with honest masses $u$ and $v$, respectively. If a feasible routing sends all origin mass to destinations in proportion to their honest probabilities, the value is $du(1-\alpha/v)_+$ for $v>0$. For arbitrary damage sizes and $t>0$, retain only edges with $D_{he}\ge t$, and call their maximum flow $F_t(b)$. Then $t\max_{b\ge0}\{F_t(b)-\alpha b\}$ is a lower bound.
+\end{theorem}
+\begin{proof}
+Keeping the first record yields zero. An analyst can use masses $s_{he}$ on damaging moves and keep its remaining origin mass. The minimum payoff against this attack equals its total damage minus the maximum damage a level-$\alpha$ auditor can remove. Set $q_e=\sum_h D_{he}s_{he}$. Duality for the auditor's fractional budget allocation gives the minimum payoff $\max_{\lambda\ge0}\{\sum_e\min(q_e,\lambda p_e)-\alpha\lambda\}$. For each $e$ with $q_e>\lambda p_e$, scale its incoming attack masses by $\lambda p_e/q_e$. This respects every origin capacity and attains the clipped damage at each destination. Maximizing over attacks and using finite minimax duality proves the first formula. For constant $d$, write $\lambda=db$ and divide damage by $d$. Proportional routing gives $F(b)=\min(u,bv)$ by scaling the routing until one capacity is saturated. Maximizing this expression less $\alpha b$ yields the stated value. In the threshold game the analyst uses only retained moves; replacing each damage by $t$ reduces its payoff against every audit.
+\end{proof}
+The proportional-routing condition has a direct check. For every subset $S\subseteq H$, its neighbors $N(S)$ must have honest mass at least $(v/u)\sum_{h\in S}p_h$. By the max-flow min-cut theorem these inequalities suffice. The single-substitution example has $u=v=1/2$ and hence loss $(1/2-\alpha)_+d$.
+
+\paragraph{An optimal audit with two deterministic rules.}
+In the two-level case, a set $A$ of flagged destinations costs $p(A)$ in honest flags and leaves loss $d\sum_{h\in H}p_h\mathbf{1}\{N(h)\not\subseteq A\}$. The minimax curve is the lower convex envelope of these cost and loss pairs under the budget inequality. Indeed, for flag probabilities $f_e$, draw a common uniform $T$ and flag $A_T=\{e:f_e\ge T\}$. Conditional on origin $h$, the probability that $A_T$ leaves any neighbor unflagged is $1-\min_{e\in N(h)} f_e$, exactly the analyst's worst pass probability. Thus this mixture attains the same size and loss. Conversely, the marginal flag probabilities of any mixture give worst loss at most its average deterministic worst loss. The optimal mixture needs at most two sets because it is subject only to normalization and one budget constraint.
+
+Within one roster, suppose the analyst can reach every destination of no greater width. The neighbors of each origin then form a prefix of the destinations ordered by width. In any deterministic flag set, flags above the first unflagged width cannot eliminate another origin's loss. The same holds for partial flagging at a tied boundary. A prefix containing whole width levels costs no more and protects the same origins. An optimal audit can therefore randomize between just two width cutoffs on the lower-coverage records.
+
+\paragraph{Numerical check.}
+On the same 64 rosters per benchmark, the weighted flow reproduces the five-score, full-record values to nine decimal places. Feasible rational flows certify at least $0.12567817$ points on CIFAR-100 and $0.10694536$ on ImageNet at 5\% false alarms. Retaining only moves costing at least $0.2571$ and $0.1600$ points, respectively, certifies $0.05029$ and $0.04339$ points. We selected these two thresholds by enumerating all distinct positive damages on each fixed benchmark. A single damage level therefore explains only part of the loss in these two enrollment games.

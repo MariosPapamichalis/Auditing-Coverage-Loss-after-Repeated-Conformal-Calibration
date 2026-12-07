@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "resnet110",
+    "sha256": "e71843159b034e659ed6fb77ae852dce3fd3cc3ac63d3a6c9e25a400e25f8673",
+    "url": "https://media.githubusercontent.com/media/markus93/NN_calibration/91f056361d65b972c9defd7193fe393f3018ebd5/logits/probs_resnet110_c100_logits.p"
+  },
+  {
+    "tag": "resnet110_SD",
+    "sha256": "d5180c857c34a13a9bc313e57c1e25ddbc9e94e07c198720df7b6ba9984c057e",
+    "url": "https://media.githubusercontent.com/media/markus93/NN_calibration/91f056361d65b972c9defd7193fe393f3018ebd5/logits/probs_resnet110_SD_c100_logits.p"
+  },
+  {
+    "tag": "resnet_wide32",
+    "sha256": "dfbc5525227cf89ab2f0c34d6b52f16a6f7a89bf1403b4a25078796d1ab8621c",
+    "url": "https://media.githubusercontent.com/media/markus93/NN_calibration/91f056361d65b972c9defd7193fe393f3018ebd5/logits/probs_resnet_wide32_c100_logits.p"
+  },
+  {
+    "tag": "mobilenet_v3_small",
+    "sha256": "35adbb423a9e46b50396b5e6c74ec2bb93fd59d7de7c906906dd998e32abe26f",
+    "url": "https://huggingface.co/datasets/ViGeng/prediction-datasets/resolve/e08bd7a1b37e8fbf9916a141626f5a27027feb62/imagenet1k/val/mobilenet_v3_small-IMAGENET1K_V1-imagenet1k-val.csv.gz"
+  },
+  {
+    "tag": "resnet152",
+    "sha256": "29c6817ae9d05a72526e3c026222eb7d3fbdcbebfb3654823b7517f327103ea0",
+    "url": "https://huggingface.co/datasets/ViGeng/prediction-datasets/resolve/e08bd7a1b37e8fbf9916a141626f5a27027feb62/imagenet1k/val/resnet152-IMAGENET1K_V1-imagenet1k-val.csv.gz"
+  }
+]

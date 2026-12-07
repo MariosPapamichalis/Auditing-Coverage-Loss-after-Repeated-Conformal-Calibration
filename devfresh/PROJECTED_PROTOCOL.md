@@ -1,0 +1,3 @@
+# Projected fresh comparator
+
+The matched development-fitting recipe used only 9 optimizer iterations for CIFAR and 6 for ImageNet. We add the same record trained with explicit projected optimization for 125 steps, as in the earlier ImageNet oracle experiment. We specify both as separate procedures. Use the same 85,000 dev training lists and outcome inputs, the .055 soft maximum, .049 training size, and the same frozen rank comparator. Independently calibrate the fresh audit, then conduct independent paired final evaluation, with 100 added to the earlier calibration and evaluation seeds. Report both fits and bounds. This separate optimization check was added after inspecting the iteration counts.

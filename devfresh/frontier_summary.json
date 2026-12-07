@@ -1,0 +1,26 @@
+{
+  "cifar100": {
+    "0": {
+      "number_possibly_feasible": 24,
+      "maximizing_multiplier": 0.575,
+      "simultaneous_gain_upper_pp": 0.025984606955752207
+    },
+    "0.01": {
+      "number_possibly_feasible": 26,
+      "maximizing_multiplier": 0.625,
+      "simultaneous_gain_upper_pp": 0.06511521226255379
+    }
+  },
+  "imagenet": {
+    "0": {
+      "number_possibly_feasible": 19,
+      "maximizing_multiplier": 0.45,
+      "simultaneous_gain_upper_pp": -0.10956583717178443
+    },
+    "0.01": {
+      "number_possibly_feasible": 20,
+      "maximizing_multiplier": 0.475,
+      "simultaneous_gain_upper_pp": -0.08762279100360691
+    }
+  }
+}

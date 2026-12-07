@@ -1,0 +1,168 @@
+{
+  "results": {
+    "resnet110": {
+      "fresh_oracle_lower_points": 2.4436252017982647,
+      "rank_upper_points": 2.231539097543532,
+      "oracle_gain_lower_points": 0.2120861042547325,
+      "largest_honest_size_upper_pct": 4.632421521834528,
+      "passes_threshold": true,
+      "honest": {
+        "loss_points": 0.0,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 93.13712153846154,
+        "delivered_width": 5.941190279807692
+      },
+      "none": {
+        "loss_points": 3.686150480769231,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 89.45097105769231,
+        "delivered_width": 3.5583811038461537
+      },
+      "fresh": {
+        "loss_points": 2.7631108213476216,
+        "withhold_pct": 14.29290656541764,
+        "delivered_coverage_pct": 90.34670845154578,
+        "delivered_width": 3.810461590318085
+      },
+      "rank": {
+        "loss_points": 2.2246237218903673,
+        "withhold_pct": 22.703750697452104,
+        "delivered_coverage_pct": 90.69195071311974,
+        "delivered_width": 4.039327923855462
+      },
+      "rank_share_of_combined_fitted_protection": 0.3684414918754737
+    },
+    "resnet110_SD": {
+      "fresh_oracle_lower_points": 2.4137491761589835,
+      "rank_upper_points": 2.2387625575099506,
+      "oracle_gain_lower_points": 0.17498661864903292,
+      "largest_honest_size_upper_pct": 4.31362962790781,
+      "passes_threshold": true,
+      "honest": {
+        "loss_points": 0.0,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 93.22026451923077,
+        "delivered_width": 3.7710321923076924
+      },
+      "none": {
+        "loss_points": 3.6608100000000006,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 89.55945451923077,
+        "delivered_width": 2.5465926846153843
+      },
+      "fresh": {
+        "loss_points": 2.7552407150607987,
+        "withhold_pct": 14.620097323628281,
+        "delivered_coverage_pct": 90.43301540007654,
+        "delivered_width": 2.6876189790205656
+      },
+      "rank": {
+        "loss_points": 2.236346181011914,
+        "withhold_pct": 22.937143539512643,
+        "delivered_coverage_pct": 90.71330586574646,
+        "delivered_width": 2.7770441719273053
+      },
+      "rank_share_of_combined_fitted_protection": 0.3642735793861707
+    },
+    "resnet_wide32": {
+      "fresh_oracle_lower_points": 2.420769793643377,
+      "rank_upper_points": 2.2299884458068964,
+      "oracle_gain_lower_points": 0.19078134783648074,
+      "largest_honest_size_upper_pct": 4.3849815279219815,
+      "passes_threshold": true,
+      "honest": {
+        "loss_points": 0.0,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 93.22050567307693,
+        "delivered_width": 4.296689766346154
+      },
+      "none": {
+        "loss_points": 3.6330327884615383,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 89.58747288461538,
+        "delivered_width": 2.7051995923076926
+      },
+      "fresh": {
+        "loss_points": 2.7403767280652627,
+        "withhold_pct": 14.273560209759111,
+        "delivered_coverage_pct": 90.46286767491851,
+        "delivered_width": 2.8733996826782273
+      },
+      "rank": {
+        "loss_points": 2.224389482003354,
+        "withhold_pct": 22.15664683109815,
+        "delivered_coverage_pct": 90.7783389270374,
+        "delivered_width": 3.0175423246205355
+      },
+      "rank_share_of_combined_fitted_protection": 0.3663008539466806
+    },
+    "mobilenet_v3_small": {
+      "fresh_oracle_lower_points": 2.3396456351657444,
+      "rank_upper_points": 2.1003554773804423,
+      "oracle_gain_lower_points": 0.23929015778530252,
+      "largest_honest_size_upper_pct": 4.916157338646176,
+      "passes_threshold": true,
+      "honest": {
+        "loss_points": 0.0,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 93.30534423076922,
+        "delivered_width": 16.76919150769231
+      },
+      "none": {
+        "loss_points": 3.639975057692308,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 89.66536917307693,
+        "delivered_width": 9.268326451153847
+      },
+      "fresh": {
+        "loss_points": 2.49693426227455,
+        "withhold_pct": 22.335121045944202,
+        "delivered_coverage_pct": 90.5322406548637,
+        "delivered_width": 10.078284648805901
+      },
+      "rank": {
+        "loss_points": 2.093175869949627,
+        "withhold_pct": 26.006108833382946,
+        "delivered_coverage_pct": 90.89055701951946,
+        "delivered_width": 10.661960992700445
+      },
+      "rank_share_of_combined_fitted_protection": 0.2610283193348112
+    },
+    "resnet152": {
+      "fresh_oracle_lower_points": 2.3905974998986164,
+      "rank_upper_points": 2.1302227598643886,
+      "oracle_gain_lower_points": 0.26037474003422767,
+      "largest_honest_size_upper_pct": 4.946792025543387,
+      "passes_threshold": true,
+      "honest": {
+        "loss_points": 0.0,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 93.18590665384615,
+        "delivered_width": 5.268239909807693
+      },
+      "none": {
+        "loss_points": 3.630986076923077,
+        "withhold_pct": 0.0,
+        "delivered_coverage_pct": 89.55492057692308,
+        "delivered_width": 2.8960420715384614
+      },
+      "fresh": {
+        "loss_points": 2.4903906069894544,
+        "withhold_pct": 20.245580399363085,
+        "delivered_coverage_pct": 90.61479977264372,
+        "delivered_width": 3.154372443570148
+      },
+      "rank": {
+        "loss_points": 2.1295148963072696,
+        "withhold_pct": 24.961153596201726,
+        "delivered_coverage_pct": 90.78889535771589,
+        "delivered_width": 3.2757532598962684
+      },
+      "rank_share_of_combined_fitted_protection": 0.240348076833667
+    }
+  },
+  "number_certified_above_margin": 5,
+  "success": true,
+  "simultaneous_monte_carlo_confidence": 0.97,
+  "predeclared_margin_points": 0.1
+}

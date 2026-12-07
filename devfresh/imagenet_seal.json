@@ -1,0 +1,22 @@
+{
+  "training_units": 85000,
+  "training_seed": 937452,
+  "size_units": 240000,
+  "size_seed": 827024136,
+  "eval_seed": 827024137,
+  "evaluation_units": 240000,
+  "fresh_table_digest": "cada36a8f7f3284d2be3d08a06a41ccd39b32bf5a404fdf87f4819cc46279217",
+  "rank_table_digest": "81cf1fa42ef36572fcf5db8a1743e468871cc2ebb95083546222c99656a64545",
+  "dev_outcomes_digest": "01c9caf2e1750de62f49f1b644ccc5b4471323da6a77d38ff6de9b2b20763d76",
+  "development_enrollments": 10000,
+  "development_outcomes": 7500,
+  "scale": [
+    1,
+    1.0
+  ],
+  "fresh_raw_honest_mean_ci": {
+    "mean": 0.045425720514218726,
+    "lo": 0.04489865042209723,
+    "hi": 0.04595279060634022
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "cifar100": {
+    "fresh_initial": 1.4540437413875882,
+    "fresh_lower": 1.4540437413875882,
+    "fresh_upper": 1.538549502696651,
+    "rank_interval": [
+      1.163384522050941,
+      1.346130356867088
+    ],
+    "fresh_to_rank_reduction": [
+      0.10791338452050026,
+      0.37516498064571
+    ],
+    "deployable_gain_over_fresh": 0.05815400798496251
+  },
+  "imagenet": {
+    "fresh_initial": 1.1740983262823557,
+    "fresh_lower": 1.3488642035866776,
+    "fresh_upper": 1.4169640888785993,
+    "rank_interval": [
+      1.070749759503183,
+      1.2091022999627516
+    ],
+    "fresh_to_rank_reduction": [
+      0.13976190362392593,
+      0.3462143293754163
+    ],
+    "deployable_gain_over_fresh": 0.1158790479296401
+  },
+  "joint_failure_including_initial_and_followup": 0.017
+}

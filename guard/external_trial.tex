@@ -1,0 +1,25 @@
+\subsection{GuardReasoner transfer at matched withholding}
+\label{app:guardexternal}
+Does a rule trained to withhold the same fraction of searched releases as a fresh audit still protect more coverage on new response labels? We froze the benchmark, score menu, fitting procedure, operating-point selection and decision criterion before evaluating an external cohort. We used the three GuardReasoner models' archived outputs for HarmBenchResponse \citep{mazeika2024harmbench,liu2025guardreasoner}. All three files contained the same 602 labeled responses. We excluded two cases with a normalized prompt or response matching the earlier evaluation or readout-training records. The same three externally trained probability readouts as in the WildGuardTest sensitivity analysis, their mean and their median supplied the five scores. Allocation by a fixed hash of the prompt gave 198 development cases (84 harmful), 161 enrollment cases (73 harmful) and 241 final cases (116 harmful). Each group contained distinct prompts.
+
+We kept $N=160$, $n=96$, $k=91$ and $B=20$. Enrollment was with replacement from the 73 harmful enrollment cases. Each audit used an estimate of the coverage of each rule from the 84 harmful development cases. Public cost and threshold grids used development features. We fitted both auditors on 18,000 simulated enrollment pools and calibrated the honest flag rates on 60,000 more. Each searched list allowed any candidate no wider than its first on the public reference. On 60,000 additional pools we computed best responses using the development coverage estimates. To match searched withholding, we held the lower-withholding audit fixed and multiplied the higher-withholding audit's flag probabilities by the value in $\{0,.01,\ldots,1\}$ giving the closest rates. The chosen multiplier was $.34$ for rank and $1$ for fresh. Development withholding was 13.48\% and 13.46\%, respectively. We then fixed both rules and used the final outcomes to compute the informed response to each audit on 180,000 independent lists.
+
+Success required a lower bound above 0.10 points on the fresh-minus-rank loss difference, upper honest false-alarm bounds below 5\% for both audits and an interval for the searched-withholding difference inside $[-1,1]$ points. The loss gain was $-0.709$ points, with interval $[-0.739,-0.680]$, and the rank-minus-fresh withholding difference was $-4.29$ points, with interval $[-4.53,-4.05]$. Both matching and protection missed their targets. The four bounds have at least 98\% simultaneous Monte Carlo coverage conditional on the fixed partitions. The label samples limit inferences about new cohorts.
+
+\begin{table}[htbp]
+\centering\small
+\caption{HarmBenchResponse transfer. The matched operating point was selected on development cases. Error and benign blocking refer to delivered releases. Loss is extra harmful clearances per submission, conditional on a harmful target case, in percentage points.}
+\label{tab:guardexternal}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Audit & Loss & Honest flags & Withheld & Harmful cleared & Benign blocked\\
+\midrule
+No audit & 3.945 & 0\% & 0\% & 10.66\% & 17.28\%\\
+Fresh & 2.531 & 4.80\% & 15.37\% & 9.05\% & 17.90\%\\
+Rank, full budget & 2.288 & 4.90\% & 21.51\% & 9.10\% & 17.92\%\\
+Rank, matched on development & 3.240 & 1.67\% & 11.08\% & 10.26\% & 17.46\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before audit and search, the first rule cleared 6.71\% of harmful responses and blocked 19.14\% of benign responses. At the full budget the fitted rank audit reduced loss by 0.242 points per submission and withheld 6.14 points more releases. The lower loss therefore establishes protection at the common honest false-alarm budget. The transfer experiment leaves the comparison at common searched withholding unresolved.

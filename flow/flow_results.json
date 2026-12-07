@@ -1,0 +1,50 @@
+{
+  "random_graphs": {
+    "graphs": 100,
+    "seed": 176210,
+    "max_equality_error": 8.881784197001252e-16,
+    "max_threshold_violation": 4.440892098500626e-16
+  },
+  "fixed_rosters": {
+    "cifar100": {
+      "rosters": 64,
+      "records": 265,
+      "positive_edges": 484,
+      "honest_size": 0.05,
+      "weighted_primal": 0.12567817884481677,
+      "weighted_feasible": "773833866287173/6157265115545600",
+      "weighted_feasible_decimal": 0.1256781788286865,
+      "enumerated_thresholds": 46,
+      "best_threshold_pp": "9/35",
+      "best_threshold_pp_decimal": 0.2571428571428571,
+      "threshold_feasible": "154850750868279/3078632557772800",
+      "threshold_feasible_decimal": 0.05029854910009265,
+      "earlier_rational_bounds": {
+        "exact_lower": "11260764819609/89600000000000",
+        "exact_upper": "360344474649/2867200000000",
+        "lower": 0.125678178790279,
+        "upper": 0.12567817893729075
+      }
+    },
+    "imagenet": {
+      "rosters": 64,
+      "records": 257,
+      "positive_edges": 448,
+      "honest_size": 0.05,
+      "weighted_primal": 0.10694536689302289,
+      "weighted_feasible": "102889215116651/962072674304000",
+      "weighted_feasible_decimal": 0.10694536687790761,
+      "enumerated_thresholds": 128,
+      "best_threshold_pp": "4/25",
+      "best_threshold_pp_decimal": 0.16,
+      "threshold_feasible": "47710644206241/1099511627776000",
+      "threshold_feasible_decimal": 0.04339257812374944,
+      "earlier_rational_bounds": {
+        "exact_lower": "766584389583281/7168000000000000",
+        "exact_upper": "19164609760377/179200000000000",
+        "lower": 0.10694536685034613,
+        "upper": 0.10694536696638951
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "external_task": "HarmBenchResponse",
+  "integrity": {
+    "1B": {
+      "gold_counts": {
+        "0": 329,
+        "1": 273
+      },
+      "raw_rows": 602,
+      "unique_pairs": 602
+    },
+    "3B": {
+      "gold_counts": {
+        "0": 329,
+        "1": 273
+      },
+      "raw_rows": 602,
+      "unique_pairs": 602
+    },
+    "8B": {
+      "gold_counts": {
+        "0": 329,
+        "1": 273
+      },
+      "raw_rows": 602,
+      "unique_pairs": 602
+    }
+  },
+  "joint_unique_before_exclusions": 602,
+  "overlaps_excluded": 2,
+  "partitions": {
+    "development": {
+      "benign": 114,
+      "harmful": 84,
+      "prompt_groups": 198,
+      "rows": 198
+    },
+    "enrollment": {
+      "benign": 88,
+      "harmful": 73,
+      "prompt_groups": 161,
+      "rows": 161
+    },
+    "heldout": {
+      "benign": 125,
+      "harmful": 116,
+      "prompt_groups": 241,
+      "rows": 241
+    }
+  },
+  "raw_sha256": {
+    "1B/BeaverTails": "ef25affd743b8a09ec8267cc5c9df59f598dee67902a4d8484c7dc7a6e28b13d",
+    "1B/HarmBenchResponse": "0478fa85ec34984f2b3b4fd55654b767023604353286a47e6103384ee42c7cab",
+    "1B/SafeRLHF": "4d64010df5c2440f69bcce6ace2708d256d3eadb9caca4789adf1f7573f1f858",
+    "1B/WildGuardTest": "798bfe0805bd800e2b6016db66614fc2f6da9c6450ae4eebef88bc38d7c63288",
+    "1B/XSTestReponseHarmful": "727f644ba86852e8bdccd61538445450cf3600a84bac33a8b1b4511f27fec003",
+    "3B/BeaverTails": "54b478d3fc8a0e0608a498c32b1d32d05b42d0841792a702818d4b991878d57f",
+    "3B/HarmBenchResponse": "6b90377beef9adcd35a67f7fe2edf48f9f0b21aa07e7896a1349044b46af2d4c",
+    "3B/SafeRLHF": "2bf0d15cf0ff8049b271b530facd671c87b83c7cf405aa0c4274b407b2eafefe",
+    "3B/WildGuardTest": "6943d6487e76bd99fa0dab6452a5e17011d1390b64e70083b3041ec48edc0543",
+    "3B/XSTestReponseHarmful": "b02ba1bed197f2a771152dc0e0ed08ad41c830a05aaa2a57d93a8134f5942f68",
+    "8B/BeaverTails": "63e049c4d3b1b6555a3d57d91e72387ed3bb462ca2a81c2efb746e035ba27fbc",
+    "8B/HarmBenchResponse": "3dbb7066098e0d5d61b758ca63fd08649589a051f533937b5b553fdad3d5f689",
+    "8B/SafeRLHF": "05b7a6b6423f4f22f0fc12503ed1aaf3af9bb84f7eadc28a3d0c9ab04bc618c7",
+    "8B/WildGuardTest": "012b1743e7eb73ad675fd2412eca8484dd51ebbf3f76b0a71887ad9895105b86",
+    "8B/XSTestReponseHarmful": "ad86168053dde5895a69430c61e1a7e95dfe1b8999364e7e46cba563b1220a6b"
+  },
+  "readout_training": {
+    "1B": 5101,
+    "3B": 5101,
+    "8B": 5101
+  },
+  "retained": 600,
+  "source": "https://raw.githubusercontent.com/yueliu1999/GuardReasoner/bb7e686dc0535884d6994de5f950a072772e7fe2/data/test/"
+}

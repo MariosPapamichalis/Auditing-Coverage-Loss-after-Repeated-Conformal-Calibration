@@ -1,0 +1,21 @@
+{
+  "fresh_dual": 0.023687964343064687,
+  "fresh_dual_radius": 0.00029150799140723955,
+  "fresh_loss_mean": 0.02496917844531942,
+  "fresh_loss_upper": 0.02501836129026284,
+  "fresh_oracle_lower": 0.023396456351657446,
+  "fresh_size_mean": 0.048221880054238386,
+  "fresh_size_upper": 0.048538358586411506,
+  "number_of_independent_evaluation_pools": 1000000,
+  "oracle_gain_lower": 0.002392901577853025,
+  "pointwise_error_per_bound": 0.001,
+  "rank_loss_mean": 0.020962391111709135,
+  "rank_loss_upper": 0.02100355477380442,
+  "rank_size_mean": 0.04899175155187212,
+  "rank_size_upper": 0.049161573386461765,
+  "seeds": [
+    58041611,
+    58041612,
+    58041613
+  ]
+}

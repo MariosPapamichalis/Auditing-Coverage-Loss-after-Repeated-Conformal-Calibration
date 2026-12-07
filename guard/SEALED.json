@@ -1,0 +1,21 @@
+{
+  "code": "bd4f0eb4fef818aebe327f584e6251a2a2244e87c9f46f51eefc27661133f9ba",
+  "development": "521bff35d7c44c9895569046a79c18b311788c7638f886681ed711a92bec6f59",
+  "enrollment": "77b8aafc8de21895d00893dd8369fa389a1cafe10993d699671d5a614503d195",
+  "heldout": "9e008460f7c63190ec8d2076326fb67bd338b83651564a050428541ad02326cd",
+  "matched_rates_on_development_response": {
+    "fresh": 0.13460090170781963,
+    "rank": 0.13483452356846265
+  },
+  "model": "d799970a6feef6c14576ae43c01596490f8d0135b665add06f3d814478337724",
+  "parameters": "fea51356ebfa8ab639b3b08ad3e14693fc85079fa0a7d0b17ebf4fb4d00ffeb4",
+  "protocol": "a0fcf28a05896d8de853ef4360f9ee6fd8552e16e45a510c88a5ee8c6badd124",
+  "raw_rates_on_development_response": {
+    "fresh": 0.13460090170781963,
+    "rank": 0.21816476900235265
+  },
+  "scale": {
+    "fresh": 1,
+    "rank": 0.34
+  }
+}
