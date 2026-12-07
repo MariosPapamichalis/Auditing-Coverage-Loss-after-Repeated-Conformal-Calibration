@@ -1,0 +1,34 @@
+{
+  "near": {
+    "fresh": "logistic_f",
+    "augmented": "boost_r",
+    "valid_power": {
+      "width": 0.34458333333333335,
+      "fresh_count": 0.3163333333333333,
+      "conditional_cutoff": 0.23916666666666667,
+      "conditional_width": 0.23733333333333329,
+      "logistic_f": 0.3541666666666667,
+      "boost_f": 0.3361111111111111,
+      "rank": 0.586421568627451,
+      "logistic_r": 0.5816666666666667,
+      "boost_r": 0.5916666666666667
+    },
+    "train_n": 4400
+  },
+  "diverse": {
+    "fresh": "conditional_width",
+    "augmented": "logistic_r",
+    "valid_power": {
+      "width": 0.34,
+      "fresh_count": 0.3375,
+      "conditional_cutoff": 0.3357291666666667,
+      "conditional_width": 0.3463333333333333,
+      "logistic_f": 0.3433333333333333,
+      "boost_f": 0.3358333333333333,
+      "rank": 0.5925595238095239,
+      "logistic_r": 0.6116666666666667,
+      "boost_r": 0.5829166666666666
+    },
+    "train_n": 4400
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "audit_impl/auditors.py": "86c81dcc997fbd0968922c6acde34a9cf619f68eb58d970e0ee49e4418f77bfc",
+  "audit_impl/releases.py": "891498ec9dc59424274d43627a183a274d25efa44ce9ca269b75433cd5d2dd16",
+  "audit_impl/inference.py": "02eaa862265b7fc0a727a3472d111843319ec4d1a2d98f595301662bfcf78f8c",
+  "audit_results/cifar_locked_models.json": "e956b95566cdad87bb59273c6ee24f880fd1cb923edbc35fcc18f96c9172926c",
+  "audit_results/imagenet_locked_models.json": "2432b05f30c2b96cfe74b036dad2ce635e9e8d3378fc41258507734bd0b523a2",
+  "audit_results/cifar_reference_pred.csv.gz": "9233168df747d249fd378dd17df70eb9df38b5948fc49c27258e64e29682d1d4",
+  "audit_results/cifar_test_pred.csv.gz": "e6900e9476e5ad3289cdca7eb3a7a6eabcc12e2b5c431c46f91aecfe1a0c0244",
+  "audit_results/imagenet_reference_pred.csv.gz": "dc808787c2a593d8a2cc2bfd64eb68827cabfd1bbdeb02731babf66ead034a20",
+  "audit_results/imagenet_test_pred.csv.gz": "4ea50e51a3b70092cc1c4103eca8abba568c52bdafc1c76d0787112b8cbc5af4",
+  "audit_results/cifar_test_blind.csv.gz": "639bb01b5e9f5279da9c446bd41286e4ca2073bdd4c76090361ffa9a82e0033a",
+  "audit_results/imagenet_test_blind.csv.gz": "c7c717708f51a27046531777712718825dc546155d56e215cf4371314da31728"
+}

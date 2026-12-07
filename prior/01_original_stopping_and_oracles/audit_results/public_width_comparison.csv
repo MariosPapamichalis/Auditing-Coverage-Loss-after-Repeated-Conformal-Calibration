@@ -1,0 +1,5 @@
+dataset,menu,raw_rank_minus_width_at_matched_5,replay_minus_primary
+cifar,diverse,0.2606666666666667,0.023131962481962587
+cifar,near,0.254125,0.016772950660450703
+imagenet,diverse,0.3144702380952381,0.0009018308080805948
+imagenet,near,0.3335,-0.05754246031746035

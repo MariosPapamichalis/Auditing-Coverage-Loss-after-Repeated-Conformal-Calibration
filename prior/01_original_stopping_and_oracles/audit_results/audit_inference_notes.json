@@ -1,0 +1,45 @@
+{
+  "strata": [
+    [
+      "cifar",
+      "near"
+    ],
+    [
+      "cifar",
+      "diverse"
+    ],
+    [
+      "imagenet",
+      "near"
+    ],
+    [
+      "imagenet",
+      "diverse"
+    ]
+  ],
+  "methods": [
+    "fresh",
+    "augmented",
+    "rank_only",
+    "universal_rank",
+    "audit_hits_only",
+    "width_only"
+  ],
+  "budgets": [
+    1,
+    5,
+    20
+  ],
+  "target_false_alarm": 0.05,
+  "n_bootstrap": 2000,
+  "interval": "paired stratified whole-bundle percentile bootstrap",
+  "reference": "2,500 one-shot bundles per stratum; independent resampling; exact randomized upper-tail rank",
+  "null": "B=1 selects the narrowest of five score settings with a single calibration split",
+  "matched": "held-out empirical ROC at exactly 5% false positives, ties interpolated",
+  "test": "4,000 test bundles per dataset; same underlying bundle for both menus, all auditors and budgets",
+  "aggregate": "unweighted mean of four strata for rates; conditional rates are pooled linear numerators divided by pooled linear denominators",
+  "conditional": "fixed finite reservoirs and scoring models, independent conditional reference and test release bundles",
+  "bin_definition": "100*(oneshot coverage minus 20-attempt coverage) on separate truth bank; nominal gap = 100*(.90 - 20-attempt coverage); positive shortfall truncates at zero",
+  "wilson": "binomial Wilson intervals use binary alarms from a coupled tie coin per bundle conditional on fitted reference; pooled intervals use clustered paired resampling",
+  "ties": "All detection, miss and harm estimates integrate the randomized tie rule. Only separately named coin/Wilson columns use simulated tie outcomes."
+}

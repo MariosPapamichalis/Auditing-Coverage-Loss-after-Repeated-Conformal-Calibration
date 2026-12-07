@@ -1,0 +1,8 @@
+{
+  "imagenet_targetsim_locked.json": "480b6cd389819977762f479abf90bd8a46812d51239ebc2a3cffd9a236bc139f",
+  "targetsim.py": "7dfbb12159ed72d75f05f367af62769cdfd9adc9852e88c7bd43be7adf21b6c6",
+  "imagenet_reference_blind.csv.gz": "d6a6a16653c885a8eb3ced4c13bce04ec7294dce9a19f6cde176006d84824d0f",
+  "imagenet_targetsim_reference_pred.csv.gz": "faf5b061bba90b5a77d6cc5382680bd76f5cd4d1052acd68010f9a7ed43e1076",
+  "imagenet_test_blind.csv.gz": "c7c717708f51a27046531777712718825dc546155d56e215cf4371314da31728",
+  "imagenet_targetsim_test_pred.csv.gz": "e7025b14f83444d2930502f90fe6549ba7a9e4bf93ab34ed50ffca297a1cf3c1"
+}
