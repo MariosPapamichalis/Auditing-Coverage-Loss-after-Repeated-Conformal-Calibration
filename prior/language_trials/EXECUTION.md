@@ -1,0 +1,3 @@
+# Numerical specification
+
+Use seeds 161270, 162270 and 163270 for WildGuardTest, RewardBench 2 and RewardBench 2 Safety. Add 100 for independent pools. Within each job seed offsets +1, +2, +3, +4 designate training, honest audit-size calibration, evaluation and fresh lower bounds. Each fit uses 18,000 training lists, 60,000 size-calibration lists, 160,000 evaluation lists and 240,000 lower-bound lists. The seed and sampling budget apply before results for either benchmark. Use the sealed audit source hash list. Decision thresholds and case eligibility are specified in PROTOCOL.md. No external preregistration.

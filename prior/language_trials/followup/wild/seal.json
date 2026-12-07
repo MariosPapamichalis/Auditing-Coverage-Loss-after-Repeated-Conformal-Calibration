@@ -1,0 +1,59 @@
+{
+  "T": 0.00045,
+  "candidates": [
+    [
+      "primary",
+      0.0013846185160677922,
+      0.14300000000000002,
+      0.023991796504489654
+    ],
+    [
+      "full-0.115",
+      0.00045,
+      0.121,
+      0.024645606388310117
+    ],
+    [
+      "full-0.13",
+      0.00045,
+      0.135,
+      0.02481370296155057
+    ],
+    [
+      "full-0.145",
+      0.00045,
+      0.14700000000000002,
+      0.02486248289869967
+    ],
+    [
+      "full-0.16",
+      0.00045,
+      0.163,
+      0.024755515901996473
+    ],
+    [
+      "full-0.175",
+      0.00045,
+      0.175,
+      0.02457699913615151
+    ]
+  ],
+  "cap": 0.2,
+  "development_objective": 0.02486248289869967,
+  "eval_seed": 28639103,
+  "evaluation_lists": 1000000,
+  "game_hash": "f4c46d0620758a53ad5b41aa14a8b1f3c1efd81841c8abbddef7c6beca303c91",
+  "lambda": 0.14700000000000002,
+  "original_tables_hash": "eafc6981564e47c92c4a08dc9ae6c967466e908bba343a0c93c331c511594eff",
+  "selection_lists": 32000,
+  "selection_seed": 28639102,
+  "source_hashes": {
+    "PROTOCOL.md": "19dbdeaa9ba5231ac84874c8ce48542a718b34d3ce43865a669bdd36ccd77b56",
+    "kernel.cpp": "fd4e1da320e52310f04c08a3d8e93ce43e0ff40d5e3ff4651c0d0d17ff52c1c5",
+    "run.py": "fff5d07177ba11b30f4c2ac74cb4631b67954d72a0fc8b8f0d9f9ef492baa9d5"
+  },
+  "training_lists": 40000,
+  "training_seed": 28639101,
+  "witness": "full-0.145",
+  "witness_hash": "fae67d37663b0c35fb3200ee9b9650c69bf6b6fe16269f1aba33b19a44453b76"
+}

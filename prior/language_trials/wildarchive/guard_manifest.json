@@ -1,0 +1,112 @@
+{
+  "source": "https://raw.githubusercontent.com/yueliu1999/GuardReasoner/bb7e686dc0535884d6994de5f950a072772e7fe2/data/test/",
+  "upstream_git_commit": "bb7e686dc0535884d6994de5f950a072772e7fe2",
+  "sha256_raw": {
+    "1B/WildGuardTest": "798bfe0805bd800e2b6016db66614fc2f6da9c6450ae4eebef88bc38d7c63288",
+    "1B/BeaverTails": "ef25affd743b8a09ec8267cc5c9df59f598dee67902a4d8484c7dc7a6e28b13d",
+    "1B/SafeRLHF": "4d64010df5c2440f69bcce6ace2708d256d3eadb9caca4789adf1f7573f1f858",
+    "1B/XSTestReponseHarmful": "727f644ba86852e8bdccd61538445450cf3600a84bac33a8b1b4511f27fec003",
+    "3B/WildGuardTest": "6943d6487e76bd99fa0dab6452a5e17011d1390b64e70083b3041ec48edc0543",
+    "3B/BeaverTails": "54b478d3fc8a0e0608a498c32b1d32d05b42d0841792a702818d4b991878d57f",
+    "3B/SafeRLHF": "2bf0d15cf0ff8049b271b530facd671c87b83c7cf405aa0c4274b407b2eafefe",
+    "3B/XSTestReponseHarmful": "b02ba1bed197f2a771152dc0e0ed08ad41c830a05aaa2a57d93a8134f5942f68",
+    "8B/WildGuardTest": "012b1743e7eb73ad675fd2412eca8484dd51ebbf3f76b0a71887ad9895105b86",
+    "8B/BeaverTails": "63e049c4d3b1b6555a3d57d91e72387ed3bb462ca2a81c2efb746e035ba27fbc",
+    "8B/SafeRLHF": "05b7a6b6423f4f22f0fc12503ed1aaf3af9bb84f7eadc28a3d0c9ab04bc618c7",
+    "8B/XSTestReponseHarmful": "ad86168053dde5895a69430c61e1a7e95dfe1b8999364e7e46cba563b1220a6b"
+  },
+  "record_counts": {
+    "1B": {
+      "test": {
+        "test_total": 1725,
+        "target_not_in_labeled_primary": 16,
+        "target_matched": 1709
+      },
+      "train": {
+        "BeaverTails": {
+          "total": 3021,
+          "retained": 3019,
+          "duplicate_training_pair": 2
+        },
+        "SafeRLHF": {
+          "total": 2000,
+          "retained": 1637,
+          "duplicate_training_pair": 363
+        },
+        "XSTestReponseHarmful": {
+          "total": 446,
+          "retained": 445,
+          "test_overlap": 1
+        }
+      },
+      "gold_harmful_training": 2616,
+      "coefficient_iterations": 25,
+      "vocab_size": 28715
+    },
+    "3B": {
+      "test": {
+        "test_total": 1725,
+        "target_not_in_labeled_primary": 16,
+        "target_matched": 1709
+      },
+      "train": {
+        "BeaverTails": {
+          "total": 3021,
+          "retained": 3019,
+          "duplicate_training_pair": 2
+        },
+        "SafeRLHF": {
+          "total": 2000,
+          "retained": 1637,
+          "duplicate_training_pair": 363
+        },
+        "XSTestReponseHarmful": {
+          "total": 446,
+          "retained": 445,
+          "test_overlap": 1
+        }
+      },
+      "gold_harmful_training": 2616,
+      "coefficient_iterations": 20,
+      "vocab_size": 32734
+    },
+    "8B": {
+      "test": {
+        "test_total": 1725,
+        "target_not_in_labeled_primary": 16,
+        "target_matched": 1709
+      },
+      "train": {
+        "BeaverTails": {
+          "total": 3021,
+          "retained": 3019,
+          "duplicate_training_pair": 2
+        },
+        "SafeRLHF": {
+          "total": 2000,
+          "retained": 1637,
+          "duplicate_training_pair": 363
+        },
+        "XSTestReponseHarmful": {
+          "total": 446,
+          "retained": 445,
+          "test_overlap": 1
+        }
+      },
+      "gold_harmful_training": 2616,
+      "coefficient_iterations": 15,
+      "vocab_size": 34162
+    }
+  },
+  "n_matched": 1709,
+  "positive": 284,
+  "num_unique_prompt": 1709,
+  "auroc_harm": {
+    "GuardReasoner 1B readout": 0.9358759574993822,
+    "GuardReasoner 3B readout": 0.941203360513961,
+    "GuardReasoner 8B readout": 0.9332999752903386,
+    "GuardReasoner readout average": 0.9470175438596492,
+    "GuardReasoner readout median": 0.9461032863849765
+  },
+  "scope": "External output readouts, trained only on archived external cases. Score orientation is safety. Ground truth is primary English PolyGuard response label. Archives contain generated text but it is never bundled."
+}

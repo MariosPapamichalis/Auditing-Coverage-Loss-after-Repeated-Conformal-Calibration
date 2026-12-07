@@ -1,0 +1,16 @@
+{
+  "scored_rows_pre_dedup": 1763,
+  "all_unique_prompts": 1761,
+  "eligible_unique_prompts": 450,
+  "reference_rows": 80,
+  "target_rows": 370,
+  "enrollment_rows": 370,
+  "families": 5,
+  "distinct_cutpoints_per_family": [
+    255,
+    255,
+    255,
+    255,
+    247
+  ]
+}

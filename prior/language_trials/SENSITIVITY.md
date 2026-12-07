@@ -1,0 +1,3 @@
+# Neural moderation sensitivity analysis
+
+Before inspecting either primary audit result, add a secondary readout panel from the GuardReasoner authors' published predictions on WildGuardTest. Use three differently sized GuardReasoner models with externally trained probability readouts of their generated output, their unweighted mean and their median. Training excludes shared prompts or responses where available. Use the primary WildGuard procedure and seed base 164270. The native outputs, sensitivity of the readout to output style, row matching and any exclusions are disclosed. Evaluation is on eligible common records when row matching can be verified.

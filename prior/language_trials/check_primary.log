@@ -1,0 +1,12 @@
+wild shared honest 0.077022 0.076384 1.233
+wild shared none 0.037157 0.037878 -1.415
+wild independent honest 0.075969 0.076384 -0.802
+wild independent none 0.054049 0.053126 1.486
+reward shared honest 0.065422 0.065302 0.24
+reward shared none 0.036188 0.035835 0.646
+reward independent honest 0.065155 0.065464 -0.636
+reward independent none 0.050761 0.051164 -0.672
+reward_safety shared honest 0.056981 0.057117 -0.406
+reward_safety shared none 0.019628 0.019492 0.404
+reward_safety independent honest 0.057788 0.057191 1.78
+reward_safety independent none 0.028024 0.028514 -1.433

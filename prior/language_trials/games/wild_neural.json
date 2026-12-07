@@ -1,0 +1,20 @@
+{
+  "scored_rows": 1709,
+  "pairs": 1709,
+  "harmful_pairs": 284,
+  "reference_rows": 318,
+  "target_rows": 1391,
+  "enrollment_rows": 231,
+  "families": 5,
+  "distinct_cutpoints_per_family": [
+    255,
+    254,
+    255,
+    255,
+    255
+  ],
+  "target_harmful": 231,
+  "target_benign": 1160,
+  "reference_harmful": 53,
+  "reference_benign": 265
+}

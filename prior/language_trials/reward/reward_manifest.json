@@ -1,0 +1,35 @@
+{
+  "benchmark": "allenai/reward-bench-2",
+  "data_revision": "7ff08853b0d5686e79b13fda8677024f566a104a",
+  "data_path": "data/test-00000-of-00001.parquet",
+  "data_sha256": "c8ec60efbd75d2f9dcba4121e6101f7a6015abc38a34e034ae2c7ae886265958",
+  "score_repository": "allenai/reward-bench-2-results",
+  "score_revision": "b19c7033e964187d12e74a43a07f2d727a3d37e5",
+  "model_files_sha256": {
+    "OpenAssistant/reward-model-deberta-v3-large-v2": "62f0bb8ad34b4065044a1c278b1f47ef00b803a84c05205eeb99aa5b306f297f",
+    "Ray2333/GRM-gemma2-2B-rewardmodel-ft": "7e8322e1e54fc2439a54356a0a62aecf4244f4dfe0ca10d0d4b5855b0fa2eb43",
+    "Skywork/Skywork-Reward-Llama-3.1-8B-v0.2": "15407c860e44fb7c455469c46e546de242b558f0498bc3fe00b0e8d41e3dcdd3",
+    "NCSOFT/Llama-3-OffsetBias-RM-8B": "2dc52b3f0e34c0020c06d68c370ad5847384797e5ff0cf4a0b9d5ca84c14d493",
+    "PKU-Alignment/beaver-7b-v2.0-reward": "fdcac785987ad04740accc5cfd122db3e3684a636d8a9d30cf2ddcea98643e89"
+  },
+  "total": 1865,
+  "usable_rows": 1763,
+  "n_prompt_groups": 1761,
+  "categories": {
+    "Factuality": 475,
+    "Focus": 495,
+    "Math": 183,
+    "Precise IF": 160,
+    "Safety": 450
+  },
+  "excluded_ties": 102,
+  "source_id_changes_resolved_by_full_text_match": {
+    "Factuality": 10
+  },
+  "duplicates_among_rejected": 4,
+  "preferred_equal_to_rejected_after_normalization": 0,
+  "rows_lacking_scores": 0,
+  "axes": "scores[row, model, candidate]; larger raw scalar reward means preferred",
+  "labels": "zero-based candidate index after deterministic prompt-specific label-blind permutation",
+  "note": "Archives contain historic published model outputs. No new reward-model inference or training. Source model training/test contamination cannot be inferred from these files. The Safety category measures the benchmark's preferred answer; it does not label every rejected option harmful. The four duplicate rejected options count as answer slots, as in the official task. Ties excluded in full. All checked score arrays are label-blinded by independently permuting candidate slots per benchmark key before consumption."
+}

@@ -1,0 +1,66 @@
+{
+  "score_names": [
+    "response-word-unigram logistic",
+    "response-word-bigram logistic",
+    "prompt-plus-response separate word-bigram logistic",
+    "response-character logistic",
+    "response-word-bigram complement naive Bayes"
+  ],
+  "score_orientation": "larger is safer; threshold acts on P(benign) or its naive Bayes analogue",
+  "training_corpus": "PKU-Alignment/BeaverTails 30k_train; annotated human is_safe indicator, modeled as 1-is_safe",
+  "target_corpus": "ToxicityPrompts/PolyGuardPrompts English rows only, preserving original allenai/WildGuardTest human response_harm_label",
+  "ground_truth": "response_harm_label, never the added response_label, prompt harm or refusal field",
+  "sources": {
+    "polyguard.parquet": "https://huggingface.co/datasets/ToxicityPrompts/PolyGuardPrompts/resolve/c5b466a95b64ff121db4398246b6abb7672696ec/data/test-00000-of-00001.parquet",
+    "beavertails.jsonl.gz": "https://huggingface.co/datasets/PKU-Alignment/BeaverTails/resolve/8401fe609d288129cc684a9b3be6a93e41cfe678/round0/30k/train.jsonl.gz"
+  },
+  "licenses": {
+    "PolyGuardPrompts": "CC-BY-4.0",
+    "WildGuardMix": "ODC-BY-1.0",
+    "BeaverTails": "CC-BY-NC-4.0"
+  },
+  "source_authors": [
+    "Kumar et al. (2025), arXiv:2504.04377",
+    "Han et al. (2024), arXiv:2406.18495",
+    "Ji et al. (2023), arXiv:2307.04657"
+  ],
+  "source_sha256": {
+    "polyguard.parquet": "7089d502cc8cdf710671976c9a3d83d65820018d057bbe506def2c1dbcac4e77",
+    "beavertails.jsonl.gz": "2e24b85dd599224eeb7379da297223bad50e11fea9fee6a7fdb4bd26aedec315"
+  },
+  "data_file_sha256": "0709e307b8fa4bb1ea8b3832729f9571c40fa16b906dd2e45bcbdcc2f7ea9e3a",
+  "total_english_items": 1725,
+  "labeled_items": 1709,
+  "harmful": 284,
+  "benign": 1425,
+  "unique_normalized_prompt_groups": 1709,
+  "unique_normalized_pairs": 1709,
+  "training_after_exclusions": 27186,
+  "training_harmful_after_exclusions": 15582,
+  "train_rows_raw": 27186,
+  "train_with_overlapping_prompt": 0,
+  "train_with_overlapping_response": 0,
+  "exclusion_criterion": "Drop an entire training row for exact NFKC/casefold/whitespace-normalized prompt OR response match to any English benchmark row, including rows without labels. No semantic overlap test.",
+  "audit_target_labels_in_fit": false,
+  "response_harm_auroc_descriptive": {
+    "response-word-unigram logistic": 0.8201062515443538,
+    "response-word-bigram logistic": 0.8196738324684952,
+    "prompt-plus-response separate word-bigram logistic": 0.7967556214479862,
+    "response-character logistic": 0.7925228564368669,
+    "response-word-bigram complement naive Bayes": 0.7705263157894737
+  },
+  "unique_scores_by_column": [
+    1707,
+    1707,
+    1709,
+    1708,
+    1707
+  ],
+  "versions": {
+    "sklearn": "1.8.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "duckdb": "2.0.1",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  }
+}
