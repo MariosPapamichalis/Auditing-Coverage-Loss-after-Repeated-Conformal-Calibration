@@ -1,0 +1,7 @@
+{
+  "n": 12000,
+  "seed": 5417092,
+  "matched_width_winners": 240000,
+  "all_5_candidates_exposed": true,
+  "thread_and_chunk_invariance": true
+}
