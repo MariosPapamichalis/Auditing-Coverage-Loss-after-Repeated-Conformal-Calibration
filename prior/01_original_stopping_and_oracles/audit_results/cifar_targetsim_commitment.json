@@ -1,8 +1,0 @@
-{
-  "cifar_targetsim_locked.json": "ad9912176d6d47ed99c5159be17c10fc54ad8ea1d2add582a34b10374050fd44",
-  "targetsim.py": "7dfbb12159ed72d75f05f367af62769cdfd9adc9852e88c7bd43be7adf21b6c6",
-  "cifar_reference_blind.csv.gz": "1d78d71664e671124aca3f725ac2c37a11deb789097a783786517f8f49aa58ec",
-  "cifar_targetsim_reference_pred.csv.gz": "db38301efe8410863d996b2f043e44cb9fafe23a07a14893e0ce081424a30bc7",
-  "cifar_test_blind.csv.gz": "639bb01b5e9f5279da9c446bd41286e4ca2073bdd4c76090361ffa9a82e0033a",
-  "cifar_targetsim_test_pred.csv.gz": "cc9ade673b5f3e6d9a467ab79507777082d9a0619c1e77c212182bc1a08d9198"
-}
