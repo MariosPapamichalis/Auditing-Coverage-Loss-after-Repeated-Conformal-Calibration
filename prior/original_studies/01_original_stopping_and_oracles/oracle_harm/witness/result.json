@@ -1,0 +1,28 @@
+{
+  "n": 4000000,
+  "witness_passing_loss_pp": 0.93323478634506,
+  "witness_CI": [
+    0.9298289340436174,
+    0.9366464196617987
+  ],
+  "baseline_passing_loss_pp": 0.9370377621614975,
+  "witness_gain_pp": 0.003802975816437515,
+  "witness_gain_CI": [
+    -0.0004698236540418958,
+    0.00811402848970201
+  ],
+  "witness_power": 0.17969534573868162,
+  "baseline_power": 0.18281816357897307,
+  "expected_shift": 0.93,
+  "paired_prob_diff_CI": [
+    -0.005125077309904702,
+    -0.0011261178182948512
+  ],
+  "paired_moment_CI": [
+    -0.00038194118658094406,
+    0.006577343704577925
+  ],
+  "eval_delta": 0.015,
+  "rank_band_error_accounted_in_baseline": 0.0025,
+  "evaluation_seed": 3408109
+}

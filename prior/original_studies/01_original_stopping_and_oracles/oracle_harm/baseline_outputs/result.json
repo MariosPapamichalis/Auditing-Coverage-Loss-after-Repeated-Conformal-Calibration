@@ -1,0 +1,26 @@
+{
+  "finite": {
+    "risk_pp": 0.9371091867060459,
+    "risk_lower": 0.9281296278208712,
+    "risk_upper": 0.9460342599361455,
+    "search_detection": 0.1825122228307089,
+    "pass_min": 0.8147133834874803,
+    "pass_max": 0.8202491473040187,
+    "signed_centered_numerator_lower": -0.05855375409056256,
+    "signed_centered_numerator_upper": -0.04426535227100691
+  },
+  "ideal": {
+    "risk_pp": 0.9371077643336799,
+    "risk_lower": 0.928127226039728,
+    "risk_upper": 0.9460330164225064,
+    "search_detection": 0.1825125844948079,
+    "pass_min": 0.814712680937229,
+    "pass_max": 0.8202489070624647,
+    "signed_centered_numerator_lower": -0.05855566035956865,
+    "signed_centered_numerator_upper": -0.04426635929689715
+  },
+  "calibration_size": 4000000,
+  "evaluation_size": 2000000,
+  "calibrating_error": 0.0025,
+  "risk_error": 0.0025
+}

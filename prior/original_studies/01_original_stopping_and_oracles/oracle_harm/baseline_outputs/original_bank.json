@@ -1,0 +1,10 @@
+{
+  "count_threshold": 618,
+  "reference_strictly_below": 409,
+  "reference_equal": 126,
+  "flag_probability_at_threshold": 0.7165354330708661,
+  "size_given_saved_bank": 0.05273684645669292,
+  "size_lower": 0.05223817468200951,
+  "size_upper": 0.05323858959079835,
+  "confidence_annotation": "Covered by original simultaneous reference-CDF event (.0025 failure probability)."
+}

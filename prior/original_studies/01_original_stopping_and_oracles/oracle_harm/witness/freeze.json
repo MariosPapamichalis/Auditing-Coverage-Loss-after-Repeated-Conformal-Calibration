@@ -1,0 +1,36 @@
+{
+  "sha256": "d96a56812a2b7ab47132929fe2094b11358b2f3f97e392ee0480dafd687723de",
+  "validation": [
+    {
+      "sigma_g": 2,
+      "sigma_r": 0.55,
+      "value": 0.9314118140940025
+    },
+    {
+      "sigma_g": 3.5,
+      "sigma_r": 0.85,
+      "value": 0.9314164051050413
+    },
+    {
+      "sigma_g": 5.0,
+      "sigma_r": 1.0,
+      "value": 0.9317891908475392
+    },
+    {
+      "sigma_g": 7.0,
+      "sigma_r": 1.25,
+      "value": 0.9326720102239761
+    },
+    {
+      "sigma_g": 10.0,
+      "sigma_r": 1.5,
+      "value": 0.936005504002379
+    },
+    {
+      "sigma_g": 12.0,
+      "sigma_r": 2.0,
+      "value": 0.9387475558723137
+    }
+  ],
+  "design": "known-law permitted score/cutoff+rank only"
+}

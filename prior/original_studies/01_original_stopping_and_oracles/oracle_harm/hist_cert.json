@@ -1,0 +1,29 @@
+{
+  "paired_empirical_regret": 0.004719720747434694,
+  "paired_variance_bound": 1.657765752388069,
+  "paired_center": -1.2257867334438401,
+  "paired_range_bound": 156.2216789083362,
+  "n": 600000,
+  "draws": 128,
+  "pivot": 0.9331430299956935,
+  "multiplier": 2.494817618065806,
+  "empirical_dual": -0.0010975968016170706,
+  "variance_bound": 1.7296411305780572,
+  "center": 1.3455190069290335,
+  "range_bound": 152.79371826027472,
+  "number_nonempty": 34719,
+  "empirical_harm": 1.1411199814529267,
+  "empirical_optimum": 0.9318027373650817,
+  "pair_radius": 0.00915022896658291,
+  "baseline_pivot_error": 0.012891229940451998,
+  "paired_gain_upper": 0.01994138448963671,
+  "baseline_risk_interval": [
+    0.9281296278208712,
+    0.9460342599361455
+  ],
+  "one_sided_error": 0.00625,
+  "eb_margin": 0.00919442485831615,
+  "dual_lower": -0.010292021659933221,
+  "oracle_min_loss_lower": 0.9205160089439414,
+  "seed": 91280712
+}

@@ -1,0 +1,10 @@
+{
+  "k": 148941,
+  "n": 3000000,
+  "score": 2.5141982887885614,
+  "tie_probability": 0.6992008573832925,
+  "expected_size_unconditional": 0.049646983451005516,
+  "size_certificate_failure_prob": 0.002481498274222119,
+  "witness_sha256": "d96a56812a2b7ab47132929fe2094b11358b2f3f97e392ee0480dafd687723de",
+  "calibration_seed": 3408107
+}

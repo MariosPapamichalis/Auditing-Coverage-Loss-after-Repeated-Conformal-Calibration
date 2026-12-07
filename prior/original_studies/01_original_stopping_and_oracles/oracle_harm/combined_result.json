@@ -1,0 +1,26 @@
+{
+  "benchmark": "CIFAR-100 DenseNet-40",
+  "honest_false_alarm_limit": 0.05,
+  "practical_target_pp": 0.05,
+  "fixed_witness_point_pp": 0.004034955791586684,
+  "fixed_witness_interval_pp": [
+    0.0017225786677899063,
+    0.006364237430309292
+  ],
+  "comparator_estimate_pp": 0.9371091867060459,
+  "comparator_joint_interval_pp": [
+    0.9337210483523252,
+    0.9421074773990515
+  ],
+  "oracle_gain_interval_pp": [
+    0.0017225786677899063,
+    0.013646893541043157
+  ],
+  "oracle_passing_loss_interval_pp": [
+    0.9205160089439414,
+    0.9357432399687422
+  ],
+  "original_direct_upper_pp": 0.014915445432181878,
+  "refined_pivot_bias": 0.00079126735070714,
+  "family_confidence_at_least": 0.95
+}
