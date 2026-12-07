@@ -1,0 +1,26 @@
+{
+  "score_maxima": [
+    11.011,
+    10.9344,
+    283.7078,
+    23.3726,
+    23.7062
+  ],
+  "uniform_width_max": 10.9344,
+  "max_width_derivation": "The 361st of 400 is the 40th largest, even with ties; each available score cutoff is no greater than the corresponding 40th largest among all eligible rows. Take the minimum of these per-score width maxima across the menu.",
+  "witness_width_upper": 1.0616443792392714,
+  "inference": "post-freeze analytic sensitivity on same moments, primary nominal [0,1000] retained",
+  "original_search_mean_width_CI": [
+    1.08774406463029,
+    1.0899150500363766
+  ],
+  "oracle_mean_width_CI": [
+    1.0607535217607877,
+    1.0615345246369758
+  ],
+  "practical_mean_width_CI": [
+    1.0609375016135392,
+    1.0617175883842243
+  ],
+  "all_mean_widths_certifiably_feasible": true
+}

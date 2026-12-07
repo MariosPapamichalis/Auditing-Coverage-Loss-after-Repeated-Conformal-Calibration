@@ -1,0 +1,17 @@
+{
+  "dataset": "CIFAR-100",
+  "classifier": "DenseNet-40",
+  "source_commit": "91f056361d65b972c9defd7193fe393f3018ebd5",
+  "source": "https://media.githubusercontent.com/media/markus93/NN_calibration/91f056361d65b972c9defd7193fe393f3018ebd5/logits/probs_densenet40_c100_logits.p",
+  "upstream_sha256": "1af41c11e73417d4c9d30209863cbf025ea94057b520c45056e645ba2c27cd91",
+  "source_size": 6120341,
+  "included_split": "test",
+  "included_n": 10000,
+  "excluded_validation_n": 5000,
+  "n_classes": 100,
+  "top1_accuracy": 0.7,
+  "array_format": "NumPy npz, probs are row-softmax(float64(logits)) cast to float32",
+  "probabilities_sha256": "0da0066b4c82a92c4718eddcbf8c1400cc1f536cbd5a52bd50cdbadf12f4be5a",
+  "labels_sha256": "80031c23f8300724c6fbc588e4bccbe41c6392041782148727bb497b0132c4ad",
+  "citation": "Kull et al., Beyond temperature scaling: Obtaining well-calibrated multiclass probabilities with Dirichlet calibration, NeurIPS 2019"
+}

@@ -1,0 +1,18 @@
+{
+  "n": 1000000,
+  "seed": 7419501,
+  "omitted": 17,
+  "remaining": 17483,
+  "original_passing_loss": 1.8196702919957137,
+  "cache_validation": "Reconstructed omitted true-label scores reproduce all 20000 earlier full-to-reduced coverage counts.",
+  "verified_rank_and_policy": "Original 17500-row oracle feature, same thresholds, selected candidate indices and passing weights.",
+  "reduced_passing_loss": 1.8137396614562071,
+  "reduced_minus_original": -0.005930630539506598,
+  "pass_probability": 0.6600491851181991,
+  "first_coverage": 90.32034751052997,
+  "published_coverage": 88.50660784905463,
+  "reduced_ci": [
+    1.8029713769148081,
+    1.8244696421417328
+  ]
+}

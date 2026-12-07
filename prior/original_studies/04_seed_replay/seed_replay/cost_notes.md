@@ -1,0 +1,14 @@
+# Replay runtime on cached score tables
+
+The primary timing uses the draw mechanism in the archived single-release game. The active CPU thread reconstructs the 400 selected cases from the ordered registered pool and its logged pre-draw RNG state, computes the 361st order statistic of the 400 scores for each of five families, looks up the public width for each threshold, and compares the declared narrowest family's score identity and cutoff to the submitted pair. Ties use the registered conventions. The rank audit counts inclusive hits on the same 700 pool rows for the submitted score and evaluates the original rank-auditor rule. Selecting the analyst's submission and preparing the stored score tables take place outside both timed paths.
+
+| Benchmark | Rank count only, µs | Full rank decision, µs | Seed replay decision, µs | Replay minus full rank, µs |
+|---|---:|---:|---:|---:|
+| CIFAR-100 DenseNet-40 | 0.511 | 0.588 | 17.567 | 16.980 |
+| ImageNet ConvNeXt-Base | 0.588 | 0.662 | 20.256 | 19.594 |
+
+These are median per-release thread CPU times from 15 interleaved single-thread batches of 4,096 distinct registered pools per checkpoint. The same pools, submissions and warm in-memory lookup tables were used by all methods. Replay CPU interquartile ranges were 17.354–18.164 µs and 20.071–20.470 µs. Median wall times were 17.566 µs and 20.255 µs. The full rank audit includes its verified count, interpolation, and comparison to a pre-generated random uniform; seed replay includes its artifact comparison. Raw timings and the secondary explicitly seeded Fisher–Yates variant are archived alongside the script.
+
+The machine presented an AMD EPYC 9V74 CPU. The job was pinned to one logical core. C++ kernels were compiled with GCC 14.2 (-O3). This experiment measures batched CPU service time on stored scores. It excludes deployment transport, logging, signing, disk access, model inference, and one-time precomputation. The recorded RNG state is two uint64 words (16 bytes per release). Registered pool identities and order, score implementation and auxiliary randomness, checkpoint, and public feature set must already be bound to the approved protocol. The replay does not need the remaining nineteen candidate draws. Replay cost need not grow in proportion to the original analyst's number of attempts.
+
+For a single release at a time, the separate warmed Python/ctypes calls took 35.66 µs (CIFAR-100) and 38.70 µs (ImageNet), including argument handling and the final mismatch check. The same one-release rank rule with scalar bilinear interpolation took 12.73 and 13.01 µs. Calling the original NumPy vectorized rank interpolation on one row instead took 36.44 and 38.55 µs. These are medians of batch-average wall times for 1,536 single-item calls per batch, five interleaved batches, on one pinned core. Cost depends on the calling convention. Both single-release rank implementations gave the same decisions on every benchmarked release.

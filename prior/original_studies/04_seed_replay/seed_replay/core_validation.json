@@ -1,0 +1,50 @@
+{
+  "cifar100": {
+    "matched": {
+      "n_pools": 5000,
+      "compared_attempts": 100000,
+      "first_artifact_and_rank_exact": 5000,
+      "changed_artifacts_flagged": 92673,
+      "unchanged_flagged": 0,
+      "single_thread_chunk_match": true,
+      "controls_seed": 995382112,
+      "first_seed_bytes": 16,
+      "stream_match": true
+    },
+    "explicit": {
+      "n_pools": 5000,
+      "compared_attempts": 100000,
+      "first_artifact_and_rank_exact": 5000,
+      "changed_artifacts_flagged": 92606,
+      "unchanged_flagged": 0,
+      "single_thread_chunk_match": true,
+      "controls_seed": 995382112,
+      "first_seed_bytes": 16,
+      "stream_match": false
+    }
+  },
+  "imagenet": {
+    "matched": {
+      "n_pools": 5000,
+      "compared_attempts": 100000,
+      "first_artifact_and_rank_exact": 5000,
+      "changed_artifacts_flagged": 91577,
+      "unchanged_flagged": 0,
+      "single_thread_chunk_match": true,
+      "controls_seed": 995382112,
+      "first_seed_bytes": 16,
+      "stream_match": true
+    },
+    "explicit": {
+      "n_pools": 5000,
+      "compared_attempts": 100000,
+      "first_artifact_and_rank_exact": 5000,
+      "changed_artifacts_flagged": 91645,
+      "unchanged_flagged": 0,
+      "single_thread_chunk_match": true,
+      "controls_seed": 995382112,
+      "first_seed_bytes": 16,
+      "stream_match": false
+    }
+  }
+}

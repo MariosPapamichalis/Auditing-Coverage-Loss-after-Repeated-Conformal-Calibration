@@ -1,0 +1,62 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.15229730",
+  "upstream_archive": "imagenet_outputs.zip",
+  "archive_checksum": "md5:20897de0940ed7863b0877bf6cbb9119",
+  "source_license": "CC-BY-4.0",
+  "member": "convnext_base.fb_in22k_ft_in1k_output.safetensors",
+  "member_sha256": "241bb01be3e91e3c4175b93cff3dc68f50f13a06601c5c28cc6d605a69ee3e97",
+  "tensor_spec": {
+    "labels_test": {
+      "dtype": "I64",
+      "shape": [
+        40000
+      ],
+      "data_offsets": [
+        0,
+        320000
+      ]
+    },
+    "labels_val": {
+      "dtype": "I64",
+      "shape": [
+        10000
+      ],
+      "data_offsets": [
+        320000,
+        400000
+      ]
+    },
+    "logits_test": {
+      "dtype": "F32",
+      "shape": [
+        40000,
+        1000
+      ],
+      "data_offsets": [
+        400000,
+        160400000
+      ]
+    },
+    "logits_val": {
+      "dtype": "F32",
+      "shape": [
+        10000,
+        1000
+      ],
+      "data_offsets": [
+        160400000,
+        200400000
+      ]
+    }
+  },
+  "model": "convnext_base.fb_in22k_ft_in1k",
+  "published_rows": 50000,
+  "published_tensor_order": [
+    "val",
+    "test"
+  ],
+  "row_order": "unchanged within each selected source tensor",
+  "logits_sha256": "332b423a29ab7cc03dbb2c36f8836c66684786f490f6fa87d34784e5e0875358",
+  "labels_sha256": "3e98c448407818aa003651182f5d54273905717b5ee680366b071c7419560bc3",
+  "npz_sha256": "06e86cc40e44d9b3adec49b1aff677cf7149d4b2d09ecc05a0f5da1c836d3bc7"
+}

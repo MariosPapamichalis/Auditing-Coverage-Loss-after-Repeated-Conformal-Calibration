@@ -1,0 +1,120 @@
+{
+  "dataset": "cifar100",
+  "wall_s": 0.1087297980011499,
+  "process_cpu_s": 0.10776168800000002,
+  "peak_process_rss_kib": 69536,
+  "replay_lookup_payload_bytes": 120000,
+  "replay_lookup_npz_bytes": 47233,
+  "archived_full_bank_npz_bytes": 95149,
+  "arrays_checked": {
+    "bank.npz/dev_scores": {
+      "shape": [
+        2000,
+        5
+      ],
+      "dtype": "float32",
+      "sha256": "c22b56b5cd8c71837895f4f9fd2d45b530628d81127c3eb69313e368e09a6dfc"
+    },
+    "bank.npz/dev_widths": {
+      "shape": [
+        2000,
+        5
+      ],
+      "dtype": "float64",
+      "sha256": "7745783076e36eb93e993b8c5ec000e73ce432cbe14613ceb0d3400e031d0e12"
+    },
+    "bank.npz/eval_scores": {
+      "shape": [
+        2000,
+        5
+      ],
+      "dtype": "float32",
+      "sha256": "75c173324a1628ce10e30477947b9f6ed4b72c0fdc6bfdd4ebc031dd7bbc702e"
+    },
+    "bank.npz/eval_widths": {
+      "shape": [
+        2000,
+        5
+      ],
+      "dtype": "float64",
+      "sha256": "15d89a44c4d40beb74628b3de4e6bfb2412f1cd8f910f033dfcd133872dd9f68"
+    },
+    "bank.npz/menu": {
+      "shape": [
+        5
+      ],
+      "dtype": "<U7",
+      "sha256": "c42aa15980176534d371425020240d3615c0aeb677fea29c55ed01d95bacfe29"
+    },
+    "development_outcomes.npz/sorted_scores": {
+      "shape": [
+        1500,
+        5
+      ],
+      "dtype": "float32",
+      "sha256": "5a436d85f9bc3d079314a42f7a3df6ebde85141ab3a1b05bfbc7f16390320c2e"
+    },
+    "development_outcomes.npz/menu": {
+      "shape": [
+        5
+      ],
+      "dtype": "<U7",
+      "sha256": "c42aa15980176534d371425020240d3615c0aeb677fea29c55ed01d95bacfe29"
+    },
+    "outcomes.npz/sorted_scores": {
+      "shape": [
+        3500,
+        5
+      ],
+      "dtype": "float32",
+      "sha256": "0be635fa7af8a31b4d744acd1e35ed49a6bc6a9f794e5e2fd22bafc6b5074dc6"
+    },
+    "outcomes.npz/menu": {
+      "shape": [
+        5
+      ],
+      "dtype": "<U7",
+      "sha256": "c42aa15980176534d371425020240d3615c0aeb677fea29c55ed01d95bacfe29"
+    },
+    "partitions.npz/public": {
+      "shape": [
+        1000
+      ],
+      "dtype": "int64",
+      "sha256": "724853a62aaf3c359023d7b77af01e58db935f5b9fc37a412fd4116307265af6"
+    },
+    "partitions.npz/dev_private": {
+      "shape": [
+        2000
+      ],
+      "dtype": "int64",
+      "sha256": "15056f54f68101d9d8e1c8e65876b50e6ba6fea92cb600b9881c558b2aac0cb5"
+    },
+    "partitions.npz/eval_private": {
+      "shape": [
+        2000
+      ],
+      "dtype": "int64",
+      "sha256": "16356039faf317864c001c37ce2051355fd17b0cba0e7eb4d45fa7ba89eb4720"
+    },
+    "partitions.npz/dev_outcome": {
+      "shape": [
+        1500
+      ],
+      "dtype": "int64",
+      "sha256": "709bd5984f051f10c884da19942da4490f8fb53ecbbecf83336f7a535e03a373"
+    },
+    "partitions.npz/eval_outcome": {
+      "shape": [
+        3500
+      ],
+      "dtype": "int64",
+      "sha256": "ade4bfb1452b880802ca4fa9a6093a17a6e0eafa3f82d5e7b0ab08aaf850c2a0"
+    }
+  },
+  "affinity": [
+    7
+  ],
+  "includes": "loading local predictions, score and public width computation, private lookup construction, outcome/partition generation, compressed writes",
+  "excludes": "network, inference, interpreter/imports, post-run comparisons; no disk flush requested"
+}

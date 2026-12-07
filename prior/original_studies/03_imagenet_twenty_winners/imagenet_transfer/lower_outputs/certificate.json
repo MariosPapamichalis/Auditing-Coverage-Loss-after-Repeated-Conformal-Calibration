@@ -1,0 +1,57 @@
+{
+  "n": 400000,
+  "seed": 7419504,
+  "m": 64,
+  "power": 0.5013220153143889,
+  "empirical": 1.6021053866928907,
+  "mean_width": 1.0609150004452392,
+  "cutoff_grid": "81..97 step 0.25",
+  "analyst_pivot": 1.7264109616273244,
+  "noise_scale": 0.035,
+  "honest_size": 0.05,
+  "public_width_max": 1000.0,
+  "width_sample_var": 0.0015737706425143245,
+  "audits": [
+    {
+      "pivot": 1.45,
+      "empirical_dual": 0.0685603040356492,
+      "pool_variance_bound": 1.6305380993504157,
+      "radius": 0.019594252251544063,
+      "lower": 1.498966051784105
+    },
+    {
+      "pivot": 1.55,
+      "empirical_dual": 0.025227585941951805,
+      "pool_variance_bound": 1.6166757480974474,
+      "radius": 0.01956271103324704,
+      "lower": 1.5556648749087048
+    },
+    {
+      "pivot": 1.65,
+      "empirical_dual": -0.024794669913273337,
+      "pool_variance_bound": 1.6176180625507524,
+      "radius": 0.019570598027115173,
+      "lower": 1.5262426495235468
+    },
+    {
+      "pivot": 1.75,
+      "empirical_dual": -0.08231957725581844,
+      "pool_variance_bound": 1.6335685278796725,
+      "radius": 0.01961841916214533,
+      "lower": 1.4656429582141526
+    },
+    {
+      "pivot": 1.85,
+      "empirical_dual": -0.1480175378700439,
+      "pool_variance_bound": 1.6644625419820553,
+      "radius": 0.01970542371252762,
+      "lower": 1.3821351520425142
+    }
+  ],
+  "multiplier": 1.9641829301570735,
+  "width_upper": 1.1054982705921823,
+  "unconditional_paired_loss": 1.868344985746924,
+  "lower": 1.5556648749087048,
+  "delta_width": 0.001,
+  "delta_loss": 0.001
+}
