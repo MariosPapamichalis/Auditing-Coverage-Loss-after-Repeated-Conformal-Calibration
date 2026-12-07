@@ -1,0 +1,16 @@
+{
+  "operator_and_role": null,
+  "recorded_at_utc_by_operator": null,
+  "independent_cohort_and_selection_dates": null,
+  "submission_identifier_and_first_rule_commitment": null,
+  "outcome_and_target_population": null,
+  "impact_horizon_and_cases_per_submission": null,
+  "cost_per_extra_omitted_true_label_in_common_units": null,
+  "delay_deadline_and_fallback_rule": null,
+  "cost_per_delayed_release_in_common_units": null,
+  "fully_loaded_incremental_rank_fee_per_submission_in_common_units": null,
+  "required_fraction_delivered_on_time": null,
+  "search_prevalence_or_observation_procedure": null,
+  "expected_set_size_cost_if_applicable": null,
+  "independent_timestamp_or_registry_receipt": null
+}
