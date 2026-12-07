@@ -1,0 +1,162 @@
+{
+  "cifar100": {
+    "family": "lac",
+    "N": 700,
+    "k": 631,
+    "eligible_count": 2000,
+    "cases_target": 3500,
+    "attempts": 20,
+    "omitted_roundoff": {
+      "honest_mass": 3.682123457945617e-18,
+      "searched_mass": 0.0,
+      "abs_harm_mass_pp": 0.0
+    },
+    "no_audit": {
+      "audit_size": 0.0,
+      "detection": 0.0,
+      "passing_loss_pp": 1.950416772556038,
+      "submitted_coverage_on_passes_pct": 87.27489460054578
+    },
+    "rank_or_seed_has_extra_power": false,
+    "detection_audit": {
+      "audit_size": 0.05000000000000004,
+      "detection": 0.6410618382244332,
+      "passing_loss_pp": 1.6276264280334787,
+      "submitted_coverage_on_passes_pct": 87.70875898030098
+    },
+    "loss_audit": {
+      "audit_size": 0.050000000000000024,
+      "detection": 0.6410618382244347,
+      "passing_loss_pp": 1.627626428033478,
+      "submitted_coverage_on_passes_pct": 87.70875898030098
+    },
+    "honest_width": 2.850254248401207,
+    "submitted_width": 2.3895943234848387,
+    "sentinel": {
+      "1": {
+        "sentinel_size": 700,
+        "menu_protected": 1,
+        "order": 644,
+        "any_score_below_90_analytic_bound": 0.041246234674689075,
+        "honest": {
+          "probability_modified": 0.9520805379879611,
+          "mean_original_coverage_pct": 89.22531137310182,
+          "mean_guarded_coverage_pct": 91.96147495954939,
+          "mean_width_original": 2.850254248401207,
+          "mean_width_guarded": 3.6428196373341026,
+          "probability_guarded_coverage_below_90": 0.031169906950320812
+        },
+        "searched": {
+          "probability_modified": 0.9999046557838649,
+          "mean_original_coverage_pct": 87.27489460054618,
+          "mean_guarded_coverage_pct": 91.93237332619256,
+          "mean_width_original": 2.3895943234848387,
+          "mean_width_guarded": 3.6348407726977587,
+          "probability_guarded_coverage_below_90": 0.03913255800210479
+        }
+      },
+      "5": {
+        "sentinel_size": 700,
+        "menu_protected": 5,
+        "order": 649,
+        "any_score_below_90_analytic_bound": 0.03918472568500753,
+        "honest": {
+          "probability_modified": 0.9837947149564117,
+          "mean_original_coverage_pct": 89.22531137310182,
+          "mean_guarded_coverage_pct": 92.65658307942098,
+          "mean_width_original": 2.850254248401207,
+          "mean_width_guarded": 3.9516367205236347,
+          "probability_guarded_coverage_below_90": 0.005840407828099052
+        },
+        "searched": {
+          "probability_modified": 0.999993546939005,
+          "mean_original_coverage_pct": 87.27489460054618,
+          "mean_guarded_coverage_pct": 92.64860876174069,
+          "mean_width_original": 2.3895943234848387,
+          "mean_width_guarded": 3.949338632892493,
+          "probability_guarded_coverage_below_90": 0.007332395905233229
+        }
+      }
+    }
+  },
+  "imagenet": {
+    "family": "lac",
+    "N": 700,
+    "k": 631,
+    "eligible_count": 10000,
+    "cases_target": 17500,
+    "attempts": 20,
+    "omitted_roundoff": {
+      "honest_mass": 2.4444681228458003e-17,
+      "searched_mass": 0.0,
+      "abs_harm_mass_pp": 0.0
+    },
+    "no_audit": {
+      "audit_size": 0.0,
+      "detection": 0.0,
+      "passing_loss_pp": 2.1727073390013416,
+      "submitted_coverage_on_passes_pct": 87.94503247677953
+    },
+    "rank_or_seed_has_extra_power": false,
+    "detection_audit": {
+      "audit_size": 0.05000000000000002,
+      "detection": 0.6415035241744624,
+      "passing_loss_pp": 1.601641410749926,
+      "submitted_coverage_on_passes_pct": 88.64390116632973
+    },
+    "loss_audit": {
+      "audit_size": 0.04999999999999999,
+      "detection": 0.6415035241744711,
+      "passing_loss_pp": 1.6016414107499182,
+      "submitted_coverage_on_passes_pct": 88.64390116632973
+    },
+    "honest_width": 1.1297396915073656,
+    "submitted_width": 1.0484806496843846,
+    "sentinel": {
+      "1": {
+        "sentinel_size": 700,
+        "menu_protected": 1,
+        "order": 644,
+        "any_score_below_90_analytic_bound": 0.041246234674689075,
+        "honest": {
+          "probability_modified": 0.879452201239739,
+          "mean_original_coverage_pct": 90.11773981578102,
+          "mean_guarded_coverage_pct": 91.97124158819632,
+          "mean_width_original": 1.1297396915073659,
+          "mean_width_guarded": 1.2283332421348465,
+          "probability_guarded_coverage_below_90": 0.018358638151357506
+        },
+        "searched": {
+          "probability_modified": 0.9988307219863849,
+          "mean_original_coverage_pct": 87.94503247677955,
+          "mean_guarded_coverage_pct": 91.88229149157479,
+          "mean_width_original": 1.0484806496843841,
+          "mean_width_guarded": 1.223727830577132,
+          "probability_guarded_coverage_below_90": 0.040389274264891015
+        }
+      },
+      "5": {
+        "sentinel_size": 700,
+        "menu_protected": 5,
+        "order": 649,
+        "any_score_below_90_analytic_bound": 0.03918472568500753,
+        "honest": {
+          "probability_modified": 0.952534782158885,
+          "mean_original_coverage_pct": 90.11773981578102,
+          "mean_guarded_coverage_pct": 92.62339622084562,
+          "mean_width_original": 1.1297396915073659,
+          "mean_width_guarded": 1.2755036521114937,
+          "probability_guarded_coverage_below_90": 0.003468808873228215
+        },
+        "searched": {
+          "probability_modified": 0.9998723087937555,
+          "mean_original_coverage_pct": 87.94503247677955,
+          "mean_guarded_coverage_pct": 92.59450443916997,
+          "mean_width_original": 1.0484806496843841,
+          "mean_width_guarded": 1.273902382372479,
+          "probability_guarded_coverage_below_90": 0.007631430599493689
+        }
+      }
+    }
+  }
+}

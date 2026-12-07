@@ -1,0 +1,5 @@
+# WikiText-2 next-byte prediction
+
+Run `python review_revision/language/language.py` from the replication root with Python and NumPy. The script retrieves the pinned, preprocessed train and test WikiText-2 files distributed with PyTorch examples, verifies their hashes, fits the count model, and runs the audit. The files are stored in a local temporary directory. The fixed score, width and outcome tables are also included as `tables.npz`. The score implementation is in `pilot_impl/scores.py` and the release simulation is in `review_revision/sensitivity/sensitivity.py`.
+
+The 4,000 outcome rows are fixed for all policies. Test-set top-one accuracy and cross entropy are properties of those 4,000 contexts. Each reported Monte Carlo standard error describes independently drawn registered pools conditional on this outcome table, the fitted probabilities and the reference bank. It does not quantify corpus or language-model sampling error. The rank test is calibrated on honest five-score winners. Alternative choices, including another language model, a different definition of the prediction token, and a policy that anticipates the test, require separate experiments.

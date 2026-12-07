@@ -1,0 +1,103 @@
+{
+  "pool_search": [
+    {
+      "N": 700,
+      "k": 631,
+      "M": 1,
+      "audit_size": 0.0,
+      "search_pass_probability": 1.0,
+      "first_coverage_on_passes_pct": 90.01426533523538,
+      "published_coverage_on_passes_pct": 90.01426533523538,
+      "paired_loss_on_passes_pp": 0.0
+    },
+    {
+      "N": 700,
+      "k": 631,
+      "M": 1,
+      "audit_size": 0.05,
+      "search_pass_probability": 0.95,
+      "first_coverage_on_passes_pct": 90.14374335920206,
+      "published_coverage_on_passes_pct": 90.14374335920206,
+      "paired_loss_on_passes_pp": 0.0
+    },
+    {
+      "N": 700,
+      "k": 631,
+      "M": 2,
+      "audit_size": 0.0,
+      "search_pass_probability": 1.0,
+      "first_coverage_on_passes_pct": 90.01426533523538,
+      "published_coverage_on_passes_pct": 89.37654887611032,
+      "paired_loss_on_passes_pp": 0.6377164591250595
+    },
+    {
+      "N": 700,
+      "k": 631,
+      "M": 2,
+      "audit_size": 0.05,
+      "search_pass_probability": 0.9025,
+      "first_coverage_on_passes_pct": 90.14374335920206,
+      "published_coverage_on_passes_pct": 89.57412575577739,
+      "paired_loss_on_passes_pp": 0.5696176034246658
+    },
+    {
+      "N": 700,
+      "k": 631,
+      "M": 5,
+      "audit_size": 0.0,
+      "search_pass_probability": 1.0,
+      "first_coverage_on_passes_pct": 90.01426533523538,
+      "published_coverage_on_passes_pct": 88.66934553961744,
+      "paired_loss_on_passes_pp": 1.3449197956179382
+    },
+    {
+      "N": 700,
+      "k": 631,
+      "M": 5,
+      "audit_size": 0.05,
+      "search_pass_probability": 0.7737809374999998,
+      "first_coverage_on_passes_pct": 90.14374335920206,
+      "published_coverage_on_passes_pct": 89.00300400833564,
+      "paired_loss_on_passes_pp": 1.1407393508664154
+    },
+    {
+      "N": 700,
+      "k": 631,
+      "M": 20,
+      "audit_size": 0.0,
+      "search_pass_probability": 1.0,
+      "first_coverage_on_passes_pct": 90.01426533523538,
+      "published_coverage_on_passes_pct": 87.79870254997616,
+      "paired_loss_on_passes_pp": 2.2155627852592286
+    },
+    {
+      "N": 700,
+      "k": 631,
+      "M": 20,
+      "audit_size": 0.05,
+      "search_pass_probability": 0.3584859224085419,
+      "first_coverage_on_passes_pct": 90.14374335920206,
+      "published_coverage_on_passes_pct": 88.46298001341074,
+      "paired_loss_on_passes_pp": 1.680763345791314
+    }
+  ],
+  "finite_game": {
+    "list_count": 4,
+    "alpha": 0.05,
+    "width_cap": 1.55,
+    "primal_value_pp": "10/21",
+    "no_audit_value_pp": "1/2",
+    "dual_root_pp": 0.4761904761904767,
+    "dual_width_price": 9.047619047619047,
+    "saddle_auditor": [
+      1.0,
+      0.9
+    ],
+    "saddle_switch_probabilities": [
+      0.2,
+      0.0
+    ],
+    "honest_size": 0.05,
+    "search_pass_probability": 0.945
+  }
+}
