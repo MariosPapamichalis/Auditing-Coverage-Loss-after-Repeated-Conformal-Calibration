@@ -1,0 +1,58 @@
+# Blinded conformal-release audit on CIFAR-100 and ImageNet
+
+A benchmark study of how well an auditor can detect undisclosed recalibration when every legitimate release is allowed to tune its score. The file `audit_writeup/Theory.md` gives the observation model, the proof of the one-release detection ceiling, the exact conditional replay test, and the connection to coverage loss.
+
+## Design
+
+We used original benchmark predictions and labels from cleanlab/label-errors. Every release uses a registered pool of 700 labeled images. An approved attempt draws 400 of them and returns the narrowest rule from a declared five-score menu on an unlabeled public feature set. The nominal 90% threshold is the 361st order statistic. One menu varies a RAPS hyperparameter. The other includes LAC, temperature-scaled LAC, APS, RAPS and SAPS. After one, five or twenty complete attempts, the analyst releases the narrowest result. Menus, attempts, public features, and fresh audit cases are paired within each test bundle. Test keys identify the retry count and were withheld until after prediction. All search histories were simulated.
+
+The primary fresh-data auditor gets the published rule, width and number of hits on 1,000 fresh images. The augmented auditor also gets one integer, the count of true-label scores in the full 700-image pool at or below the submitted threshold, computed under the submitted score. A second code path verifies this integer using the registered rows. Honest reference and evaluation bundles are drawn independently from fixed benchmark reservoirs. Separate outcome reservoirs of 2,200 CIFAR-100 and 11,000 ImageNet images measure coverage for both releases in each pair. Images within a reservoir may recur across bundles. There are 4,000 test bundles per benchmark, each with two score menus.
+
+## What the numbers mean
+
+At twenty attempts, one-shot mean held-out coverage was 90.01% and searched coverage was 88.22%. With the diverse menu, empirical detection at the same 5% false-positive rate increased from 33.8% to 59.7% on CIFAR-100 and from 30.1% to 61.6% on ImageNet. Over both menus and datasets, the increase was 34.8 percentage points. In the supplemental stronger fresh-data comparison all four gains were between 27.0 and 32.5 points.
+
+The matched operating point is the interpolated empirical ROC at exactly 5% among honest test releases. The locked operating point applies an independent bank of 2,500 legitimate one-draw bundles per benchmark and menu, using randomized rank calibration. Averaged honest false alarms were 4.69% for the fresh-data auditor and 4.76% for the augmented auditor. A separate replay test ranks the released width among the widths of 199 complete, independent legitimate replays on the same pool. Randomizing ties gives exactly 5% false alarms under honest execution conditional on each enrolled pool. Its observed false alarm rate was 5.05% and it detected 61.66% of twenty-attempt searches.
+
+The primary result is the diverse-menu comparison on both benchmarks. The strong supplemental auditor was added after initial analysis to check whether a better fresh-data detector could erase the observed advantage. It trained and validated on new simulated bundles from the evaluation distribution. Treat its results as sensitivity analysis. The paired bootstrap resamples reference and test bundles, preserving the dependence between menus and attempts, conditional on the fixed image reservoirs and model outputs. Actual paired loss is the coverage of the honest first attempt minus the coverage of the selected attempt on the same outcome images. Flagging tests the search history, so a flag can occur even if the selected rule gained coverage.
+
+## Files
+
+- audit_writeup/summary.csv contains matched detection for each benchmark and menu and realized honest false-alarm rates.
+- audit_results/audit_operating_points.csv, audit_harm_bins.csv and audit_missed_harm.csv give primary results and paired intervals. The method called augmented adds the verified count. The files sensitivity.csv, public_width_comparison.csv, targetsim_sensitivity.csv and replay_and_matched.csv give secondary comparisons. Per-release predictions and the unblinding keys are also included.
+- audit_results/primary_prediction_commitment.json records SHA-256 digests from before the final test key was opened. The two blind test files, the four primary reference/test prediction files, the two model settings and the auditor and release generator match this record. The inference.py file in this distribution also contains the subsequent evaluation helpers, so its final digest differs. The supplemental predictions have separate commitments.
+- audit_impl/RELEASES.md documents the random streams, partitions, tie rules and blinded release files. audit_private contains the now-unblinded experimental keys, row partitions and the random salt used only to generate opaque experimental IDs. The verifier manifests are regenerated by the command below.
+- pilot_data contains original source URLs, integrity manifests and preparation scripts. Large upstream prediction arrays can be fetched with the preparation commands. Original benchmark images are unnecessary.
+
+## Reproduce
+
+Run commands from the extracted directory. Tested with Python 3, NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3, scikit-learn 1.8.0 and Matplotlib 3.10.8. The primary evaluation and report can be rebuilt directly from the archived predictions and keys without downloading the model-output arrays.
+
+~~~sh
+python audit_impl/evaluate.py
+python audit_impl/diagnostics.py
+python audit_impl/replay_and_checks.py
+python audit_impl/targetsim_evaluate.py
+python audit_impl/report.py
+~~~
+
+For a new run of the complete data and audit pipeline, work in another extracted copy to preserve the original prediction files and commitments. Limiting BLAS and OpenMP threads can speed up the small fits.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python pilot_data/cifar/prepare.py
+python pilot_data/imagenet/prepare.py
+python audit_impl/fixed_benchmark.py
+python audit_impl/releases.py
+python audit_impl/private_replay_manifest.py
+python audit_impl/auditors.py
+python audit_impl/evaluate.py
+python audit_impl/diagnostics.py
+python audit_impl/replay_certificate.py check
+python audit_impl/replay_certificate.py cifar
+python audit_impl/replay_certificate.py imagenet
+python audit_impl/replay_and_checks.py
+python audit_impl/targetsim.py cifar imagenet
+python audit_impl/targetsim_evaluate.py
+python audit_impl/report.py
+~~~
