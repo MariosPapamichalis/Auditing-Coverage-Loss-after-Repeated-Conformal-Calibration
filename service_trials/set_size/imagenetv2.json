@@ -1,0 +1,93 @@
+{
+  "cohort": "imagenetv2",
+  "n_lists": 250000,
+  "monte_carlo_seed": 7263811,
+  "protocol_digest": "38e2f76e2d027f3d71644b68f917813900614d5539f8c36dede68a9d42eacdda",
+  "data_hashes": {
+    "policies.npz": "afa433e06166bc188c8be2a0a608be51de0f56a4bc204ab8c7a45d2219057ef0",
+    "outcomes.npz": "a47ead55e0242d14f0a73db53ea907e116511253238824c951f676ad76bfac0b",
+    "enroll.npz": "cb294fd7d1573b2945f720f5e70715955cfa8c4dd823b10c05159dfb7ac6e518"
+  },
+  "rows": [
+    {
+      "fit": "service",
+      "width_cost": 0,
+      "gain_pp": -0.0029342513058974256,
+      "gain_lo": -0.005642807033959632,
+      "gain_hi": -0.00022569557783521993,
+      "fresh_delivery_lower": 0.9956671483900953,
+      "rank_delivery_lower": 0.9926180998331131,
+      "paired_support_pp": 21.745000000000005
+    },
+    {
+      "fit": "service",
+      "width_cost": 0.01,
+      "gain_pp": -0.004429755784504829,
+      "gain_lo": -0.0069168138627554695,
+      "gain_hi": -0.0019426977062541881,
+      "fresh_delivery_lower": 0.9953995507943415,
+      "rank_delivery_lower": 0.9921180274623623,
+      "paired_support_pp": 19.97725
+    },
+    {
+      "fit": "service",
+      "width_cost": 0.05,
+      "gain_pp": -0.01139917078556367,
+      "gain_lo": -0.013529160709442932,
+      "gain_hi": -0.009269180861684408,
+      "fresh_delivery_lower": 0.9943324635503735,
+      "rank_delivery_lower": 0.9899710327267711,
+      "paired_support_pp": 17.82825
+    },
+    {
+      "fit": "service",
+      "width_cost": 0.1,
+      "gain_pp": -0.014112857628143844,
+      "gain_lo": -0.017493041687369204,
+      "gain_hi": -0.010732673568918483,
+      "fresh_delivery_lower": 0.9940293733245514,
+      "rank_delivery_lower": 0.9897614327212119,
+      "paired_support_pp": 31.663000000000014
+    },
+    {
+      "fit": "plain",
+      "width_cost": 0,
+      "gain_pp": 0.04196195185018857,
+      "gain_lo": 0.03866706812503997,
+      "gain_hi": 0.04525683557533717,
+      "fresh_delivery_lower": 0.9967552024725789,
+      "rank_delivery_lower": 0.9713970618862849,
+      "paired_support_pp": 21.745000000000005
+    },
+    {
+      "fit": "plain",
+      "width_cost": 0.01,
+      "gain_pp": 0.02177179672257507,
+      "gain_lo": 0.0188268386222417,
+      "gain_hi": 0.024716754822908436,
+      "fresh_delivery_lower": 0.9965615082728456,
+      "rank_delivery_lower": 0.9695555785894852,
+      "paired_support_pp": 19.97725
+    },
+    {
+      "fit": "plain",
+      "width_cost": 0.05,
+      "gain_pp": -0.019932334633032466,
+      "gain_lo": -0.022342553662308594,
+      "gain_hi": -0.017522115603756338,
+      "fresh_delivery_lower": 0.996155421478362,
+      "rank_delivery_lower": 0.9719505285940857,
+      "paired_support_pp": 17.82825
+    },
+    {
+      "fit": "plain",
+      "width_cost": 0.1,
+      "gain_pp": -0.026138583507506488,
+      "gain_lo": -0.029786884292379107,
+      "gain_hi": -0.02249028272263387,
+      "fresh_delivery_lower": 0.9963825271247545,
+      "rank_delivery_lower": 0.9770720823757664,
+      "paired_support_pp": 31.663000000000014
+    }
+  ]
+}

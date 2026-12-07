@@ -1,0 +1,57 @@
+\subsection{The unlimited-retry scalar game}\label{app:retry-cap}
+Let $T_1,T_2,\ldots$ be independent with law $F$ and finite first absolute moment. The auditor passes a reported scalar $y$ with probability $a(y)\in[0,1]$, subject to $\int a\,dF\ge1-\alpha$. On each list the analyst can always submit its first draw. At fixed $a$, set
+\[
+ L_B(a)=\mathbb E\max_{i\le B}a(T_i)(T_1-T_i),\qquad
+ v_B(F)=\inf_a L_B(a).
+\]
+The standard normal case gives $v_B^*$ in Theorem~\ref{thm:retry-cap}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:retry-cap}]
+Choose the lower $\alpha$-quantile $q$ of $F$. Passing only $y\ge q$ bounds every delivered loss by $(T_1-q)_+$, hence $v_B(F)\le\mathbb E[(T_1-q)_+]$ uniformly in $B$. This elementary bound also holds for the unnormalized coverage game with arbitrary dependence between candidates whenever the honest coverage quantile is known and the submitted coverage is observed. The numerical constant in the theorem requires the scalar Gaussian law.
+
+The sharp scalar cap has the variational form
+\[
+ v_\infty(F)=\min_{a}\int\max\!\left\{0,\operatorname*{ess\,sup}_{y\sim F}
+     a(y)(x-y)\right\}\,dF(x)=\lim_{B\to\infty}v_B(F).
+\]
+Indeed, conditional on $T_1=x$ the supremum of the payoffs over the later independent attempts equals their essential supremum almost surely. The first attempt gives payoff zero. Monotone convergence therefore gives this integral as $\sup_B L_B(a)$ for every $a$.
+
+The feasible pass functions are weak-star compact in $L^\infty(F)$. Each $L_B$ is lower semicontinuous in that topology. For a fixed measurable publication strategy its risk is a linear functional with an $L^1(F)$ density: the signed measure of submitted loss is absolutely continuous with respect to $F$, and its total variation is bounded by $\sum_{i\le B}\mathbb E|T_1-T_i|$. Maximizing over strategies gives $L_B$. The finite-budget objectives are nondecreasing in $B$, so their weak-star closed sublevel sets at $c=\sup_B v_B(F)$ are nested and nonempty. Compactness gives a pass rule in every sublevel set. It attains the displayed infinite-budget minimum and bounds every finite budget by $c$. 
+
+Now allow arbitrary dependence between attempts and any candidate-specific widths, retaining a common marginal $F$ for their observable scalar coverages. For the minimizing pass rule write $g(x)=\max\{0,\operatorname*{ess\,sup}_{y\sim F}a(y)(x-y)\}$. This finite function is 1-Lipschitz. At each rational $x$ the inequality $a(y)(x-y)\le g(x)$ holds for $F$-almost all $y$. Intersecting the countably many full-measure sets and using continuity in $x$ gives one full-measure set of $y$ on which the inequality holds for every real $x$. Almost surely every submitted candidate lies in this set. Every list, even before its width cap is imposed, thus has maximum admitted loss at most $g(T_1)$. Its expectation is at most $v_\infty(F)$. This is the least bound uniform over all such dependence structures and budgets since the independent scalar case with unrestricted width attains it in the limit. Sharpness is over this class of candidate laws. The result does not require that every conformal score menu realize its worst member.
+
+For a standard normal with no audit, $\mathbb E[T_1-\min_{i\le B}T_i]=\mathbb E\max_{i\le B}T_i\sim\sqrt{2\log B}$ by the normal tail bounds.
+\end{proof}
+
+For a two-point coverage law with high coverage probability $p\in(0,1)$ and high-to-low loss $d>0$, the independent scalar game has the closed form
+\[
+ v_B(F)=p(1-p^{B-1})\left(1-\frac{\alpha}{1-p}\right)_+d,
+ \qquad
+ v_\infty(F)=p\left(1-\frac{\alpha}{1-p}\right)_+d .
+\]
+A damaging switch requires a high first rule and at least one later low rule. Only the low rule can incur positive loss, so the auditor spends as much of its budget as possible on that record. This example attains the uniform cap in the limit with just two coverage levels.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Gaussian scalar loss per submission, in residual standard deviations. Intervals bound the best audit against an informed analyst and are rounded outward. The unaudited column gives the mean worst loss.}
+\label{tab:retry-cap}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Attempts & No audit & $\alpha=.01$ & $\alpha=.05$ & $\alpha=.10$\\
+\midrule
+5      & 1.163 & $[1.073,1.087]$ & $[0.868,0.885]$ & $[0.708,0.727]$\\
+20     & 1.867 & $[1.547,1.566]$ & $[1.100,1.126]$ & $[0.851,0.881]$\\
+50     & 2.249 & $[1.671,1.696]$ & $[1.136,1.162]$ & $[0.870,0.890]$\\
+Unlimited & $\infty$ & $[1.741,1.745]$ & $[1.158,1.162]$ & $[0.885,0.890]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Numerical bounds.}
+Partition the real line into cells using interior equally spaced cut points on $[-5.2,5.2]$ and extend the end cells to infinity. Let $p_j$ and $x_j$ be their normal masses and conditional means. In the finite game a cell-based analyst, conditional on its first cell, sorts the later cells by payoff and integrates the winning probabilities by differencing powers of cumulative masses. A mixture of such strategies remains feasible when the continuous coordinate is observed. In the infinite game the analyst can pick a later cell and take the first later draw in it. Each cell of positive probability is reached almost surely. Let $m_{ij}$ denote the resulting joint mass of first cell $i$ and selected later cell $j$; any remaining mass selects the first draw. We use only switches with $x_i>x_j$. Given a selected later cell, its continuous coordinate retains its within-cell conditional law. Its signed loss density with respect to the honest law at $y$ in cell $j$ is
+\[
+ h(y)=p_j^{-1}\sum_i m_{ij}(x_i-y).
+\]
+For every $\lambda\ge0$ the strategy therefore certifies the lower bound $\int\min\{h(y),\lambda\}\,dF(y)-\lambda\alpha$. The integral uses only normal masses and first moments on intervals. This calculation lets the auditor use the exact value of $y$.
+
+For the finite upper bound take the best feasible cellwise pass function found in the discrete game and evaluate its listwise maximum on a tenfold finer grid. If $d$ is the fine cell width and $c=5.2$, replacing continuous coordinates by the clipped fine midpoints changes expected loss by at most $d+(B+1)\mathbb E[(|T_1|-c)_+]$. For the infinite upper bound solve the finite envelope program $g_i\ge a_j(x_i-x_j)$ with $g_i\ge0$ and minimize $\sum_i p_i g_i$. Interpolate the pass rule linearly on $[-c,c]$, flag the full left tail and keep a constant pass rate on the right tail. Scale the non-leftmost node flag probabilities to respect the honest budget, integrating against the normal law. On each of 20,000 subintervals, also split at the interpolation knots, a positive payoff is bounded by using the larger endpoint pass probability and the smaller endpoint coordinate. The integral of the upper envelope of these affine functions and zero is explicit in normal masses and first moments. We used 100 cells in the finite fitting games and 320 cells in the infinite game. Some finite upper endpoints also use monotonicity in $B$. At $B=2$, for which the lower-tail audit is optimal, all three numerical enclosures contain the exact values. The infinite-budget enclosures also overlap those obtained on a separate 160-cell grid.

@@ -1,0 +1,9 @@
+\paragraph{Protection as the number of attempts grows.}
+How much can an analyst gain by continuing to retry? In the scalar residual game, let $T_i$ be independent standard normals. The first attempt is the reference, the auditor sees the submitted $T_i$, and a passing release incurs loss $T_1-T_i$. Write $v_B^*$ for the minimum worst-case loss with $B$ attempts.
+\begin{theorem}[Retry cap]\label{thm:retry-cap}
+At every honest false-alarm budget $0<\alpha<1$, $v_B^*$ increases weakly to a finite constant $v_\infty^*(\alpha)$. One audit bounds the loss by this same constant for every $B$. More generally, replacing the normal law by the honest coverage law $F$ gives the sharp cap over all candidate dependence structures when submitted coverage is observable and the budget may grow. Without an audit, the Gaussian mean worst loss grows as $\sqrt{2\log B}$. At $\alpha=.05$,
+\[
+1.1580\le v_\infty^*(.05)\le1.1618 .
+\]
+\end{theorem}
+Appendix~\ref{app:retry-cap} characterizes the constant and bounds it at three false-alarm rates. In the Gaussian model of Appendix~\ref{app:gaussian-protection}, the scalar game is the high-sampling-fraction limit of the verified audit. Taking that limit first, the fresh audit's normalized loss continues to grow with the retry budget. The constant is in residual standard deviations. Its value supplies no universal percentage of image coverage protected.

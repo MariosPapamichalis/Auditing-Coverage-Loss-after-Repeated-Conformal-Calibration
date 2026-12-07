@@ -1,0 +1,285 @@
+{
+  "by_checkpoint": {
+    "mobilenet_v3_small": {
+      "extra_withholding": {
+        "hi": -0.009182876851750243,
+        "lo": -0.011292775759492592,
+        "mean": -0.010237826305621417,
+        "se": 0.00024782883425908506
+      },
+      "fresh": {
+        "delivered_coverage_pct": 90.83709808469281,
+        "delivered_width": 10.176367848831706,
+        "honest_size": {
+          "hi": 0.04884932319516835,
+          "lo": 0.0476881319074569,
+          "mean": 0.048268727551312625,
+          "se": 0.00013753883594069471
+        },
+        "loss_points": 2.4647250144395882,
+        "withheld_pct": 17.779156411358834
+      },
+      "fresh_price": 0.025,
+      "incremental_gain": {
+        "hi": 0.0011948205852695378,
+        "lo": 0.0009616180033130699,
+        "mean": 0.0010782192942913038,
+        "se": 7.161897331963566e-06
+      },
+      "meets_exact_parity": false,
+      "meets_service_margin": false,
+      "original_fresh": {
+        "delivered_coverage_pct": 90.5355921150798,
+        "delivered_width": 10.092562711124463,
+        "honest_size": {
+          "hi": 0.04895658838188056,
+          "lo": 0.0479175137281788,
+          "mean": 0.04843705105502968,
+          "se": 0.00012187863783024549
+        },
+        "loss_points": 2.493613573815749,
+        "withheld_pct": 22.308463551827927
+      },
+      "rank": {
+        "delivered_coverage_pct": 90.99408316191965,
+        "delivered_width": 10.28801509489906,
+        "honest_size": {
+          "hi": 0.048967906442493644,
+          "lo": 0.047971603200013604,
+          "mean": 0.048469754821253624,
+          "se": 0.00011639364572718296
+        },
+        "loss_points": 2.356903085010458,
+        "withheld_pct": 16.75537378079669
+      },
+      "rank_price": 0.0375,
+      "tag": "mobilenet_v3_small"
+    },
+    "resnet110": {
+      "extra_withholding": {
+        "hi": 0.035944071653288376,
+        "lo": 0.032991890222417025,
+        "mean": 0.0344679809378527,
+        "se": 0.0003558428757869898
+      },
+      "fresh": {
+        "delivered_coverage_pct": 90.38950815322433,
+        "delivered_width": 3.8192233494471903,
+        "honest_size": {
+          "hi": 0.03577942978679626,
+          "lo": 0.03475854066567379,
+          "mean": 0.035268985226235026,
+          "se": 0.00011954653094533641
+        },
+        "loss_points": 2.791716468238547,
+        "withheld_pct": 12.429617254636339
+      },
+      "fresh_price": 0.0125,
+      "incremental_gain": {
+        "hi": 0.004442298714103179,
+        "lo": 0.004159459716283421,
+        "mean": 0.0043008792151933,
+        "se": 1.3527255435841334e-05
+      },
+      "meets_exact_parity": false,
+      "meets_service_margin": false,
+      "original_fresh": {
+        "delivered_coverage_pct": 90.35288412519763,
+        "delivered_width": 3.814438783247843,
+        "honest_size": {
+          "hi": 0.03544205989705007,
+          "lo": 0.03448147672266143,
+          "mean": 0.03496176830985575,
+          "se": 0.00011181291561316948
+        },
+        "loss_points": 2.771065445370233,
+        "withheld_pct": 14.213697910675593
+      },
+      "rank": {
+        "delivered_coverage_pct": 90.81170473781695,
+        "delivered_width": 4.031945253331373,
+        "honest_size": {
+          "hi": 0.045190229718705274,
+          "lo": 0.04451247305364653,
+          "mean": 0.0448513513861759,
+          "se": 7.554333446305373e-05
+        },
+        "loss_points": 2.3616285467192175,
+        "withheld_pct": 15.87641534842161
+      },
+      "rank_price": 0.025,
+      "tag": "resnet110"
+    },
+    "resnet110_SD": {
+      "extra_withholding": {
+        "hi": 0.024967211036166063,
+        "lo": 0.02206775437070992,
+        "mean": 0.02351748270343799,
+        "se": 0.00034908146872377523
+      },
+      "fresh": {
+        "delivered_coverage_pct": 90.4510982975624,
+        "delivered_width": 2.6829246232206883,
+        "honest_size": {
+          "hi": 0.03231354394397055,
+          "lo": 0.03135285645443856,
+          "mean": 0.031833200199204555,
+          "se": 0.0001118262929538063
+        },
+        "loss_points": 2.778983128858701,
+        "withheld_pct": 12.837079520035841
+      },
+      "fresh_price": 0.0125,
+      "incremental_gain": {
+        "hi": 0.0040781495155343805,
+        "lo": 0.0037975853425210124,
+        "mean": 0.0039378674290276965,
+        "se": 1.3235532629824477e-05
+      },
+      "meets_exact_parity": false,
+      "meets_service_margin": false,
+      "original_fresh": {
+        "delivered_coverage_pct": 90.42278992406749,
+        "delivered_width": 2.6841899047908098,
+        "honest_size": {
+          "hi": 0.03337087252923171,
+          "lo": 0.03244454444527119,
+          "mean": 0.03290770848725145,
+          "se": 0.00010742005376641132
+        },
+        "loss_points": 2.7532293008586777,
+        "withheld_pct": 14.655748090297555
+      },
+      "rank": {
+        "delivered_coverage_pct": 90.83453735806675,
+        "delivered_width": 2.765516414847259,
+        "honest_size": {
+          "hi": 0.04020755794294073,
+          "lo": 0.03957035820262805,
+          "mean": 0.03988895807278439,
+          "se": 7.034232739776036e-05
+        },
+        "loss_points": 2.385196385955931,
+        "withheld_pct": 15.188827790379639
+      },
+      "rank_price": 0.025,
+      "tag": "resnet110_SD"
+    },
+    "resnet152": {
+      "extra_withholding": {
+        "hi": -0.0003258581633732399,
+        "lo": -0.003374114410544041,
+        "mean": -0.0018499862869586405,
+        "se": 0.0003681634795186262
+      },
+      "fresh": {
+        "delivered_coverage_pct": 90.69551695855876,
+        "delivered_width": 3.163499608365205,
+        "honest_size": {
+          "hi": 0.04898051822899835,
+          "lo": 0.047814635172211795,
+          "mean": 0.04839757670060507,
+          "se": 0.00013814050690714875
+        },
+        "loss_points": 2.487855984993228,
+        "withheld_pct": 18.266996166355277
+      },
+      "fresh_price": 0.0125,
+      "incremental_gain": {
+        "hi": 0.0029209068576333368,
+        "lo": 0.0026478980514009027,
+        "mean": 0.0027844024545171197,
+        "se": 1.2266634808933458e-05
+      },
+      "meets_exact_parity": true,
+      "meets_service_margin": true,
+      "original_fresh": {
+        "delivered_coverage_pct": 90.61423075831462,
+        "delivered_width": 3.152916193487884,
+        "honest_size": {
+          "hi": 0.049032955926026765,
+          "lo": 0.047922045290881905,
+          "mean": 0.048477500608454335,
+          "se": 0.00013109086112791907
+        },
+        "loss_points": 2.4861415097271173,
+        "withheld_pct": 20.184061032327484
+      },
+      "rank": {
+        "delivered_coverage_pct": 90.99260515479712,
+        "delivered_width": 3.2950962867638087,
+        "honest_size": {
+          "hi": 0.04920901777159044,
+          "lo": 0.048505314345119496,
+          "mean": 0.04885716605835497,
+          "se": 7.887073885259184e-05
+        },
+        "loss_points": 2.209415739541516,
+        "withheld_pct": 18.08199753765941
+      },
+      "rank_price": 0.025,
+      "tag": "resnet152"
+    },
+    "resnet_wide32": {
+      "extra_withholding": {
+        "hi": 0.030252710360092278,
+        "lo": 0.027326541254682223,
+        "mean": 0.02878962580738725,
+        "se": 0.0003525070634847523
+      },
+      "fresh": {
+        "delivered_coverage_pct": 90.51744242443385,
+        "delivered_width": 2.874257776485082,
+        "honest_size": {
+          "hi": 0.034080369521412836,
+          "lo": 0.03307383296428345,
+          "mean": 0.03357710124284814,
+          "se": 0.00011770596272670475
+        },
+        "loss_points": 2.7558339191215233,
+        "withheld_pct": 12.254814778706272
+      },
+      "fresh_price": 0.0125,
+      "incremental_gain": {
+        "hi": 0.003978010199880455,
+        "lo": 0.0037014171294014117,
+        "mean": 0.0038397136646409332,
+        "se": 1.2726279710197668e-05
+      },
+      "meets_exact_parity": false,
+      "meets_service_margin": false,
+      "original_fresh": {
+        "delivered_coverage_pct": 90.46471390758825,
+        "delivered_width": 2.8737458271142264,
+        "honest_size": {
+          "hi": 0.033124570817666114,
+          "lo": 0.03218866914009428,
+          "mean": 0.0326566199788802,
+          "se": 0.0001086477683508979
+        },
+        "loss_points": 2.745659184939731,
+        "withheld_pct": 14.233803771020373
+      },
+      "rank": {
+        "delivered_coverage_pct": 90.87539218804935,
+        "delivered_width": 2.9989896217023686,
+        "honest_size": {
+          "hi": 0.04186751168813916,
+          "lo": 0.04120679822143745,
+          "mean": 0.041537154954788304,
+          "se": 7.335772015365651e-05
+        },
+        "loss_points": 2.3718625526574297,
+        "withheld_pct": 15.133777359445
+      },
+      "rank_price": 0.025,
+      "tag": "resnet_wide32"
+    }
+  },
+  "positive_harm_gain": 5,
+  "material_harm_gain": 4,
+  "joint_criterion": 1,
+  "zero_excess_material_gain": 1,
+  "zero_excess_positive_gain": 2,
+  "panel_succeeds": false
+}

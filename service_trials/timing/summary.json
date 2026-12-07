@@ -1,0 +1,134 @@
+{
+  "imagenetv2": {
+    "0": {
+      "fresh": {
+        "median_us": 0.0010265,
+        "range_us": [
+          0.0007009999999999999,
+          0.001693
+        ]
+      },
+      "eager": {
+        "median_us": 16.61245,
+        "range_us": [
+          14.4602,
+          21.8558
+        ]
+      },
+      "on_demand": {
+        "median_us": 0.3175485,
+        "range_us": [
+          0.22428,
+          0.437495
+        ]
+      },
+      "query_count": 241,
+      "n": 12000,
+      "paired_speedup_median": 56.1939456057094,
+      "paired_speedup_range": [
+        33.95055943496497,
+        76.37169480513703
+      ],
+      "on_demand_faster_blocks": 12,
+      "mismatched_decisions": 0
+    },
+    "10": {
+      "fresh": {
+        "median_us": 0.0010615,
+        "range_us": [
+          0.0007009999999999999,
+          0.001863
+        ]
+      },
+      "eager": {
+        "median_us": 18.9291,
+        "range_us": [
+          14.734200000000001,
+          19.2553
+        ]
+      },
+      "on_demand": {
+        "median_us": 0.47918150000000004,
+        "range_us": [
+          0.31189999999999996,
+          0.688235
+        ]
+      },
+      "query_count": 336,
+      "n": 12000,
+      "paired_speedup_median": 35.08395792856362,
+      "paired_speedup_range": [
+        22.164667591738286,
+        48.863738377685166
+      ],
+      "on_demand_faster_blocks": 12,
+      "mismatched_decisions": 0
+    }
+  },
+  "bank": {
+    "0": {
+      "fresh": {
+        "median_us": 0.0008910000000000001,
+        "range_us": [
+          0.000651,
+          0.001302
+        ]
+      },
+      "eager": {
+        "median_us": 15.3104,
+        "range_us": [
+          14.5075,
+          19.2022
+        ]
+      },
+      "on_demand": {
+        "median_us": 0.01676,
+        "range_us": [
+          0.001542,
+          0.030695
+        ]
+      },
+      "query_count": 10,
+      "n": 12000,
+      "paired_speedup_median": 920.3665582991489,
+      "paired_speedup_range": [
+        475.82342401042513,
+        9638.002594033722
+      ],
+      "on_demand_faster_blocks": 12,
+      "mismatched_decisions": 0
+    },
+    "10": {
+      "fresh": {
+        "median_us": 0.000941,
+        "range_us": [
+          0.0007109999999999999,
+          0.001532
+        ]
+      },
+      "eager": {
+        "median_us": 19.343700000000002,
+        "range_us": [
+          14.896799999999999,
+          22.4682
+        ]
+      },
+      "on_demand": {
+        "median_us": 0.025162000000000004,
+        "range_us": [
+          0.016344,
+          0.069403
+        ]
+      },
+      "query_count": 17,
+      "n": 12000,
+      "paired_speedup_median": 648.4468197922099,
+      "paired_speedup_range": [
+        321.280059939772,
+        950.0978952520802
+      ],
+      "on_demand_faster_blocks": 12,
+      "mismatched_decisions": 0
+    }
+  }
+}

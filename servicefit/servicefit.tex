@@ -1,0 +1,26 @@
+\paragraph{Auditing at a specified withholding rate.}
+After observing the five-checkpoint trial, we fitted new rank auditors to test whether the additional withholding was necessary. Let \(D_i\) be the risk increase of an eligible retry relative to the first attempt and \(f_i\) its flag probability. If retry \(j\) maximizes \((1-f_i)D_i\), its harm and withholding jointly satisfy
+\[
+ (1-f_j)D_j+\gamma f_j
+ \ \le\ \max_i\{(1-f_i)D_i+\gamma f_i\}.
+\]
+We minimized a smooth approximation to the right-hand side on 18,000 development lists for each of six prices \(\gamma\) from 0.0125 to 0.080. On 40,000 independent development lists we chose the rule with lowest harm among those withholding at least two percentage points fewer releases than the original fitted fresh audit. The fallback selected the lowest withholding. Independent honest lists calibrated the selected rule's size.
+
+The post-primary criterion required a gain over the fitted fresh audit above 0.10 points and excess searched withholding at most one percentage point on every checkpoint. We evaluated each pair on 400,000 new target lists. Among equally harmful best responses we chose the largest flag probability for rank and the smallest for fresh. The gain criterion held on all five and the joint criterion held on three (Table~\ref{tab:servicefit}). Both ImageNet rank audits reduced harm and withholding. On Wide ResNet-32 the estimated excess withholding was 0.92 points, with upper limit 1.07. On ResNet-110 the estimated excess was 1.65 points. Mean delivered coverage and mean set size increased on all five.
+
+\begin{table*}[t]
+\centering\small
+\caption{Post-primary comparison with the fitted fresh audit. Entries are simultaneous lower bounds on harm prevented and upper bounds on extra releases withheld, in percentage points. The last columns report mean labels per delivered prediction set. Confidence is at least 97.75\% conditional on the five target laws. The largest honest-size upper limit was 4.95\%. Endpoint rounding is outward.}
+\label{tab:servicefit}
+\begin{tabular}{lrrrr}
+\toprule
+Checkpoint & Gain lower & Extra withholding upper & Fresh width & Rank width\\
+\midrule
+CIFAR-100 ResNet-110 & 0.395 & 1.80 & 3.81 & 4.03\\
+CIFAR-100 ResNet-110 SD & 0.353 & 0.70 & 2.69 & 2.77\\
+CIFAR-100 Wide ResNet-32 & 0.360 & 1.07 & 2.87 & 3.00\\
+ImageNet MobileNetV3-Small & 0.124 & $-5.44$ & 10.11 & 10.29\\
+ImageNet ResNet-152 & 0.262 & $-1.97$ & 3.15 & 3.29\\
+\bottomrule
+\end{tabular}
+\end{table*}

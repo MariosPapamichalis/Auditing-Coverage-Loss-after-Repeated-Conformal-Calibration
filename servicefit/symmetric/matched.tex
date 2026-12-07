@@ -1,0 +1,19 @@
+\paragraph{Matched training for the fresh audit.}
+We repeated the comparison after fitting a fresh audit with the same price grid, development lists, selection rule and honest-size calibration as the service-aware rank audit. The rank tables remained frozen. We used 400,000 independent new lists per checkpoint and retained the tie convention above. On both ImageNet checkpoints, the rank audit reduced harm and withheld fewer releases. For ResNet-152 the certified harm gain was 0.264 points. For MobileNetV3-Small the estimated gain was 0.108 points and its lower bound was 0.096, below the specified 0.10. On the three CIFAR-100 checkpoints, the rank audit reduced harm and exceeded the withholding tolerance. The joint criterion held on one of five checkpoints (Table~\ref{tab:matchedservice}).
+
+\begin{table*}[t]
+\centering\small
+\caption{Service-aware training for both auditors. The first two bounds account for separate informed best responses at the same 5\% honest-size budget. Delivery columns show fitted fresh/rank rates or widths. Confidence for the bounds is at least 97.5\% across all five fixed laws. Endpoint rounding is outward.}
+\label{tab:matchedservice}
+\begin{tabular}{lrrrrr}
+\toprule
+Checkpoint & Gain lower & Extra withholding upper & Withheld (\%) & Coverage (\%) & Width\\
+\midrule
+ResNet-110 & 0.415 & 3.60 & 12.43/15.88 & 90.39/90.81 & 3.82/4.03\\
+ResNet-110 SD & 0.379 & 2.50 & 12.84/15.19 & 90.45/90.83 & 2.68/2.77\\
+Wide ResNet-32 & 0.370 & 3.03 & 12.25/15.13 & 90.52/90.88 & 2.87/3.00\\
+MobileNetV3-Small & 0.096 & $-0.91$ & 17.78/16.76 & 90.84/90.99 & 10.18/10.29\\
+ResNet-152 & 0.264 & $-0.03$ & 18.27/18.08 & 90.70/90.99 & 3.16/3.30\\
+\bottomrule
+\end{tabular}
+\end{table*}
