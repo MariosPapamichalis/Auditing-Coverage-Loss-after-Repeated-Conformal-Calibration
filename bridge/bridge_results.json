@@ -1,0 +1,191 @@
+[
+  {
+    "N": 700,
+    "n": 400,
+    "k": 361,
+    "alpha": 0.01,
+    "t": 614,
+    "nonrandom_honest_flags": 0.009290348919396937,
+    "nonrandom_hard_cap": [
+      2.4402822,
+      2.4402823
+    ],
+    "exact_size_threshold_cap": [
+      2.3072433,
+      2.3072434
+    ],
+    "boundary_pass": 0.7951965536343041,
+    "optimal_unlimited_monitored": [
+      1.8187767,
+      1.8187769
+    ]
+  },
+  {
+    "N": 700,
+    "n": 400,
+    "k": 361,
+    "alpha": 0.05,
+    "t": 619,
+    "nonrandom_honest_flags": 0.040811499033875716,
+    "nonrandom_hard_cap": [
+      1.7448781,
+      1.7448782
+    ],
+    "exact_size_threshold_cap": [
+      1.6106012,
+      1.6106013
+    ],
+    "boundary_pass": 0.25371419124971106,
+    "optimal_unlimited_monitored": [
+      1.1683806,
+      1.1683808
+    ]
+  },
+  {
+    "N": 700,
+    "n": 400,
+    "k": 361,
+    "alpha": 0.1,
+    "t": 622,
+    "nonrandom_honest_flags": 0.08702861186362995,
+    "nonrandom_hard_cap": [
+      1.3466661,
+      1.3466662
+    ],
+    "exact_size_threshold_cap": [
+      1.2227642,
+      1.2227643
+    ],
+    "boundary_pass": 0.4225749614573185,
+    "optimal_unlimited_monitored": [
+      0.876145,
+      0.8761451
+    ]
+  },
+  {
+    "N": 700,
+    "n": 400,
+    "k": 369,
+    "alpha": 0.01,
+    "t": 629,
+    "nonrandom_honest_flags": 0.007922252847592457,
+    "nonrandom_hard_cap": [
+      2.2945869,
+      2.294587
+    ],
+    "exact_size_threshold_cap": [
+      2.1539727,
+      2.1539728
+    ],
+    "boundary_pass": 0.36368472823490433,
+    "optimal_unlimited_monitored": [
+      1.6613402,
+      1.6613404
+    ]
+  },
+  {
+    "N": 700,
+    "n": 400,
+    "k": 369,
+    "alpha": 0.05,
+    "t": 634,
+    "nonrandom_honest_flags": 0.039630367006623354,
+    "nonrandom_hard_cap": [
+      1.5980686,
+      1.5980687
+    ],
+    "exact_size_threshold_cap": [
+      1.4636098,
+      1.4636099
+    ],
+    "boundary_pass": 0.20963842629063806,
+    "optimal_unlimited_monitored": [
+      1.0617829,
+      1.0617831
+    ]
+  },
+  {
+    "N": 700,
+    "n": 400,
+    "k": 369,
+    "alpha": 0.1,
+    "t": 637,
+    "nonrandom_honest_flags": 0.0899636259712028,
+    "nonrandom_hard_cap": [
+      1.2003579,
+      1.200358
+    ],
+    "exact_size_threshold_cap": [
+      1.0824185,
+      1.0824186
+    ],
+    "boundary_pass": 0.60242119189741,
+    "optimal_unlimited_monitored": [
+      0.7925638,
+      0.792564
+    ]
+  },
+  {
+    "N": 160,
+    "n": 96,
+    "k": 91,
+    "alpha": 0.01,
+    "t": 144,
+    "nonrandom_honest_flags": 0.007327617828612731,
+    "nonrandom_hard_cap": [
+      4.3822086,
+      4.3822087
+    ],
+    "exact_size_threshold_cap": [
+      3.8095867,
+      3.8095868
+    ],
+    "boundary_pass": 0.6222615465946243,
+    "optimal_unlimited_monitored": [
+      3.1571698,
+      3.15717
+    ]
+  },
+  {
+    "N": 160,
+    "n": 96,
+    "k": 91,
+    "alpha": 0.05,
+    "t": 146,
+    "nonrandom_honest_flags": 0.02737257067187416,
+    "nonrandom_hard_cap": [
+      3.1659198,
+      3.1659199
+    ],
+    "exact_size_threshold_cap": [
+      2.5761403,
+      2.5761404
+    ],
+    "boundary_pass": 0.007404365545073103,
+    "optimal_unlimited_monitored": [
+      1.8959565,
+      1.8959567
+    ]
+  },
+  {
+    "N": 160,
+    "n": 96,
+    "k": 91,
+    "alpha": 0.1,
+    "t": 148,
+    "nonrandom_honest_flags": 0.08837572297728191,
+    "nonrandom_hard_cap": [
+      2.0097362,
+      2.0097363
+    ],
+    "exact_size_threshold_cap": [
+      1.7319505,
+      1.7319506
+    ],
+    "boundary_pass": 0.8082944533392229,
+    "optimal_unlimited_monitored": [
+      1.3628511,
+      1.3628512
+    ]
+  }
+]

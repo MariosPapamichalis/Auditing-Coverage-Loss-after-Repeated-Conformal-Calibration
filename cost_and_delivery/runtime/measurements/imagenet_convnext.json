@@ -1,0 +1,102 @@
+{
+  "tag": "imagenet_convnext",
+  "unit": "ns",
+  "methods": [
+    "fresh_read",
+    "fresh_plus_scan",
+    "fresh_plus_sort_and_search"
+  ],
+  "environment": {
+    "machine": "x86_64",
+    "kernel": "6.18.64",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "clock": "CLOCK_MONOTONIC_RAW"
+  },
+  "rows": 45000,
+  "source_sha256": "150115493ed00d8dedaeb06a435ec2a60176fa2049c9cff6bc0d29d208a7c2b2",
+  "compact_input_sha256": "849dedd6da0eb0733d3a0a20565234c4d6495d98861b17d0983b1007fd9765b1",
+  "code_sha256": "7cd33b431b8dfc72aeeeb7e6481b2b36ccff195ae287fd3fe7b55df2c529749b",
+  "results": {
+    "160": {
+      "median_ns": [
+        20.0,
+        60.0,
+        3566.0
+      ],
+      "p95_ns": [
+        30.0,
+        80.0,
+        3776.0
+      ],
+      "paired_median_ns": [
+        0.0,
+        30.0,
+        3545.0
+      ],
+      "paired_p95_ns": [
+        0.0,
+        60.0,
+        3755.0
+      ],
+      "paired_block_median_p10_p90_ns": [
+        [
+          0.0,
+          30.0,
+          3525.35
+        ],
+        [
+          0.0,
+          30.5,
+          3564.3
+        ]
+      ],
+      "median_paired_batched_ns": [
+        0.0,
+        38.845703125,
+        3596.8515625
+      ],
+      "log": "cpu=8\nfamilies=21699,9203,0,34,1832,\nchecksum=2.12722e+07"
+    },
+    "700": {
+      "median_ns": [
+        20.0,
+        180.0,
+        19579.0
+      ],
+      "p95_ns": [
+        30.0,
+        480.0,
+        20881.649999999998
+      ],
+      "paired_median_ns": [
+        0.0,
+        151.0,
+        19550.0
+      ],
+      "paired_p95_ns": [
+        0.0,
+        451.0,
+        20860.649999999998
+      ],
+      "paired_block_median_p10_p90_ns": [
+        [
+          0.0,
+          140.5,
+          19497.5
+        ],
+        [
+          0.0,
+          160.0,
+          19613.85
+        ]
+      ],
+      "median_paired_batched_ns": [
+        0.0,
+        192.296875,
+        20352.931640625
+      ],
+      "log": "cpu=8\nfamilies=27192,5571,0,0,5,\nchecksum=9.01361e+07"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "comparisons": [
+    [
+      "development",
+      0.009852333162533103,
+      0.08099999999999997,
+      0.0004
+    ],
+    [
+      "0.035",
+      0.01076500422693531,
+      0.036,
+      0.0003
+    ],
+    [
+      "0.05",
+      0.011638230871492029,
+      0.05199999999999999,
+      0.0003
+    ],
+    [
+      "0.065",
+      0.011872088550959729,
+      0.06699999999999999,
+      0.0003
+    ],
+    [
+      "0.08",
+      0.011893996937754881,
+      0.08199999999999998,
+      0.0003
+    ],
+    [
+      "0.095",
+      0.011760054419680137,
+      0.09599999999999997,
+      0.0003
+    ],
+    [
+      "0.11",
+      0.011528928481785328,
+      0.10899999999999997,
+      0.0003
+    ],
+    [
+      "0.125",
+      0.011169423138623477,
+      0.12399999999999997,
+      0.0003
+    ]
+  ],
+  "inputs": {
+    "PROTOCOL.md": "bd45857a7136ddc85cbf75b97391db95e7e4c2a3802df815fb6c8e412daf12a0",
+    "frozen/fitted.npz": "8c502e023dd031403c9d0a0e9e974146361e6c8f7be67a8b6a7e93b20836c2ab",
+    "frozen/frozen_audits.json": "107b823fc0bbb07f768ac0aaf7fac6303e53e2f6278fe503493c68d8b7cafd62",
+    "inputs/bank.npz": "e209115fb36d8f38703f023e70efda349819f79d605c175b807f535cd8f94901",
+    "inputs/development_outcomes.npz": "1cce906eff32e5f1fdf9a7ff3f63376b61fec1ccd194d95ffe4c59421a920faf",
+    "inputs/outcomes.npz": "00507b3914724c019471520241e1b881a3142638a988aca87b3d13f6d970b03e",
+    "inputs/partitions.npz": "e7a61e8c4891c9590a052c13b8cb5837b1f5805dfe2aa4217d46c640f7f3a0e8",
+    "kernel.cpp": "0144ff9fc287b144cf3b9d8562c04ccf4fd5f00f02b3b4faa15c338b9f50caee",
+    "original/frozen.py": "8bbf3624fd9bfd4b82d3a9d498c58d4836db75164410ce640e3622f54436eb26",
+    "original/sampler.py": "f2e4e1984fc1db0e5d228078c9ab41ef7ce089d701a5f3fb8b5ba7a0b929c8a8",
+    "original/sim.cpp": "89db9e0e60542f34fec91bbc432845d78f1d8d33d237be6019a4acc5329cef25",
+    "original/solver.cpp": "d36f7bca14b5e4a8bd956cc3f42bbfcd377547e86c82c43b6ca7e2ef80fbfb01",
+    "study.py": "30106836fe8a60e2ce3caac02630497ac7bf7c400be5cb6aa435d75a5e8fe723"
+  },
+  "refit": "3b5eec42849f7772c864cb22317bee9df230e90bbefcbdf05a1ca5482e738d75",
+  "selected": [
+    "0.08",
+    0.011893996937754881,
+    0.08199999999999998,
+    0.0003
+  ],
+  "witness": "2c6030fd6124b1fc8877419d4fcc118c67093fb47251560649db47a9ad188b79"
+}

@@ -1,0 +1,24 @@
+\paragraph{A finite-sample cap on a registered pool.}
+For one continuous score, let $U_{(r)}$ be the population coverage fraction of the $r$th enrolled cutoff and $p_r$ the honest rank mass in Eq.~\eqref{eq:singlep}. Let $t$ be the first rank with $\sum_{r\le t}p_r>\alpha$. A level-$\alpha$ audit rejects ranks below $t$, passes those above it, and passes rank $t$ with probability $b=1-(\alpha-\sum_{r<t}p_r)/p_t$.
+
+\begin{proposition}[Finite-pool retry cap]\label{prop:finite-retry-cap}
+For every retry budget, even an analyst observing all pool spacings incurs expected loss per submission of at most
+\[
+ \frac{100}{N+1}\sum_{s>t}p_s\{s-t-1+b^{s-t}\}
+\]
+against this audit. The bound is attained in the limit of infinitely many independent draws from the same pool. In the monitored game in which both parties observe only ranks, the optimal limiting value equals
+\[
+ \frac{100}{N+1}\min_{a\in[0,1]^{N-n+1}:\,\sum_r p_ra_r\ge1-\alpha}
+ \sum_s p_s\max_{r\le s} a_r(s-r).
+\]
+\end{proposition}
+
+\begin{proof}
+For a first rank $s\le t$ the maximum payoff is zero. If $s>t$, among all possible ranks the only candidates that can maximize payoff are $t$ and $t+1$. Write $D=U_{(s)}-U_{(t)}$ and $V=(U_{(s)}-U_{(t+1)})/D$. The maximum in fractional units is $D\max(b,V)$. The Dirichlet law of the uniform spacings gives $\mathbb E D=(s-t)/(N+1)$ and independence of $D$ and $V$. For $s>t+1$, $V$ has distribution function $v^{s-t-1}$ on $[0,1]$, so $\mathbb E\max(b,V)=(s-t-1+b^{s-t})/(s-t)$. For $s=t+1$, $V=0$ gives the same formula. The first rank is independent of the ordered pool values. An analyst choosing the smaller cutoff satisfies the scalar pointwise width cap, and eventually every supported rank occurs almost surely. Bounded convergence proves attainability.
+
+In the monitored game the conditional expected loss for ranks $s,r$ is $100(s-r)/(N+1)$. Given all attainable ranks, the analyst therefore takes a maximizing $r\le s$. For finite $B$, the difference from this maximum is at most 100 times the probability that the later attempts omit some supported rank. This probability tends to zero independently of $a$, allowing minimization over $a$ in the limit. Introducing one epigraph variable per first rank gives a finite linear program.
+\end{proof}
+
+At $N=700,n=400,k=361$ and $\alpha=.05$, the boundary rank is 619 and its pass probability is 0.25371. Even with observed spacings, this threshold audit caps damage at 1.61061 points for any number of retries. In the monitored game the optimum at unlimited retries lies in $[1.1683806,1.1683808]$ points, compared with 1.1142 at twenty attempts. Thus increasing the retry budget beyond twenty can add at most 0.055 points to worst-case loss in this game. The calculation evaluates a feasible audit for an upper bound. For a lower bound, dual row weights give a feasible randomized choice at each first rank. Against that choice, the auditor spends its honest flag budget in descending order of damage per unit of honest mass. Both bounds use exact combinatorial rank masses and rational arithmetic after rounding and checking the candidate solutions.
+
+For a fixed menu, rejection below a common verified rank $t$ likewise ensures that every passing rule has coverage fraction at least $\min_j U_{j,(t)}$, where $U_{j,(t)}$ is the population coverage of the $t$th enrolled cutoff for family $j$. Choose $t$ so that the honest winning rank is below $t$ with probability at most $\alpha$. The worst-case loss is then at most $100\,\mathbb E[(C(X_1)/100-\min_j U_{j,(t)})_+]$ for every retry budget, including when widths differ across families. This bound does not determine the optimal value for the five-score benchmark games.

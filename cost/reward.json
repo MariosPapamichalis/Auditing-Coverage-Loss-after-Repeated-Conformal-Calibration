@@ -1,0 +1,66 @@
+[
+  {
+    "price_pp": 0.0,
+    "fitted_fresh_pp": 2.345078088738785,
+    "fitted_rank_pp": 2.0408362267096756,
+    "fresh_lower_pp": 2.2258814467486716,
+    "rank_upper_pp": 2.0487601419579855,
+    "gain_lower_pp": 0.17712130479068633
+  },
+  {
+    "price_pp": 0.05,
+    "fitted_fresh_pp": 2.354953467477391,
+    "fitted_rank_pp": 2.053220968911739,
+    "fresh_lower_pp": 2.2391711955139466,
+    "rank_upper_pp": 2.06114560422387,
+    "gain_lower_pp": 0.17802559129007667
+  },
+  {
+    "price_pp": 0.1,
+    "fitted_fresh_pp": 2.3648988396695563,
+    "fitted_rank_pp": 2.0657493339739954,
+    "fresh_lower_pp": 2.247632171075711,
+    "rank_upper_pp": 2.07367504578962,
+    "gain_lower_pp": 0.1739571252860908
+  },
+  {
+    "price_pp": 0.25,
+    "fitted_fresh_pp": 2.395168038221329,
+    "fitted_rank_pp": 2.1042259506212355,
+    "fresh_lower_pp": 2.25695136017132,
+    "rank_upper_pp": 2.112157127481924,
+    "gain_lower_pp": 0.1447942326893957
+  },
+  {
+    "price_pp": 0.5,
+    "fitted_fresh_pp": 2.4468995158991906,
+    "fitted_rank_pp": 2.171227490025385,
+    "fresh_lower_pp": 2.2608958475894885,
+    "rank_upper_pp": 2.1791766242176176,
+    "gain_lower_pp": 0.08171922337187089
+  },
+  {
+    "price_pp": 1.0,
+    "fitted_fresh_pp": 2.5550431107874725,
+    "fitted_rank_pp": 2.3156164835780952,
+    "fresh_lower_pp": 2.264300979715241,
+    "rank_upper_pp": 2.3236452195857167,
+    "gain_lower_pp": -0.05934423987047563
+  },
+  {
+    "price_pp": 2.0,
+    "fitted_fresh_pp": 2.7887553445162965,
+    "fitted_rank_pp": 2.640919836100444,
+    "fresh_lower_pp": 2.265791385784337,
+    "rank_upper_pp": 2.649341316827377,
+    "gain_lower_pp": -0.3835499310430399
+  },
+  {
+    "price_pp": 5.0,
+    "fitted_fresh_pp": 3.5687948509393315,
+    "fitted_rank_pp": 3.7996039163714994,
+    "fresh_lower_pp": 2.260640096004342,
+    "rank_upper_pp": 3.8110106340256413,
+    "gain_lower_pp": -1.5503705380212993
+  }
+]

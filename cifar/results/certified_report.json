@@ -1,0 +1,26 @@
+{
+  "fresh_optimum_interval_pp": [
+    1.1798142967485763,
+    1.2671380888464903
+  ],
+  "frozen_rank": {
+    "incremental_points": [
+      -0.040273419403862976,
+      0.054806500629067
+    ],
+    "rank_fraction_of_total_protection": [
+      -0.05614733635262373,
+      0.07640868519933383
+    ]
+  },
+  "refit_rank": {
+    "incremental_points": [
+      0.03173953090023085,
+      0.12493616638810678
+    ],
+    "rank_fraction_of_total_protection": [
+      0.039419086483658064,
+      0.15828850729150115
+    ]
+  }
+}

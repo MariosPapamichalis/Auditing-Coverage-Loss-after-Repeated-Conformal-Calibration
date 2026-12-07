@@ -1,0 +1,31 @@
+{
+  "arms": {
+    "frozen_fresh": {
+      "delivered_coverage_pct": 89.87998478335378,
+      "delivered_width": 1.867163789994065,
+      "loss_pp": 1.6089706303508344,
+      "withhold": 0.1555513205483985
+    },
+    "frozen_rank": {
+      "delivered_coverage_pct": 90.21023488938845,
+      "delivered_width": 1.9229215291250492,
+      "loss_pp": 1.214283235684732,
+      "withhold": 0.2709962290605449
+    },
+    "refit_fresh": {
+      "delivered_coverage_pct": 90.40615075078982,
+      "delivered_width": 1.9375055625447848,
+      "loss_pp": 1.2629073203510184,
+      "withhold": 0.2081273996527685
+    },
+    "refit_rank": {
+      "delivered_coverage_pct": 90.41846985355939,
+      "delivered_width": 1.938726346562251,
+      "loss_pp": 1.1447257920108984,
+      "withhold": 0.2493274166550825
+    }
+  },
+  "data": "same fixed original partitions",
+  "evaluation_lists": 80000,
+  "seed": 67609106
+}

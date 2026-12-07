@@ -1,0 +1,5 @@
+{
+  "imagenet_convnext": "ImageNetV2 experiment, original ImageNet development subset (45,000 rows), file imagenetv2/dev.npz",
+  "bank": "UCI Bank Marketing experiment, chronological development rows (2,059), file bank/dev.npz",
+  "imagenet_resnet152": "Earlier five-checkpoint experiment, ImageNet original ResNet-152 development records (12,500), file multi/devgames/resnet152.npz"
+}
